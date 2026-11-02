@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O meu orçamento de Estado</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Simulador do Orçamento do Estado português para 2027: compreender, escolher, financiar e comparar.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-in">
+    <button type="button" class="marca" data-ir="0" aria-label="Ir para a página de início">
+      <span class="marca-selo" aria-hidden="true">OE<br>27</span>
+      <span class="marca-nome">O meu orçamento <em>de Estado</em></span>
+    </button>
+    <div class="topo-dir">
+      <span class="marca-estado" id="estadoDocumento">Exercício académico · proposta ainda não aprovada</span>
+      <button type="button" class="tema-btn" id="temaBtn" aria-label="Mudar para o modo escuro" title="Mudar para o modo escuro">
+        <svg class="ic-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="ic-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <span class="tema-t">Escuro</span>
+      </button>
+    </div>
+  </div>
+  <nav class="etapas" aria-label="Etapas da experiência">
+    <ol class="etapas-lista" id="navEtapas">
+      <li><button type="button" data-etapa="0"><span class="etapa-n" aria-hidden="true">⌂</span><span class="etapa-t">Início</span></button></li>
+      <li><button type="button" data-etapa="1"><span class="etapa-n">1</span><span class="etapa-t">Compreender</span></button></li>
+      <li><button type="button" data-etapa="2"><span class="etapa-n">2</span><span class="etapa-t">O meu orçamento</span></button></li>
+      <li><button type="button" data-etapa="3"><span class="etapa-n">3</span><span class="etapa-t">Perfil orçamental</span></button></li>
+      <li><button type="button" data-etapa="4"><span class="etapa-n">4</span><span class="etapa-t">Comparador</span></button></li>
+      <li><button type="button" data-etapa="5"><span class="etapa-n">5</span><span class="etapa-t">Orçamento dos partidos</span></button></li>
+      <li><button type="button" data-etapa="6"><span class="etapa-n">6</span><span class="etapa-t">Combinar propostas</span></button></li>
+      <li><button type="button" data-etapa="7"><span class="etapa-n">7</span><span class="etapa-t">O impacto na minha vida</span></button></li>
+    </ol>
+    <div class="kpis" id="kpis" hidden role="group" aria-label="O teu orçamento, em tempo real">
+      <div class="kpi" id="kpiR"><span class="kpi-r">Receitas</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
+      <div class="kpi" id="kpiD"><span class="kpi-r">Despesas</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
+      <div class="kpi kpi-saldo" id="kpiS"><span class="kpi-r">Saldo</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
+      <div class="kpi" id="kpiDiv"><span class="kpi-r">Dívida</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
+      <button type="button" class="fx-ir" id="fxIr" hidden>Resultado completo ↓</button>
+    </div>
+    <p class="vh" id="kpiVivo" aria-live="polite"></p>
+  </nav>
+</header>
+
+<main id="conteudo" class="pagina" tabindex="-1">
+
+  <!-- ===================== INÍCIO ===================== -->
+  <section class="etapa inicio" id="etapa0" data-etapa="0" aria-labelledby="t0" hidden>
+    <div class="ini-hero">
+      <p class="sobre">Exercício académico · Orçamento do Estado 2027</p>
+      <h1 id="t0">E se fosses tu a decidir o Orçamento do Estado?</h1>
+      <p class="lead">Partes da proposta real do Governo para 2027. Escolhes impostos e despesas, vês a receita, a despesa, o saldo e a dívida mudarem em tempo real e, no fim, comparas o teu orçamento com as propostas anunciadas pelos partidos.</p>
+      <div class="ini-acoes">
+        <button type="button" class="btn prim grande" data-ir="1">Começar · 10 a 15 minutos</button>
+        <button type="button" class="btn sec-btn" data-ir="2">Ir direto ao orçamento</button>
+        <button type="button" class="btn sec-btn" id="iniContinuar" hidden></button>
+      </div>
+    </div>
+    <div class="ini-kpis" id="iniKpis" aria-label="Proposta do Governo para 2027"></div>
+    <div class="ini-mapa cartao">
+      <div class="ini-mapa-cab"><h2>Para onde vão os 143 mil milhões de euros</h2><span class="peq mut" id="iniMapaFonte"></span></div>
+      <div id="iniMapa"></div>
+    </div>
+    <h2 class="sec">O que podes fazer</h2>
+    <ol class="ini-passos">
+      <li><button type="button" data-ir="1"><span class="ini-n">1</span><strong>Compreender</strong><span>Doze conceitos e seis gráficos sobre as contas públicas, e uma simulação: como pagar 1 000 M€ a mais para o SNS?</span></button></li>
+      <li><button type="button" data-ir="2"><span class="ini-n">2</span><strong>O meu orçamento</strong><span>46 medidas de receita e despesa, cada uma com fonte, método e grau de incerteza.</span></button></li>
+      <li><button type="button" data-ir="3"><span class="ini-n">3</span><strong>Perfil orçamental</strong><span>Resultado, riscos, regras europeias e a tua posição na bússola orçamental.</span></button></li>
+      <li><button type="button" data-ir="4"><span class="ini-n">4–6</span><strong>Comparar e combinar</strong><span>Com cenários exemplificativos e com os orçamentos que resultam das medidas anunciadas por cada partido.</span></button></li>
+      <li><button type="button" data-ir="7"><span class="ini-n">7</span><strong>O impacto na minha vida</strong><span>Quanto mudam o teu rendimento ou os impostos da tua empresa com as medidas que escolheste. Os dados que introduzes não são guardados.</span></button></li>
+    </ol>
+    <aside class="ini-aviso" aria-labelledby="iniAvisoT">
+      <h2 id="iniAvisoT">Exercício académico</h2>
+      <p>Esta aplicação é um exercício académico, construído apenas com informação pública que qualquer cidadão pode consultar: o Relatório do Orçamento do Estado para 2027 (Ministério das Finanças), a análise do Conselho das Finanças Públicas, a execução orçamental da Entidade Orçamental e notícias sobre as propostas dos partidos.</p>
+      <p>Não é uma ferramenta oficial, não está associada a nenhuma entidade pública nem partido e não recomenda voto. Os resultados são simplificações: mostram o efeito direto das escolhas num ano. Cada número tem uma etiqueta que diz se é oficial, estimado, calculado ou ilustrativo.</p>
+    </aside>
+  </section>
+
+  <!-- ===================== ETAPA 1 ===================== -->
+  <section class="etapa" id="etapa1" data-etapa="1" aria-labelledby="t1">
+    <header class="cabeca">
+      <p class="sobre">Etapa 1 de 7 · Compreender</p>
+      <h1 id="t1">Compreender o orçamento e as escolhas</h1>
+      <p class="lead">Antes de decidir, vale a pena perceber de onde vem e para onde vai o dinheiro das Administrações Públicas. Os números são os da proposta do Orçamento do Estado para 2027.</p>
+    </header>
+
+    <div class="numeros" id="e1Numeros"></div>
+
+    <figure class="fluxo" id="e1Fluxo" aria-labelledby="e1FluxoLeg"></figure>
+
+    <h2 class="sec">Doze conceitos em linguagem simples</h2>
+    <div class="conceitos" id="e1Conceitos"></div>
+
+    <aside class="nota-caixa" id="e1Oticas"></aside>
+
+    <h2 class="sec">O orçamento em gráficos</h2>
+    <p class="mut">Seis imagens que ilustram os conceitos acima com os números da proposta para 2027. Cada uma indica a fonte e a natureza dos valores.</p>
+    <div class="graf-grelha" id="e1Graficos"></div>
+
+    <div class="parte-sep" id="parteEscolhas">
+      <p class="sobre">Parte 2 · Explorar e decidir</p>
+      <h2 class="parte-t">As escolhas têm consequências</h2>
+      <p class="lead">Agora que conheces as contas do Estado, experimenta tomar uma decisão, encontrar financiamento e perceber o impacto no saldo. Esta simulação usa valores ilustrativos para mostrar o mecanismo: não é uma previsão oficial.</p>
+    </div>
+
+
+    <h2 class="sec"><span class="sec-n">2.1</span> O desafio: reforçar o SNS</h2>
+    <div class="grelha3" id="e2Desafio"></div>
+    <div class="destaque"><strong>Conceito-chave:</strong> uma medida pode ser desejável e, ainda assim, precisar de financiamento. O simulador não decide por ti; mostra o compromisso orçamental.</div>
+
+    <h2 class="sec"><span class="sec-n">2.2</span> Escolhe como financiar</h2>
+    <div class="e2-escolha">
+      <fieldset class="opcoes" id="e2Presets">
+        <legend>Ponto de partida</legend>
+      </fieldset>
+      <div class="cartao e2-ajuste">
+        <h3>Ajusta os montantes</h3>
+        <p class="mut peq">As três fontes repartem os mesmos 1 000 M€. Quando uma sobe, as outras descem para nada ser contado duas vezes.</p>
+        <div id="e2Sliders"></div>
+        <div class="reparticao" id="e2Barra" role="img"></div>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="sec-n">2.3</span> Vê como as contas mudam</h2>
+    <div class="grelha4" id="e2Resultado"></div>
+    <div class="e2-fontes" id="e2Fontes"></div>
+    <div class="destaque" id="e2Licao"></div>
+    <p class="mut peq">O cálculo mostra apenas o efeito orçamental direto. Não modela impactos económicos indiretos, juros futuros nem efeitos sobre a qualidade dos serviços.</p>
+
+    <h2 class="sec"><span class="sec-n">2.4</span> Quatro caminhos lado a lado</h2>
+    <p class="mut">Os mesmos 1 000 M€ pagos de três maneiras diferentes, e a tua combinação. As barras mostram a variação face à proposta, em M€, à mesma escala.</p>
+    <div class="caminhos" id="e2Caminhos"></div>
+
+    <div class="acoes-etapa">
+      <button type="button" class="btn sec-btn" id="e2Outra">↻ Experimentar outra combinação</button>
+      <div class="acoes-dir">
+        <button type="button" class="btn sec-btn" id="e2Levar">Levar o reforço do SNS para o meu orçamento</button>
+        <button type="button" class="btn prim" data-ir="2">Seguir para O meu orçamento →</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== ETAPA 2 ===================== -->
+  <section class="etapa" id="etapa2" data-etapa="2" aria-labelledby="t2" hidden>
+    <header class="cabeca">
+      <p class="sobre">Etapa 2 de 7 · O meu orçamento</p>
+      <h1 id="t2">O meu orçamento</h1>
+      <p class="lead">Parte da proposta do Governo e escolhe medidas de receita e despesa. O saldo é recalculado a cada alteração. Cada montante tem uma etiqueta que diz se é oficial, estimado, calculado ou ilustrativo.</p>
+    </header>
+
+    <div class="e3">
+      <div class="e3-principal">
+        <div class="barra-ferr">
+          <div class="filtros-linha">
+            <details class="filtros-caixa" id="e3FiltrosCaixa">
+              <summary><span class="filtros-t">Filtros</span><span class="filtros-estado" id="e3FiltrosEstado">todas as categorias</span></summary>
+              <div class="filtros" id="e3Filtros" role="group" aria-label="Filtrar por categoria"></div>
+            </details>
+            <button type="button" class="btn sec-btn" id="e3LimparFiltros" disabled>Limpar filtros</button>
+          </div>
+          <div class="ferr-acoes">
+            <button type="button" class="btn sec-btn" id="e3Repor">Repor a proposta</button>
+            <label class="sel-compacto"><span class="vh">Carregar exemplo</span>
+              <select id="e3Exemplo"><option value="">Carregar exemplo…</option></select>
+            </label>
+            <button type="button" class="btn sec-btn" id="e3Guardar">Guardar cenário</button>
+          </div>
+          <div class="ficheiro-linha" role="group" aria-label="Os teus cenários em ficheiro">
+            <span class="ficheiro-t">Os teus cenários em ficheiro</span>
+            <button type="button" class="btn sec-btn so-local" id="e3FichJson">Guardar JSON</button>
+            <button type="button" class="btn sec-btn so-local" id="e3FichCsv">Guardar CSV</button>
+            <label class="btn sec-btn ficheiro-carregar" for="e3FichEntrada">Carregar JSON ou CSV</label>
+            <input type="file" id="e3FichEntrada" class="vh" accept=".json,.csv,application/json,text/csv">
+            <span class="peq mut ficheiro-nota">Guarda as tuas escolhas num ficheiro e carrega-o noutra visita: os resultados são sempre recalculados com os dados atuais.</span>
+          </div>
+        </div>
+        <div class="aviso-linha" id="e3Toast" role="status" aria-live="polite" hidden></div>
+
+        <details class="pressupostos" id="e3Pressupostos">
+          <summary>Pressupostos do cálculo <span class="mut" id="e3PressResumo"></span></summary>
+          <div class="press-grelha">
+            <label class="campo"><span>PIB nominal 2027 (M€)</span>
+              <input type="number" id="pPib" min="250000" max="450000" step="100" inputmode="numeric">
+              <small id="pPibNota"></small>
+            </label>
+            <label class="campo"><span>Ponto de partida</span>
+              <select id="pPartida"></select>
+              <small>As opções que não são oficiais acrescentam uma linha de ajustamento ilustrativo ao saldo.</small>
+            </label>
+            <label class="campo"><span>Cenário de risco</span>
+              <select id="pRisco"></select>
+              <small id="pRiscoNota"></small>
+            </label>
+            <label class="campo"><span>Subida das taxas de juro de mercado</span>
+              <select id="pJuros">
+                <option value="0">Sem subida adicional</option><option value="25">+25 pontos base (+127 M€ de juros)</option><option value="50">+50 pontos base (+254 M€)</option><option value="75">+75 pontos base (+380 M€)</option><option value="100">+100 pontos base (+505 M€)</option>
+              </select>
+              <small>Sensibilidade oficial dos encargos com juros, em contas nacionais (Quadro 6.7 do Relatório).</small>
+            </label>
+            <label class="campo campo-check"><input type="checkbox" id="pPrudencia">
+              <span>Aplicar desconto de prudência <span class="etq etq-ilustrativo">ilustrativo</span></span>
+              <small>Conta só 80% das receitas extra e poupanças de incerteza média e 50% das de incerteza alta.</small>
+            </label>
+          </div>
+        </details>
+
+        <div id="e3Catalogo" class="catalogo"></div>
+      </div>
+
+      <aside class="e3-painel" aria-labelledby="painelTit">
+        <div class="painel" id="e3Painel">
+          <p class="sobre">O teu orçamento simulado</p>
+          <h2 id="painelTit" class="painel-tit">Resultado em tempo real</h2>
+          <dl class="contas" id="e3Contas"></dl>
+          <div class="regua" id="e3Regua"></div>
+          <div class="efeitos" id="e3Efeitos"></div>
+          <details class="painel-graf" id="e3GrafCaixa" open>
+            <summary>Receitas e despesas: proposta vs. tu</summary>
+            <div id="e3Graf"></div>
+          </details>
+          <div class="estado" id="e3Estado" role="status"></div>
+          <h3 class="painel-sub">O que significa?</h3>
+          <p id="e3Explicacao" class="peq"></p>
+          <div id="e3Avisos"></div>
+          <details class="nao-inclui">
+            <summary>O que este cálculo não inclui</summary>
+            <p class="peq">Efeitos na economia (crescimento, emprego), juros sobre a dívida nova do próprio ano, reações dos contribuintes, execução parcial, efeitos entre medidas além dos assinalados e efeitos nos anos seguintes. Cada medida tem fonte, método e grau de incerteza na sua ficha.</p>
+          </details>
+          <div class="painel-acoes">
+            <button type="button" class="btn prim larga" data-ir="3">Ver o meu perfil →</button>
+            <button type="button" class="btn sec-btn larga" data-relatorio="perfil" data-modo="pdf">Exportar PDF do perfil</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="acoes-etapa">
+      <button type="button" class="btn sec-btn" data-ir="1">← Compreender</button>
+      <button type="button" class="btn prim" data-ir="3">Ver o meu perfil orçamental →</button>
+    </div>
+  </section>
+
+  <!-- ===================== ETAPA 3 ===================== -->
+  <section class="etapa" id="etapa3" data-etapa="3" aria-labelledby="t3" hidden>
+    <header class="cabeca">
+      <p class="sobre">Etapa 3 de 7 · Perfil orçamental</p>
+      <h1 id="t3">Descobre o teu perfil orçamental</h1>
+      <p class="lead">Duas perguntas diferentes, respondidas em separado: que orientação têm as tuas escolhas, e que impacto têm nas contas e na distribuição dos recursos.</p>
+    </header>
+    <div class="rel-barra" role="group" aria-label="Exportar ou imprimir">
+      <button type="button" class="btn prim" data-relatorio="perfil" data-modo="pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg> Exportar PDF</button>
+      <button type="button" class="btn sec-btn" data-relatorio="perfil" data-modo="imprimir">Imprimir</button>
+      <span class="peq mut">Relatório com capa, o teu nome, gráficos a cores e rodapé MyOE2027 em todas as páginas.</span>
+    </div>
+
+    <div class="grelha3 resumo" id="e4Resumo"></div>
+
+    <div class="grelha2">
+      <div class="cartao">
+        <h3>Cenário inicial vs. o teu cenário</h3>
+        <p class="peq mut">Variações face à proposta do Governo, todas à mesma escala. O traço marca a proposta.</p>
+        <div id="e4Inicial"></div>
+      </div>
+      <div class="cartao">
+        <h3>Receitas e despesas</h3>
+        <div id="e4RD"></div>
+      </div>
+    </div>
+    <div class="cartao">
+      <h3>Saldo e dívida: de onde vimos e o teu 2027</h3>
+      <div id="e4Evol"></div>
+    </div>
+    <div class="grelha2">
+      <div class="cartao">
+        <h3>Composição da despesa de 2027</h3>
+        <p class="peq mut">Natureza económica da despesa das Administrações Públicas (Quadro 3.1). A área de cada bloco é proporcional ao montante.</p>
+        <div id="e4Comp"></div>
+      </div>
+      <div class="cartao">
+        <h3>As tuas alterações por área</h3>
+        <p class="peq mut">Efeito no saldo, em M€, somado por categoria de medidas.</p>
+        <div id="e4Areas"></div>
+      </div>
+    </div>
+
+    <h2 class="sec">Medidas com maior efeito</h2>
+    <div class="tabela-env"><table class="tabela" id="e4Medidas"></table></div>
+
+    <h2 class="sec"><span class="sec-n">1</span> Que orientação têm as tuas escolhas?</h2>
+    <div class="e4-bussola">
+      <figure class="bussola-fig" id="e4Bussola"></figure>
+      <div class="bussola-texto" id="e4BussolaTexto" aria-live="polite"></div>
+    </div>
+
+    <h2 class="sec"><span class="sec-n">2</span> Que impacto têm nas contas e na distribuição?</h2>
+    <div class="grelha2">
+      <div class="cartao">
+        <h3>Destinatários diretos</h3>
+        <p class="mut peq">Efeito direto em M€, face à proposta, pelo grupo a que cada medida se dirige. Classificação simplificada, não é uma análise de incidência.</p>
+        <div class="barras" id="e4Grupos"></div>
+      </div>
+      <div class="cartao">
+        <h3>Sustentabilidade indicativa</h3>
+        <div id="e4Sustent"></div>
+      </div>
+    </div>
+    <div class="cartao">
+      <h3>Riscos e compromissos</h3>
+      <ul class="verif" id="e4Riscos"></ul>
+    </div>
+
+    <details class="cartao sensib">
+      <summary><strong>E se a economia reagir?</strong> <span class="etq etq-ilustrativo">simulação ilustrativa</span></summary>
+      <p class="peq">Não existe aqui um modelo validado da reação da economia às medidas. Esta simulação deixa-te escolher os parâmetros e mostra a ordem de grandeza. <strong>Nunca entra nos resultados principais.</strong></p>
+      <div id="e4Sensib"></div>
+    </details>
+
+    <div class="parecer" id="e4Parecer"></div>
+
+    <div class="acoes-etapa">
+      <button type="button" class="btn sec-btn" data-ir="2">← Ajustar o orçamento</button>
+      <div class="acoes-dir">
+        <button type="button" class="btn sec-btn" id="e4Guardar">Guardar cenário</button>
+        <button type="button" class="btn prim" data-ir="4">Seguir para o Comparador →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ETAPA 4 ===================== -->
+  <section class="etapa" id="etapa4" data-etapa="4" aria-labelledby="t4" hidden>
+    <header class="cabeca">
+      <p class="sobre">Etapa 4 de 7 · Comparador</p>
+      <h1 id="t4">Comparador</h1>
+      <p class="lead">Coloca dois cenários lado a lado: a proposta do Governo, o teu orçamento, versões que guardaste e exemplos com prioridades diferentes.</p>
+    </header>
+    <div class="rel-barra" role="group" aria-label="Exportar ou imprimir">
+      <button type="button" class="btn prim" data-relatorio="comparador" data-modo="pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg> Exportar PDF</button>
+      <button type="button" class="btn sec-btn" data-relatorio="comparador" data-modo="imprimir">Imprimir</button>
+      <span class="peq mut">Relatório com capa, o teu nome, gráficos a cores e rodapé MyOE2027 em todas as páginas.</span>
+    </div>
+
+    <div class="cartao">
+      <div class="comp-sel">
+        <label class="campo"><span>Cenário A</span><select id="e5A"></select></label>
+        <span class="vs" aria-hidden="true">vs.</span>
+        <label class="campo"><span>Cenário B</span><select id="e5B"></select></label>
+      </div>
+      <div class="tabela-env"><table class="tabela comp" id="e5Tabela"></table></div>
+      <div class="grelha2 comp-extra">
+        <div><h3>Medidas diferentes</h3><div id="e5Diferencas"></div></div>
+        <div><h3>Na bússola</h3><figure class="bussola-fig mini" id="e5Bussola"></figure></div>
+      </div>
+      <h3>Destinatários diretos</h3>
+      <div class="barras duplas" id="e5Grupos"></div>
+    </div>
+
+    <h2 class="sec">Cenários guardados</h2>
+    <div id="e5Guardados" class="guardados"></div>
+
+    <h2 class="sec">Revelar a origem das medidas</h2>
+    <div class="cartao revelar" id="e5Revelar"></div>
+
+    <h2 class="sec">Exportar</h2>
+    <div class="cartao">
+      <p class="peq">O resumo inclui o ano de referência, as medidas escolhidas, os resultados, os pressupostos e as limitações.</p>
+      <div class="exportar">
+        <button type="button" class="btn sec-btn so-local" id="xJson">Descarregar JSON</button>
+        <button type="button" class="btn sec-btn so-local" id="xCsv">Descarregar CSV</button>
+        <button type="button" class="btn sec-btn" id="xCopiar">Copiar resumo</button>
+        <button type="button" class="btn sec-btn" data-relatorio="comparador" data-modo="pdf">Exportar PDF</button>
+      </div>
+      <p class="peq mut so-moldura" hidden>Neste visualizador não é possível descarregar ficheiros. Usa "Copiar resumo", ou abre a aplicação localmente.</p>
+      <label class="vh" for="xTexto">Resumo exportado</label>
+      <textarea id="xTexto" class="exp-texto" readonly hidden></textarea>
+      <p class="peq" id="xMsg" role="status"></p>
+    </div>
+
+    <h2 class="sec">O que levas daqui</h2>
+    <div class="cartao licoes">
+      <ol>
+        <li>Cada euro de despesa nova tem de vir de algum lado: mais receita, menos despesa noutra área ou mais dívida.</li>
+        <li>Orçamentos com o mesmo saldo podem ter destinatários muito diferentes.</li>
+        <li>Receitas pontuais (venda de imóveis, privatizações) não pagam despesas permanentes nos anos seguintes.</li>
+        <li>Muitos custos são estimativas com incerteza. Os efeitos na economia existem, mas não devem ser assumidos sem um modelo que os sustente.</li>
+      </ol>
+      <div class="acoes-etapa sem-borda">
+        <button type="button" class="btn sec-btn" data-ir="1">Rever a etapa Compreender</button>
+        <div class="acoes-dir" id="recomecarCaixa">
+          <button type="button" class="btn perigo" id="recomecar">Recomeçar a experiência</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== ETAPA 5 ===================== -->
+  <section class="etapa" id="etapa5" data-etapa="5" aria-labelledby="t5" hidden>
+    <header class="cabeca">
+      <p class="sobre">Etapa 5 de 7 · Orçamento dos partidos</p>
+      <h1 id="t5">O teu orçamento e os dos partidos</h1>
+      <p class="lead">Cada partido aparece aqui como um orçamento: a proposta do Governo com todas as medidas que o partido anunciou e que existem neste simulador. Compara saldos, dívida, medidas e posição na bússola.</p>
+    </header>
+    <div class="cartao revelar" id="e6Porta"></div>
+    <div id="e6Conteudo" hidden>
+    <div class="rel-barra" role="group" aria-label="Exportar ou imprimir">
+      <button type="button" class="btn prim" data-relatorio="partidos" data-modo="pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg> Exportar PDF</button>
+      <button type="button" class="btn sec-btn" data-relatorio="partidos" data-modo="imprimir">Imprimir</button>
+      <span class="peq mut">Relatório com capa, o teu nome, gráficos a cores e rodapé MyOE2027 em todas as páginas.</span>
+    </div>
+      <div class="cartao">
+        <h3>Resultados lado a lado</h3>
+        <div class="tabela-env"><table class="tabela" id="e6Tabela"></table></div>
+      </div>
+      <div class="grelha2">
+        <div class="cartao">
+          <h3>Saldo orçamental</h3>
+          <p class="peq mut">Em M€, por ordem alfabética depois do teu orçamento e da proposta. O traço é a proposta do Governo.</p>
+          <div id="e6Saldos"></div>
+        </div>
+        <div class="cartao">
+          <h3>Na bússola</h3>
+          <figure class="bussola-fig" id="e6Bussola"></figure>
+        </div>
+      </div>
+      <div class="cartao">
+        <h3>Medida a medida</h3>
+        <p class="peq mut">Valor de cada medida em cada orçamento. "—" quer dizer que a medida não está nesse orçamento. Os valores de intervalo dos partidos usam a intensidade-padrão do simulador (marcados com *).</p>
+        <div class="tabela-env"><table class="tabela matriz" id="e6Matriz"></table></div>
+      </div>
+      <div class="acoes-etapa">
+        <button type="button" class="btn sec-btn" data-ir="4">← Comparador</button>
+        <button type="button" class="btn prim" data-ir="6">Combinar propostas →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ETAPA 6 ===================== -->
+  <section class="etapa" id="etapa6" data-etapa="6" aria-labelledby="t6" hidden>
+    <header class="cabeca">
+      <p class="sobre">Etapa 6 de 7 · Combinar propostas</p>
+      <h1 id="t6">Combinar propostas</h1>
+      <p class="lead">Abre cada partido, escolhe as medidas que queres aplicar e vê o resultado no cálculo e na bússola. Podes misturar medidas de vários partidos.</p>
+    </header>
+    <div class="cartao revelar" id="e7Porta"></div>
+    <div id="e7Conteudo" class="e7" hidden>
+    <div class="rel-barra rel-barra-larga" role="group" aria-label="Exportar ou imprimir">
+      <button type="button" class="btn prim" data-relatorio="combinar" data-modo="pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg> Exportar PDF</button>
+      <button type="button" class="btn sec-btn" data-relatorio="combinar" data-modo="imprimir">Imprimir</button>
+      <span class="peq mut">Relatório com capa, o teu nome, gráficos a cores e rodapé MyOE2027 em todas as páginas.</span>
+    </div>
+      <div class="e7-lista">
+        <div class="ferr-acoes"><button type="button" class="btn sec-btn" id="e7Limpar">Limpar seleção</button><span class="peq mut" id="e7Conta"></span></div>
+        <div class="aviso-linha" id="e7Toast" role="status" aria-live="polite" hidden></div>
+        <div id="e7Partidos"></div>
+      </div>
+      <aside class="e7-painel">
+        <div class="painel" id="e7Painel">
+          <p class="sobre">A tua seleção</p>
+          <h2 class="painel-tit">Resultado em tempo real</h2>
+          <dl class="contas" id="e7Contas"></dl>
+          <div id="e7Graf"></div>
+          <figure class="bussola-fig mini" id="e7Bussola"></figure>
+          <div id="e7Lista"></div>
+          <div class="painel-acoes">
+            <button type="button" class="btn prim larga" id="e7Juntar">Juntar ao meu orçamento</button>
+            <button type="button" class="btn sec-btn larga" id="e7Substituir">Substituir o meu orçamento por esta seleção</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="acoes-etapa">
+      <span></span>
+      <button type="button" class="btn prim" data-ir="7">Ver o impacto na minha vida →</button>
+    </div>
+  </section>
+  <!-- ===================== ETAPA 7 ===================== -->
+  <section class="etapa" id="etapa7" data-etapa="7" aria-labelledby="t7" hidden>
+    <header class="cabeca">
+      <p class="sobre">Etapa 7 de 7 · O impacto na minha vida</p>
+      <h1 id="t7">O impacto na minha vida</h1>
+      <p class="lead">Já exploraste as opções para o Orçamento do Estado. Agora podes perceber como as tuas escolhas podem afetar o teu rendimento ou a tua empresa.</p>
+    </header>
+
+    <div class="imp-chave cartao">
+      <p><strong>Esta simulação estima quanto muda o teu rendimento líquido, ou o resultado da tua empresa, entre 2026 e 2027, consoante o Orçamento do Estado que escolheres.</strong></p>
+      <div class="imp-cenarios">
+        <div><span class="imp-tag imp-tag-a">2026</span> Regras em vigor: tabela de IRS, mínimo de existência e IRC de 2026 (Orçamento do Estado para 2026).</div>
+        <div><span class="imp-tag imp-tag-b">2027</span> Proposta do OE 2027 com as medidas do cenário que escolheres abaixo.</div>
+      </div>
+      <label class="campo imp-escolha"><span>Cenário de Orçamento do Estado para 2027</span><select id="impCenario" autocomplete="off"></select></label>
+      <p class="peq" id="impMedidasResumo"></p>
+    </div>
+
+    <aside class="imp-privacidade" id="impPrivacidade" aria-label="Privacidade"></aside>
+
+    <h2 class="sec">Escolhe o simulador</h2>
+    <div class="imp-modulos" role="group" aria-label="Simulador">
+      <button type="button" class="imp-mod" data-imp-mod="rendimento" aria-pressed="false"><strong>O meu rendimento</strong><span>Trabalho por conta de outrem, trabalho independente ou pensão</span></button>
+      <button type="button" class="imp-mod" data-imp-mod="empresa" aria-pressed="false"><strong>A minha empresa</strong><span>Opcional: IRC, derramas e TSU de uma sociedade</span></button>
+    </div>
+
+    <div id="impRendimento" class="imp-bloco" hidden>
+      <div class="imp-perfis" role="group" aria-label="Perfil">
+        <button type="button" class="imp-perfil" data-imp-perfil="conta_outrem" aria-pressed="false">Sou trabalhador por conta de outrem</button>
+        <button type="button" class="imp-perfil" data-imp-perfil="independente" aria-pressed="false">Sou trabalhador independente</button>
+        <button type="button" class="imp-perfil" data-imp-perfil="pensionista" aria-pressed="false">Sou pensionista</button>
+      </div>
+      <form id="impFormPessoa" class="cartao imp-form" autocomplete="off" novalidate hidden>
+        <fieldset class="imp-grupo"><legend>Rendimento</legend>
+          <label class="campo"><span id="impAnualRot">Salário bruto anual em 2026 (€)</span><input type="text" inputmode="decimal" autocomplete="off" id="impAnual" placeholder="ex.: 21 000"><small id="impAnualAjuda">Total de 2026, antes de impostos e descontos, incluindo subsídios de férias e Natal.</small></label>
+          <label class="campo"><span id="impAnual27Rot">Previsto para 2027 (€, opcional)</span><input type="text" inputmode="decimal" autocomplete="off" id="impAnual27" placeholder="igual ao de 2026"><small>Preenche se o teu rendimento bruto mudar em 2027 (aumento, atualização da pensão). Vazio: igual ao de 2026.</small></label>
+          <label class="campo" data-perfis="conta_outrem pensionista"><span>Em quantos pagamentos recebes</span><select id="impPagamentos" autocomplete="off"><option value="14">14 (com subsídios de férias e Natal)</option><option value="12">12</option></select><small>Não muda o imposto anual: serve para mostrar o valor por pagamento.</small></label>
+          <label class="campo campo-check" data-perfis="conta_outrem"><input type="checkbox" id="impAP" autocomplete="off"><span>Trabalho na Administração Pública<small>Só assim conta o aumento salarial adicional da AP, se o escolheste.</small></span></label>
+          <label class="campo" data-perfis="independente"><span>Regime fiscal</span><select id="impRegime" autocomplete="off"><option value="simplificado">Regime simplificado</option><option value="organizada">Contabilidade organizada</option></select></label>
+          <label class="campo" data-perfis="independente"><span>Tipo de atividade</span><select id="impAtividade" autocomplete="off"><option value="profissoes151">Profissão da tabela do art. 151.º do CIRS (coeficiente 0,75)</option><option value="outrosServicos">Outras prestações de serviços (0,35)</option><option value="vendas">Vendas, restauração e hotelaria (0,15)</option></select></label>
+          <label class="campo" data-perfis="independente" data-so-servicos><span>Despesas com faturas da atividade (€ por ano)</span><input type="text" inputmode="decimal" autocomplete="off" id="impDespesas" placeholder="0 se não tiveres"><small>Contam para a regra dos 15% do regime simplificado.</small></label>
+          <label class="campo campo-check" data-perfis="independente"><input type="checkbox" id="impENI" autocomplete="off"><span>Sou empresário em nome individual<small>Taxa de Segurança Social de 25,2% em vez de 21,4%.</small></span></label>
+        </fieldset>
+        <fieldset class="imp-grupo"><legend>Agregado familiar</legend>
+          <label class="campo"><span>Estado civil</span><select id="impEstado" autocomplete="off"><option value="solteiro">Solteiro, divorciado ou viúvo</option><option value="casado">Casado ou em união de facto</option></select></label>
+          <label class="campo" data-casado><span>Tributação</span><select id="impTributacao" autocomplete="off"><option value="separada">Separada</option><option value="conjunta">Conjunta</option></select></label>
+          <label class="campo" data-conjunta><span>Rendimento bruto anual do cônjuge (€)</span><input type="text" inputmode="decimal" autocomplete="off" id="impConjuge" placeholder="0 se não tiver"></label>
+          <label class="campo" data-conjunta><span>Tipo de rendimento do cônjuge</span><select id="impConjugeTipo" autocomplete="off"><option value="trabalho">Trabalho por conta de outrem</option><option value="pensao">Pensão</option></select></label>
+          <label class="campo"><span>Número de dependentes</span><input type="text" inputmode="numeric" autocomplete="off" id="impDep" value="0"></label>
+          <label class="campo" data-dependentes><span>Dos quais com até 3 anos</span><input type="text" inputmode="numeric" autocomplete="off" id="impDep3" value="0"></label>
+          <label class="campo" data-dependentes><span>Dos quais com 4 a 6 anos</span><input type="text" inputmode="numeric" autocomplete="off" id="impDep6" value="0"></label>
+          <label class="campo"><span>Região fiscal</span><select id="impRegiao" autocomplete="off"><option value="continente">Continente</option><option value="acores">Açores</option><option value="madeira">Madeira</option></select></label>
+        </fieldset>
+        <details class="imp-grupo imp-opcional"><summary>Outros rendimentos anuais (opcional)</summary>
+          <label class="campo"><span>Valor anual (€)</span><input type="text" inputmode="decimal" autocomplete="off" id="impOutros" placeholder="0"></label>
+          <label class="campo"><span>Como são tributados</span><select id="impOutrosTipo" autocomplete="off"><option value="englobados">Juntos com o trabalho ou a pensão (englobados)</option><option value="parte">À parte (rendas, juros, dividendos com taxa própria)</option></select></label>
+        </details>
+        <p class="imp-erros" id="impErrosPessoa" role="alert" hidden></p>
+        <div class="imp-form-acoes"><button type="submit" class="btn prim">Calcular o impacto</button></div>
+      </form>
+    </div>
+
+    <div id="impEmpresa" class="imp-bloco" hidden>
+      <form id="impFormEmpresa" class="cartao imp-form" autocomplete="off" novalidate>
+        <fieldset class="imp-grupo"><legend>A minha empresa</legend>
+          <p class="peq mut imp-nota-form">Indica os valores de 2026. O simulador usa os mesmos valores em 2027, para isolar o efeito das regras fiscais.</p>
+          <label class="campo"><span>Tipo de entidade</span><select id="impTipoEnt" autocomplete="off"><option value="sociedade">Sociedade</option><option value="eni">Empresário em nome individual</option></select></label>
+          <label class="campo" data-sociedade><span>Dimensão</span><select id="impDimensao" autocomplete="off"><option value="">Escolhe…</option><option value="micro">Micro</option><option value="pequena">Pequena</option><option value="media">Média</option><option value="grande">Grande</option></select></label>
+          <label class="campo" data-sociedade><span>Volume de negócios anual (€)</span><input type="text" inputmode="decimal" autocomplete="off" id="impVolume" placeholder="opcional"><small>Só informativo: o volume de negócios não é lucro.</small></label>
+          <label class="campo" data-sociedade><span>Resultado antes de impostos (€)</span><input type="text" inputmode="decimal" autocomplete="off" id="impRAI" placeholder="pode ser negativo"></label>
+          <label class="campo" data-sociedade><span>Despesas anuais com pessoal (€)</span><input type="text" inputmode="decimal" autocomplete="off" id="impPessoal" placeholder="0 se não tiver trabalhadores"></label>
+          <label class="campo" data-sociedade><span>Esse valor já inclui a TSU do empregador?</span><select id="impInclTSU" autocomplete="off"><option value="sim">Sim (remunerações + TSU)</option><option value="nao">Não (só remunerações)</option></select></label>
+          <label class="campo" data-sociedade><span>Número de trabalhadores</span><input type="text" inputmode="numeric" autocomplete="off" id="impTrab" placeholder="opcional"></label>
+          <label class="campo" data-sociedade><span>Derrama municipal do teu município (%)</span><input type="text" inputmode="decimal" autocomplete="off" id="impDerrama" placeholder="ex.: 1,5 (deixa vazio se não souberes)"><small>Cada município fixa a sua taxa, até 1,5%. Sem ela, a derrama municipal fica por calcular.</small></label>
+        </fieldset>
+        <p class="imp-erros" id="impErrosEmpresa" role="alert" hidden></p>
+        <div class="imp-form-acoes"><button type="submit" class="btn prim">Calcular o impacto</button></div>
+      </form>
+    </div>
+
+    <div id="impResultados" class="imp-resultados" aria-live="polite"></div>
+    <div class="imp-exportar cartao" id="impExportar" hidden>
+      <div><strong>Exportar</strong><p class="peq mut">O PDF inclui os teus valores. Só fica no ficheiro que guardares ou imprimires.</p></div>
+      <div class="acoes-dir">
+        <button type="button" class="btn sec-btn" data-imp-rel="impacto" data-modo="pdf">Exportar PDF do impacto</button>
+        <button type="button" class="btn sec-btn" data-imp-rel="impacto" data-modo="imprimir">Imprimir</button>
+        <button type="button" class="btn prim" data-imp-rel="completo" data-modo="pdf">Exportar a análise completa (PDF)</button>
+      </div>
+    </div>
+
+    <div class="acoes-etapa">
+      <button type="button" class="btn sec-btn" id="impVoltar">← Voltar às minhas escolhas</button>
+      <div class="acoes-dir">
+        <button type="button" class="btn sec-btn" id="impAlterar" hidden>Alterar os meus dados</button>
+        <button type="button" class="btn perigo" id="impLimpar">Limpar os meus dados</button>
+      </div>
+    </div>
+    <p class="peq mut imp-aviso-final">Estimativas pedagógicas: 2026 com as regras em vigor; 2027 com as regras da Proposta de Lei do OE 2027 (não aprovada) e as medidas do cenário escolhido. Não substituem aconselhamento fiscal ou contabilístico. Os dados que introduzes nesta etapa são apagados quando sais dela.</p>
+  </section>
+
+  <!-- ===================== DOCUMENTAÇÃO ===================== -->
+  <section class="etapa doc" id="etapaDoc" data-etapa="doc" aria-labelledby="tDoc" hidden>
+    <div class="doc-topo">
+      <button type="button" class="btn sec-btn doc-voltar" data-ir="0">← Voltar à página principal</button>
+      <nav class="doc-tabs" id="docTabs" aria-label="Páginas da documentação"></nav>
+    </div>
+    <header class="cabeca">
+      <p class="sobre">Documentação</p>
+      <h1 id="tDoc"></h1>
+      <p class="lead" id="docResumo"></p>
+    </header>
+    <div class="doc-layout">
+      <nav class="doc-indice cartao" id="docIndice" aria-label="Nesta página"></nav>
+      <article class="doc-corpo" id="docCorpo"></article>
+    </div>
+    <div class="acoes-etapa">
+      <button type="button" class="btn prim" data-ir="0">← Voltar à página principal</button>
+      <button type="button" class="btn sec-btn" id="docTopo">↑ Topo da página</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape-in">
+    <p class="myoe">Resulta de um exercício académico criado com a app <a href="#inicio" data-ir="0" class="myoe-link">MyOE2027</a>.</p>
+    <p><strong>Nota de rigor.</strong> Os totais de referência vêm de fontes oficiais. Muitos custos de medidas são estimativas ou valores ilustrativos, sempre identificados. O cálculo mostra o efeito direto num ano, em contas nacionais, e não substitui as projeções do Ministério das Finanças, do Conselho das Finanças Públicas ou da UTAO. A aplicação não recomenda voto nem classifica partidos.</p>
+    <p class="leg">
+      <span class="etq etq-oficial">oficial</span> publicado por entidade pública (inclui as previsões da proposta)
+      <span class="etq etq-estimado">estimado</span> estimativa de uma entidade identificada (custos de medidas, CFP)
+      <span class="etq etq-calculado">calculado</span> derivado pelo simulador com método explícito
+      <span class="etq etq-ilustrativo">ilustrativo</span> sem base; serve só para simular
+      <span class="etq-val">⚑ pendente</span> por validar na fonte oficial
+    </p>
+    <details class="fontes-lista">
+      <summary>Fontes e datas de consulta</summary>
+      <ol id="listaFontes"></ol>
+    </details>
+    <div class="autor">
+      <p><strong>Contacto:</strong> <a href="mailto:joao.m.rosario@gmail.com?subject=O%20meu%20or%C3%A7amento%20de%20Estado" id="emailLink">joao.m.rosario@gmail.com</a></p>
+      <p>© 2026 João Rosário. Todos os direitos reservados. Exercício académico, atualizado a 31 de outubro de 2026.</p>
+    </div>
+    <nav class="doc-links" aria-label="Documentação">
+      <span class="peq mut">Documentação:</span>
+      <a href="#doc-instrucoes" data-doc="instrucoes">Instruções</a>
+      <a href="#doc-metodologia" data-doc="metodologia">Metodologia</a>
+      <a href="#doc-fontes" data-doc="fontes">Fontes</a>
+      <span class="peq mut">· Cada visita começa do zero: as escolhas não ficam guardadas.</span>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="dlgRel" class="dlg" aria-labelledby="dlgRelT">
+  <form method="dialog" id="dlgRelForm">
+    <p class="sobre" id="dlgRelTipo"></p>
+    <h2 id="dlgRelT">Exportar PDF</h2>
+    <label class="campo"><span id="dlgRelNomeRot">O teu nome, para a capa e o rodapé</span><input type="text" id="dlgRelNome" required maxlength="80" autocomplete="name" placeholder="Nome e apelido"></label>
+    <p class="peq mut" id="dlgRelComo"></p>
+    <p class="peq imp-dlg-nota" id="dlgRelPessoal" hidden></p>
+    <div class="dlg-acoes">
+      <button type="submit" value="cancelar" class="btn sec-btn" formnovalidate>Cancelar</button>
+      <button type="submit" value="ok" class="btn prim" id="dlgRelOk">Criar relatório</button>
+    </div>
+  </form>
+</dialog>
+<section id="relatorio" class="relatorio" aria-hidden="true"></section>
+
+<script src="data/fontes.js"></script>
+<script src="data/referencia-2027.js"></script>
+<script src="data/medidas.js"></script>
+<script src="data/cenarios.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/bussola.js"></script>
+<script src="js/partidos.js"></script>
+<script src="js/cenario-ficheiro.js"></script>
+<script src="data/parametros-2027.js"></script>
+<script src="data/impacto-medidas.js"></script>
+<script src="js/impacto.js"></script>
+<script src="js/graficos.js"></script>
+<script src="data/documentacao.js"></script>
+<script src="js/app.js"></script>
+<script src="js/impacto-ui.js"></script>
+</body>
+</html>
