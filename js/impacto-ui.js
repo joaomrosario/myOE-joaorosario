@@ -401,7 +401,7 @@
         N.q(3, 'Contas do Estado em 2027 neste cenário', H.tabela(['Indicador', 'Valor'], [['Saldo orçamental', mEur(contas.S, true)], ['Saldo (% do PIB)', (contas.Spct >= 0 ? '+' : '−') + agrupar(Math.abs(contas.Spct), 2) + '%'], ['Variação do saldo face à proposta', mEur(contas.dS, true)], ['Dívida pública (% do PIB)', agrupar(contas.dividaPct, 1) + '%']], ['', 'n']), 'Relatório da Proposta de OE 2027; cálculos MyOE2027 (efeito direto, um ano).');
       var c4 = N.q(4, 'Os mesmos dados em cada cenário (€ por ano)', H.tabela(['Cenário', 'Medidas', '2027 − 2026', 'Das quais: medidas'],
         lista.map(function (c) { var t = [esc(c.nome) + (c.id === o.id ? ' <b>(escolhido)</b>' : ''), String(c.nMedidas), difEur(c.total), difEur(c.medidas)]; return c.id === o.id ? { c: t, classe: 'rel-destaque' } : t; }), ['', 'n', 'n', 'n']),
-        'cálculos MyOE2027. Orçamentos dos partidos construídos a partir de anúncios noticiados, não validados.') +
+        'cálculos MyOE2027. Orçamentos dos partidos construídos a partir de propostas de alteração e anúncios noticiados, não validados.') +
         (!cenarios.partidosRevelados ? '<p>Os orçamentos dos partidos não entram nesta comparação porque a sua origem não foi revelada na etapa 5.</p>' : '');
       var ps = parametrosUsados(empresa ? 'empresa' : u.perfil);
       var c5 = '<h3>O que muda de 2026 para 2027 na proposta do Governo</h3><ul>' + oQueMuda(empresa).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +

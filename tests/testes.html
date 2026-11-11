@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testes do motor — Ministro das Finanças por Um Dia</title>
+<style>
+  :root { --bg: #F1F4F3; --ink: #13201D; --ok: #1D6E44; --ko: #AE271E; --line: #D2DAD7; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0D1513; --ink: #E3EBE8; --ok: #74CC98; --ko: #F08C82; --line: #2D3B37; color-scheme: dark; } }
+  body { margin: 0; padding: 24px max(16px, env(safe-area-inset-left)); background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 1.4rem; } ol { padding-left: 22px; } li { margin: 3px 0; }
+  .ok { color: var(--ok); } .ko { color: var(--ko); font-weight: 700; }
+  .resumo { font-size: 1.1rem; font-weight: 700; border: 2px solid currentColor; display: inline-block; padding: 6px 12px; border-radius: 8px; }
+  code { font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<h1>Testes do motor de cálculo e da bússola</h1>
+<p>Executa os mesmos testes que <code>node tests/testes.js</code>, diretamente no navegador.</p>
+<p id="resumo" class="resumo">A executar…</p>
+<ol id="lista"></ol>
+<script src="../data/fontes.js"></script>
+<script src="../data/referencia-2027.js"></script>
+<script src="../data/medidas.js"></script>
+<script src="../data/cenarios.js"></script>
+<script src="../js/motor.js"></script>
+<script src="../js/bussola.js"></script>
+<script src="../js/partidos.js"></script>
+<script src="../js/cenario-ficheiro.js"></script>
+<script src="../data/parametros-2027.js"></script>
+<script src="../data/impacto-medidas.js"></script>
+<script src="../js/impacto.js"></script>
+<script src="../data/documentacao.js"></script>
+<script src="testes.js"></script>
+<script>
+  (function () {
+    var r = window.MF_TESTES, lista = document.getElementById('lista'), res = document.getElementById('resumo');
+    r.resultados.forEach(function (t) {
+      var li = document.createElement('li');
+      li.className = t.ok ? 'ok' : 'ko';
+      li.textContent = (t.ok ? '✓ ' : '✗ ') + t.nome + (t.ok ? '' : ' — ' + t.erro);
+      lista.appendChild(li);
+    });
+    res.textContent = r.ok + '/' + r.total + ' testes passaram';
+    res.className = 'resumo ' + (r.ok === r.total ? 'ok' : 'ko');
+  })();
+</script>
+</body>
+</html>

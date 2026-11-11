@@ -1,0 +1,12 @@
+# Cabeçalhos HTTP para o Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/)
+# A política de conteúdo proíbe qualquer pedido de rede a partir da página (connect-src 'none'):
+# os dados introduzidos, incluindo os da etapa 7, não podem ser enviados para lado nenhum.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://joaorosario.pt https://*.joaorosario.pt
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

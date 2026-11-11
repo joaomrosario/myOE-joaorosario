@@ -164,8 +164,23 @@
   let docAberto = false;
   /* Avisa outros módulos (Etapa 7) de cada mudança de vista, sem lhes dar acesso ao estado */
   function avisarMudanca(de, para) { try { document.dispatchEvent(new CustomEvent('mf:etapa', { detail: { de: de, para: para } })); } catch (e) { /* sem CustomEvent */ } }
+  /* Capa (porta de entrada): ecrã inteiro, sem barra de etapas nem rodapé */
+  function capaVisivel() { const c = $('capa'); return !!c && !c.hidden; }
+  function mostrarCapa(foco) {
+    const c = $('capa'); if (!c) return;
+    c.hidden = false; document.body.classList.add('em-capa');
+    document.title = TITULO;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sem histórico */ }
+    window.scrollTo(0, 0);
+    if (foco) $('capaComecar').focus({ preventScroll: true });
+  }
+  function esconderCapa() {
+    if (!capaVisivel()) return;
+    $('capa').hidden = true; document.body.classList.remove('em-capa');
+  }
   function irPara(n, opcoes) {
     opcoes = opcoes || {};
+    esconderCapa();
     n = Math.min(7, Math.max(0, Number(n) || 0));
     const anterior = docAberto ? 'doc' : E.etapa;
     docAberto = false;
@@ -900,7 +915,7 @@
     CONT.cenarios.forEach(c => ops.push({ id: c.id, nome: c.nome + ' (ilustrativo)', valores: c.valores, pressupostos: pressupostosIniciais(), grupo: 'ex' }));
     if (E.e5.revelar) {
       if (Object.keys(E.e7.sel).length) ops.push({ id: 'sel7', nome: 'A tua seleção em Combinar propostas', valores: E.e7.sel, pressupostos: pressupostosIniciais(), grupo: 'p' });
-      MED.partidos.forEach(p => ops.push({ id: 'p:' + p, nome: p + ': medidas anunciadas (não validado)', valores: PACOTES[p].valores, pressupostos: pressupostosIniciais(), grupo: 'p' }));
+      MED.partidos.forEach(p => ops.push({ id: 'p:' + p, nome: p + ': propostas noticiadas (não validado)', valores: PACOTES[p].valores, pressupostos: pressupostosIniciais(), grupo: 'p' }));
     }
     return ops;
   }
@@ -914,7 +929,7 @@
       sel.innerHTML = `<optgroup label="Principais">${ops.slice(0, 2).map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` +
         (E.guardados.length ? `<optgroup label="Guardados">${ops.slice(2, 2 + E.guardados.length).map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` : '') +
         `<optgroup label="Exemplos com prioridades diferentes">${ops.filter(o => o.grupo === 'ex').map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` +
-        (E.e5.revelar ? `<optgroup label="Partidos (anúncios não validados)">${ops.filter(o => o.grupo === 'p').map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` : '');
+        (E.e5.revelar ? `<optgroup label="Partidos (propostas noticiadas, não validadas)">${ops.filter(o => o.grupo === 'p').map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` : '');
       sel.value = atual;
     });
     renderComparacao(ops);
@@ -994,15 +1009,15 @@
     let h = `<div class="aviso-forte"><strong>${meta.validada ? 'Base de dados validada' : 'Base de dados por validar'}</strong>
       <p>${esc(meta.motivo)} ${prov({ fonte: [meta.fonteCalendario] })}</p>
       <p>Uma correspondência quer dizer que um partido anunciou algo semelhante. Não quer dizer que a medida do simulador reproduz a sua proposta: o desenho e os montantes podem ser diferentes. Nenhum conjunto de medidas representa integralmente um partido, e esta informação não é uma recomendação de voto. PSD e CDS-PP formam o Governo: as suas escolhas são a própria proposta (o cenário de referência).</p></div>
-      <label class="campo-check campo" style="margin-top:6px"><input type="checkbox" id="e5RevelarChk" ${E.e5.revelar ? 'checked' : ''}><span>Compreendo que estas correspondências vêm de anúncios noticiados e não estão validadas. Quero vê-las.</span></label>`;
+      <label class="campo-check campo" style="margin-top:6px"><input type="checkbox" id="e5RevelarChk" ${E.e5.revelar ? 'checked' : ''}><span>Compreendo que estas correspondências vêm de propostas de alteração e anúncios noticiados, ainda não conferidos com os textos oficiais. Quero vê-las.</span></label>`;
     if (E.e5.revelar) {
       const ativas = CAT.filter(m => E.valores[m.id] !== undefined);
       h += `<h3>As medidas que escolheste</h3>`;
       h += ativas.length ? `<div class="origem-lista">${ativas.map(m => {
         const o = m.origem || [];
-        return `<div class="origem-item"><h4>${esc(m.nome)} <span class="peq mut num">(${fValor(m, E.valores[m.id])})</span></h4>${o.length ? `<ul>${o.slice().sort((a, b) => a.partido.localeCompare(b.partido, 'pt')).map(x => `<li><strong>${esc(x.partido)}</strong>: ${esc(x.formulacao)} <span class="prov">${linkFonte(x.fonte)} · anúncio, não proposta formal</span></li>`).join('')}</ul>` : '<p class="peq mut">Sem correspondência nos anúncios recolhidos.</p>'}</div>`;
+        return `<div class="origem-item"><h4>${esc(m.nome)} <span class="peq mut num">(${fValor(m, E.valores[m.id])})</span></h4>${o.length ? `<ul>${o.slice().sort((a, b) => a.partido.localeCompare(b.partido, 'pt')).map(x => `<li><strong>${esc(x.partido)}</strong>: ${esc(x.formulacao)} <span class="prov">${linkFonte(x.fonte)} · ${x.formal ? 'proposta de alteração (noticiada)' : 'anúncio, não proposta formal'}</span></li>`).join('')}</ul>` : '<p class="peq mut">Sem correspondência nas propostas e anúncios recolhidos.</p>'}</div>`;
       }).join('')}</div>` : '<p class="peq mut">Ainda não escolheste medidas em O meu orçamento.</p>';
-      h += `<h3>Anúncios registados por partido</h3><p class="peq mut">Por ordem alfabética. ✓ indica que a medida correspondente está ativa no teu cenário. Não há pontuação nem ordenação por afinidade.</p><div class="partidos">` +
+      h += `<h3>Propostas e anúncios registados por partido</h3><p class="peq mut">Por ordem alfabética. ✓ indica que a medida correspondente está ativa no teu cenário. Não há pontuação nem ordenação por afinidade.</p><div class="partidos">` +
         MED.partidos.map(p => {
           const ms = CAT.filter(m => (m.origem || []).some(o => o.partido === p));
           return `<div class="partido"><h4>${esc(p)}</h4><ul>${ms.map(m => `<li><span aria-hidden="true">${E.valores[m.id] !== undefined ? '✓' : '·'}</span><span>${esc(m.nome)}${E.valores[m.id] !== undefined ? ' <span class="vh">(escolhida)</span>' : ''}</span></li>`).join('')}</ul></div>`;
@@ -1041,14 +1056,14 @@
   function htmlPorta(n) {
     const meta = MED.origensMeta;
     if (E.e5.revelar) {
-      return `<div class="porta-curta"><span class="marca-v atencao">Simulação</span><span>Orçamentos construídos a partir de anúncios noticiados, não validados, com regras iguais para todos os partidos.</span>
-        <details><summary>Regras e limitações</summary><p class="peq">${esc(meta.motivo)} Quando o partido não indicou um valor, o simulador usa uma intensidade-padrão de ${Partidos.INTENSIDADE_PADRAO * 100}% da amplitude do controlo (descida nos impostos, aumento na despesa). Anúncios alternativos ("e/ou") não entram no pacote. Um pacote não representa o programa completo de nenhum partido e esta comparação não é uma recomendação de voto.</p>
+      return `<div class="porta-curta"><span class="marca-v atencao">Simulação</span><span>Orçamentos construídos a partir das propostas de alteração entregues até 6 de novembro e de anúncios anteriores, tal como noticiados, com regras iguais para todos os partidos.</span>
+        <details><summary>Regras e limitações</summary><p class="peq">${esc(meta.motivo)} Quando a proposta indica um valor, usa-se esse valor (se for temporária, o equivalente anual). Quando não indica, o simulador usa uma intensidade-padrão de ${Partidos.INTENSIDADE_PADRAO * 100}% da amplitude do controlo (descida nos impostos, aumento na despesa). Anúncios alternativos ("e/ou") e propostas que o simulador não consegue representar não entram no pacote. Um pacote não representa o programa completo de nenhum partido e esta comparação não é uma recomendação de voto.</p>
         <label class="campo-check campo"><input type="checkbox" id="porta${n}" checked><span>Mostrar os orçamentos dos partidos (desmarca para os ocultar).</span></label></details></div>`;
     }
     return `<div class="aviso-forte"><strong>Antes de ver os partidos</strong>
-      <p>Os orçamentos dos partidos são construídos pelo simulador a partir de anúncios noticiados, não de propostas formais. ${esc(meta.motivo)}</p>
-      <p>Regras iguais para todos: entram só as medidas anunciadas que existem no catálogo; quando o partido não indicou um valor, o simulador usa uma intensidade-padrão de ${Partidos.INTENSIDADE_PADRAO * 100}% da amplitude do controlo (descida nos impostos, aumento na despesa); anúncios alternativos ("e/ou") não entram no pacote. Um pacote não representa o programa completo de nenhum partido e esta comparação não é uma recomendação de voto.</p></div>
-      <label class="campo-check campo" style="margin-top:6px"><input type="checkbox" id="porta${n}" ${E.e5.revelar ? 'checked' : ''}><span>Compreendo que estes orçamentos são simulações a partir de anúncios não validados. Quero vê-los.</span></label>`;
+      <p>Os orçamentos dos partidos são construídos pelo simulador a partir das propostas de alteração e dos anúncios dos partidos, tal como foram noticiados. ${esc(meta.motivo)}</p>
+      <p>Regras iguais para todos: entram só as propostas que têm medida no catálogo; quando a proposta indica um valor, usa-se esse valor (se for temporária, o equivalente anual); quando não indica, o simulador usa uma intensidade-padrão de ${Partidos.INTENSIDADE_PADRAO * 100}% da amplitude do controlo (descida nos impostos, aumento na despesa); anúncios alternativos ("e/ou") e propostas que o simulador não consegue representar não entram no pacote. Um pacote não representa o programa completo de nenhum partido e esta comparação não é uma recomendação de voto.</p></div>
+      <label class="campo-check campo" style="margin-top:6px"><input type="checkbox" id="porta${n}" ${E.e5.revelar ? 'checked' : ''}><span>Compreendo que estes orçamentos são simulações a partir de propostas e anúncios noticiados, ainda não conferidos com os textos oficiais. Quero vê-los.</span></label>`;
   }
 
   function cenarioDe(id) {
@@ -1067,7 +1082,7 @@
       return { c: c, r: r, b: b };
     });
     $('e6Tabela').innerHTML = `<thead><tr><th>Orçamento</th><th class="n">Medidas</th><th class="n">Var. receitas</th><th class="n">Var. despesas</th><th class="n">Saldo</th><th class="n">Saldo % PIB</th><th class="n">Dívida % PIB</th><th class="n">Despesa líquida</th><th class="n">Parte ilustrativa</th><th></th></tr></thead><tbody>` +
-      linhas.map(({ c, r }) => `<tr class="${c.id === 'tu' ? 'linha-tu' : ''}"><td class="so-nome"><strong>${c.id === 'gov' ? 'Proposta do Governo' : esc(c.nome)}</strong>${c.partido ? '<span class="nv">anúncios, não validado</span>' : c.id === 'gov' ? '<span class="nv">PSD/CDS-PP</span>' : ''}</td>
+      linhas.map(({ c, r }) => `<tr class="${c.id === 'tu' ? 'linha-tu' : ''}"><td class="so-nome"><strong>${c.id === 'gov' ? 'Proposta do Governo' : esc(c.nome)}</strong>${c.partido ? '<span class="nv">propostas noticiadas, não validado</span>' : c.id === 'gov' ? '<span class="nv">PSD/CDS-PP</span>' : ''}</td>
         <td class="n">${r.nAtivas}</td><td class="n ${cls(r.dR)}">${fM(r.dR, true)}</td><td class="n ${cls(r.D - r.referencia.D, true)}">${fM(r.D - r.referencia.D, true)}</td>
         <td class="n ${r.S < 0 ? 'neg' : 'pos'}">${fM(r.S, true)}</td><td class="n">${fPct(r.Spct, 2, true)}</td><td class="n">${fPct(r.dividaPct, 1)}</td>
         <td class="n ${r.despesaLiquida.excede ? 'neg' : ''}">${fPct(r.despesaLiquida.desvio, 2)}${r.despesaLiquida.excede ? ' ▲' : ''}</td><td class="n">${fPct(r.quotaIlustrativa * 100, 0)}</td>
@@ -1085,10 +1100,15 @@
       ids.map(m => `<tr><td>${esc(m.nome)}</td>${cab.map((h, i) => {
         if (i === 0) return `<td class="n ${E.valores[m.id] !== undefined ? 'cel-tu' : 'mut'}">${E.valores[m.id] !== undefined ? fValor(m, E.valores[m.id]) : '—'}</td>`;
         const pk = PACOTES[h], v = pk.valores[m.id];
-        if (v !== undefined) return `<td class="n cel-p">${fValor(m, v)}${m.controlo.tipo === 'intervalo' ? '<sup>*</sup>' : ''}</td>`;
-        if (pk.excluidos.some(it => it.id === m.id)) return '<td class="n mut" title="Anunciada como alternativa; fora do pacote">alt.</td>';
+        const it = pk.itens.filter(x => x.id === m.id)[0];
+        if (v !== undefined) return `<td class="n cel-p">${fValor(m, v)}${it && it.intensidadePadrao ? '<sup>*</sup>' : ''}</td>`;
+        const ex = pk.excluidos.filter(x => x.id === m.id)[0];
+        if (ex) return `<td class="n mut" title="${esc(ex.fora || 'Anunciada como alternativa')}; fora do pacote">${ex.fora ? 'fora' : 'alt.'}</td>`;
         return '<td class="n mut">—</td>';
       }).join('')}</tr>`).join('') + '</tbody>';
+    const nm = MED.origensMeta.naoMapeadas || [];
+    $('e6NaoMapeadas').innerHTML = nm.length ? `<summary>Propostas formais sem medida no simulador (${nm.length})</summary><p class="peq mut">Propostas de alteração com efeito orçamental relevante que o catálogo ainda não representa. Não entram nos pacotes.</p><ul>${nm.map(x => `<li><strong>${esc(x.partido)}</strong>: ${esc(x.texto)} ${linkFonte(x.fonte)}</li>`).join('')}</ul>` : '';
+    $('e6NaoMapeadas').hidden = !nm.length;
   }
   RENDER[5] = renderE6;
 
@@ -1101,16 +1121,17 @@
     if (!$('e7Partidos').dataset.feito) {
       $('e7Partidos').innerHTML = MED.partidos.map(p => {
         const itens = Partidos.ofertas(CAT, p);
-        return `<details class="e7-partido" open><summary><span class="e7-p-nome">${esc(p)}</span><span class="peq mut">${itens.length} medida${itens.length > 1 ? 's' : ''} anunciada${itens.length > 1 ? 's' : ''}</span></summary>
+        return `<details class="e7-partido" open><summary><span class="e7-p-nome">${esc(p)}</span><span class="peq mut">${itens.length} medida${itens.length > 1 ? 's' : ''}${itens.filter(x => x.formal).length ? ` · ${itens.filter(x => x.formal).length} com proposta formal` : ''}</span></summary>
           <div class="e7-p-acoes"><button type="button" class="btn sec-btn peq-btn" data-todas="${esc(p)}">Selecionar o pacote</button><button type="button" class="btn sec-btn peq-btn" data-nenhuma="${esc(p)}">Retirar as do ${esc(p)}</button></div>
           <ul class="e7-itens">${itens.map(it => {
             const m = POR_ID[it.id], e = Motor.efeitoDireto(m, it.valor), dS = e.dR - e.dD;
             const outros = MED.partidos.filter(q => q !== p && (m.origem || []).some(o => o.partido === q));
-            const chip = it.alternativa ? '<span class="chip chip-alt">alternativa: fora do pacote</span>' : it.intensidadePadrao ? `<span class="chip chip-pad">valor do simulador: ${fValor(m, it.valor)}</span>` : it.exato ? '<span class="chip chip-ex">como anunciado</span>' : '<span class="chip chip-pad">aproximação</span>';
-            return `<li><label class="e7-item"><input type="checkbox" data-e7="${m.id}" data-partido="${esc(p)}">
-              <span class="e7-txt"><b>${esc(m.nome)}</b><span class="e7-form">"${esc(it.formulacao)}" ${linkFonte(it.fonte)}</span>
+            const chip = (it.formal ? '<span class="chip chip-formal">proposta de alteração</span>' : '<span class="chip chip-anuncio">anúncio</span>') +
+              (it.fora ? `<span class="chip chip-alt" title="${esc(it.fora)}">fora do pacote</span>` : it.alternativa ? '<span class="chip chip-alt">alternativa: fora do pacote</span>' : it.intensidadePadrao ? `<span class="chip chip-pad">valor do simulador: ${fValor(m, it.valor)}</span>` : it.valorPartido ? `<span class="chip chip-ex">valor do partido: ${fValor(m, it.valor)}</span>` : it.exato ? '<span class="chip chip-ex">como proposto</span>' : '<span class="chip chip-pad">aproximação</span>');
+            return `<li><label class="e7-item${it.fora ? ' e7-fora' : ''}"><input type="checkbox" data-e7="${m.id}" data-partido="${esc(p)}"${it.fora ? ' disabled title="O simulador não consegue representar esta proposta"' : ''}>
+              <span class="e7-txt"><b>${esc(m.nome)}</b><span class="e7-form">"${esc(it.formulacao)}" ${linkFonte(it.fonte)}</span>${it.nota || it.fora ? `<span class="e7-nota peq mut">${esc(it.fora || it.nota)}</span>` : ''}
               <span class="e7-chips">${chip}${etqNat(m.natureza)}${outros.length ? `<span class="peq mut">também: ${esc(outros.join(', '))}</span>` : ''}</span></span>
-              <span class="e7-ef num ${cls(dS)}">${fM(dS, true)}</span></label></li>`;
+              <span class="e7-ef num ${it.fora ? 'mut' : cls(dS)}">${it.fora ? '—' : fM(dS, true)}</span></label></li>`;
           }).join('')}</ul></details>`;
       }).join('');
       $('e7Partidos').dataset.feito = '1';
@@ -1321,7 +1342,7 @@
    * Localmente: janela de impressão do navegador ("Guardar como PDF").
    * Dentro do visualizador de artefactos: ficheiro HTML pronto a imprimir, entregue pela capacidade "downloads".
    * --------------------------------------------------------- */
-  const URL_PUBLICA = 'https://claude.ai/artifact/KUJcXjQc1aUWkAEDMWKBZ5';
+  const URL_PUBLICA = 'https://myoe.joaorosario.pt/';
   function urlInicio() {
     if (EM_MOLDURA || !/^https?:$/.test(location.protocol)) return URL_PUBLICA;
     return location.href.split('#')[0] + '#inicio';
@@ -1480,7 +1501,7 @@
 
   function relatorioClonado(tipo, base) {
     const N = criarNumeracao(base);
-    const notaPartidos = 'Orçamentos construídos a partir de anúncios noticiados, não validados contra propostas formais. Nos controlos de intervalo usa-se uma intensidade-padrão de 25% da amplitude, igual para todos os partidos. A bússola mostra a direção das medidas, não a ideologia de um partido.';
+    const notaPartidos = 'Orçamentos construídos a partir das propostas de alteração entregues até 6 de novembro de 2026 e de anúncios anteriores, tal como noticiados, ainda não conferidos com os textos da Assembleia da República. Quando a proposta indica um valor usa-se esse valor; caso contrário, nos controlos de intervalo usa-se uma intensidade-padrão de 25% da amplitude, igual para todos os partidos. A bússola mostra a direção das medidas, não a ideologia de um partido.';
     let caps, cs;
     if (tipo === 'comparador') {
       RENDER[4]();
@@ -1497,7 +1518,7 @@
       RENDER[5]();
       caps = ['Resultados lado a lado', 'Medida a medida', 'Como foram construídos estes orçamentos'];
       cs = [
-        N.q(1, 'O meu orçamento, a proposta e o orçamento de cada partido', clonar('e6Tabela'), FONTE_PADRAO + ' Medidas anunciadas pelos partidos (imprensa).') +
+        N.q(1, 'O meu orçamento, a proposta e o orçamento de cada partido', clonar('e6Tabela'), FONTE_PADRAO + ' Propostas de alteração e anúncios dos partidos (imprensa).') +
         `<div class="rel-par">` + N.g(1, 'Saldo orçamental de cada orçamento (M€)', clonar('e6Saldos'), 'cálculos MyOE2027.') +
         N.g(1, 'Todos os orçamentos na bússola orçamental', clonar('e6Bussola'), 'método MyOE2027 (representação simplificada).') + `</div>`,
         N.q(2, 'Valor de cada medida em cada orçamento', clonar('e6Matriz'), 'catálogo MyOE2027; * intensidade-padrão do simulador.'),
@@ -1512,7 +1533,7 @@
       cs = [
         (ids.length ? N.q(1, 'Medidas escolhidas a partir das propostas dos partidos', tabelaRel(['Medida', 'Proposta por', 'Escolha', 'Efeito no saldo'],
           r7.linhas.map(l => [esc(l.nome), esc(dePartido(l.id)), fValor(POR_ID[l.id], l.valor), `<span class="${cls(l.dS)}">${fM(l.dS, true)}</span>`]), ['', '', 'n', 'n']),
-          'anúncios dos partidos (imprensa, não validados); catálogo MyOE2027.') : '<p>Nenhuma medida selecionada: o resultado coincide com a proposta do Governo.</p>'),
+          'propostas de alteração e anúncios dos partidos (imprensa, não validados); catálogo MyOE2027.') : '<p>Nenhuma medida selecionada: o resultado coincide com a proposta do Governo.</p>'),
         kpisRel(r7) + N.q(2, 'Contas do orçamento combinado', tabelaRel(['', 'Proposta OE 2027', 'Orçamento combinado', 'Diferença'], [
           ['Receita total', fM(ref.R), fM(r7.R), fM(r7.R - ref.R, true)],
           ['Despesa total', fM(ref.D), fM(r7.D), fM(r7.D - ref.D, true)],
@@ -1675,6 +1696,7 @@
   function abrirDoc(id) {
     const d = DOCS.filter(x => x.id === id)[0] || DOCS[0];
     if (!d) return;
+    esconderCapa();
     if (!docAberto) avisarMudanca(E.etapa, 'doc');
     docAberto = true;
     document.querySelectorAll('section.etapa').forEach(s => { s.hidden = s.id !== 'etapaDoc'; });
@@ -1747,6 +1769,7 @@
       const d = /^#doc-([a-z]+)$/.exec(location.hash);
       if (d) { abrirDoc(d[1]); return; }
       const m = /^#etapa([0-7])$/.exec(location.hash); if (m && (Number(m[1]) !== E.etapa || !$('etapaDoc').hidden)) irPara(Number(m[1]));
+      if (location.hash === '#inicio' && (E.etapa !== 0 || capaVisivel() || !$('etapaDoc').hidden)) irPara(0);
     });
     if (EM_MOLDURA) {
       /* Dentro do visualizador: os ficheiros saem pela capacidade "downloads", se estiver disponível */
@@ -1779,7 +1802,14 @@
     recalcular();
     renderInicio();
     construirE6E7();
-    irPara(0, { semScroll: false });
+    $('capaComecar').addEventListener('click', () => irPara(1, { foco: true }));
+    $('capaVisao').addEventListener('click', () => irPara(0, { foco: true }));
+    /* Arranque: as escolhas começam sempre do zero. Uma ligação direta (#etapaN, #inicio, #doc-…)
+     * abre essa vista; sem ligação direta, mostra-se a capa. */
+    const h = location.hash, md = /^#doc-([a-z]+)$/.exec(h), me = /^#etapa([0-7])$/.exec(h);
+    if (md) { irPara(0, { semScroll: false }); abrirDoc(md[1]); }
+    else if (me) irPara(Number(me[1]), { semScroll: false });
+    else { irPara(0, { semScroll: false }); if (h !== '#inicio') mostrarCapa(); }
   }
   arrancar();
 
@@ -1796,7 +1826,7 @@
     CONT.cenarios.forEach(c => ops.push({ id: c.id, nome: c.nome + ' (ilustrativo)', grupo: 'exemplo', valores: copia(c.valores) }));
     if (E.e5.revelar) {
       if (Object.keys(E.e7.sel).length) ops.push({ id: 'sel7', nome: 'A minha seleção em Combinar propostas', grupo: 'partidos', valores: copia(E.e7.sel) });
-      MED.partidos.forEach(p => ops.push({ id: 'p:' + p, nome: p + ': medidas anunciadas (não validado)', grupo: 'partidos', valores: copia(PACOTES[p].valores) }));
+      MED.partidos.forEach(p => ops.push({ id: 'p:' + p, nome: p + ': propostas noticiadas (não validado)', grupo: 'partidos', valores: copia(PACOTES[p].valores) }));
     }
     return { opcoes: ops, partidosRevelados: !!E.e5.revelar };
   }
@@ -1804,6 +1834,6 @@
     const r = Motor.calcular(REF, CAT, valores || {}, pressupostosIniciais()), ref = r.referencia;
     return { S: r.S, Spct: r.Spct, dS: r.S - ref.S, dividaPct: r.dividaPct, R: r.R, D: r.D, dR: r.dR, dD: r.D - ref.D, ignoradas: r.linhas.filter(l => l.ignorada).map(l => l.id), linhas: r.linhas.map(l => ({ id: l.id, nome: l.nome, valor: l.valor, dS: l.dS, ignorada: !!l.ignorada })) };
   }
-  window.MF_APP = { estado: () => E, resultado: () => R, resumoObjeto: resumoObjeto, irPara: irPara, abrirDoc: abrirDoc, pacotes: () => PACOTES, construirRelatorio: construirRelatorio, documentoRelatorio: documentoRelatorio,
+  window.MF_APP = { mostrarCapa: mostrarCapa, estado: () => E, resultado: () => R, resumoObjeto: resumoObjeto, irPara: irPara, abrirDoc: abrirDoc, pacotes: () => PACOTES, construirRelatorio: construirRelatorio, documentoRelatorio: documentoRelatorio,
     cenariosParaImpacto: cenariosParaImpacto, contasDe: contasDe, pedirRelatorio: abrirDialogoRelatorio, fValor: (id, v) => fValor(POR_ID[id], v) };
 })();

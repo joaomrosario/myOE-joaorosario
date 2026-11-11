@@ -6,10 +6,55 @@
 <title>O meu orçamento de Estado</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Simulador do Orçamento do Estado português para 2027: compreender, escolher, financiar e comparar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="E se fosses tu a decidir o Orçamento do Estado?">
+<meta property="og:description" content="Simulador do OE 2027: escolhe impostos e despesas, vê o saldo e a dívida mudarem e compara com as propostas dos partidos. Exercício académico com dados públicos.">
+<meta property="og:url" content="https://myoe.joaorosario.pt/">
+<link rel="canonical" href="https://myoe.joaorosario.pt/">
+<meta property="og:image" content="https://myoe.joaorosario.pt/og-image.png">
+<meta property="og:image:alt" content="O meu Orçamento do Estado: e se fosses tu a decidir?">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#082f4f">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<!-- Capa: porta de entrada, com pouca informação. Mostrada ao abrir sem ligação direta (#etapaN, #inicio, #doc-…). -->
+<section class="capa" id="capa" aria-labelledby="capaT" hidden>
+  <div class="capa-in">
+    <div class="capa-texto">
+      <p class="capa-sobre">Exercício académico · Orçamento do Estado 2027</p>
+      <h1 id="capaT" tabindex="-1">O meu Orçamento do Estado</h1>
+      <p class="capa-pergunta">E se fosses tu a decidir?</p>
+      <div class="capa-acoes">
+        <button type="button" class="btn prim capa-btn" id="capaComecar">Começar</button>
+        <button type="button" class="btn sec-btn capa-btn" id="capaVisao">Ver a visão geral</button>
+      </div>
+      <p class="capa-factos">7 etapas · 10 a 15 minutos · nada do que escolhes é guardado</p>
+    </div>
+    <div class="capa-arte" aria-hidden="true">
+      <svg viewBox="0 0 480 320" preserveAspectRatio="xMaxYMid meet" focusable="false">
+        <rect class="ca-tint" x="16" y="160" width="64" height="112" rx="4"/>
+        <rect class="ca-brand" x="96" y="64" width="120" height="208" rx="4"/>
+        <rect class="ca-deep" x="232" y="-16" width="264" height="288" rx="4"/>
+        <rect class="ca-coral" x="248" y="192" width="96" height="64" rx="4"/>
+        <line class="ca-regra" x1="0" y1="96" x2="480" y2="96"/>
+        <line class="ca-regra" x1="0" y1="136" x2="480" y2="136"/>
+        <line class="ca-regra" x1="0" y1="176" x2="480" y2="176"/>
+        <line class="ca-regra" x1="0" y1="216" x2="480" y2="216"/>
+      </svg>
+    </div>
+  </div>
+  <footer class="capa-rodape">
+    <span>Exercício académico de João Rosário. Não é um documento oficial nem uma recomendação de voto.</span>
+    <span><a href="#doc-instrucoes" data-doc="instrucoes">Como usar</a> · <a href="#doc-metodologia" data-doc="metodologia">Metodologia</a></span>
+  </footer>
+</section>
 
 <header class="topo">
   <div class="topo-in">
@@ -55,7 +100,7 @@
     <div class="ini-hero">
       <p class="sobre">Exercício académico · Orçamento do Estado 2027</p>
       <h1 id="t0">E se fosses tu a decidir o Orçamento do Estado?</h1>
-      <p class="lead">Partes da proposta real do Governo para 2027. Escolhes impostos e despesas, vês a receita, a despesa, o saldo e a dívida mudarem em tempo real e, no fim, comparas o teu orçamento com as propostas anunciadas pelos partidos.</p>
+      <p class="lead">Partes da proposta real do Governo para 2027. Escolhes impostos e despesas, vês a receita, a despesa, o saldo e a dívida mudarem em tempo real e, no fim, comparas o teu orçamento com as propostas dos partidos.</p>
       <div class="ini-acoes">
         <button type="button" class="btn prim grande" data-ir="1">Começar · 10 a 15 minutos</button>
         <button type="button" class="btn sec-btn" data-ir="2">Ir direto ao orçamento</button>
@@ -72,7 +117,7 @@
       <li><button type="button" data-ir="1"><span class="ini-n">1</span><strong>Compreender</strong><span>Doze conceitos e seis gráficos sobre as contas públicas, e uma simulação: como pagar 1 000 M€ a mais para o SNS?</span></button></li>
       <li><button type="button" data-ir="2"><span class="ini-n">2</span><strong>O meu orçamento</strong><span>46 medidas de receita e despesa, cada uma com fonte, método e grau de incerteza.</span></button></li>
       <li><button type="button" data-ir="3"><span class="ini-n">3</span><strong>Perfil orçamental</strong><span>Resultado, riscos, regras europeias e a tua posição na bússola orçamental.</span></button></li>
-      <li><button type="button" data-ir="4"><span class="ini-n">4–6</span><strong>Comparar e combinar</strong><span>Com cenários exemplificativos e com os orçamentos que resultam das medidas anunciadas por cada partido.</span></button></li>
+      <li><button type="button" data-ir="4"><span class="ini-n">4–6</span><strong>Comparar e combinar</strong><span>Com cenários exemplificativos e com os orçamentos que resultam das propostas de cada partido.</span></button></li>
       <li><button type="button" data-ir="7"><span class="ini-n">7</span><strong>O impacto na minha vida</strong><span>Quanto mudam o teu rendimento ou os impostos da tua empresa com as medidas que escolheste. Os dados que introduzes não são guardados.</span></button></li>
     </ol>
     <aside class="ini-aviso" aria-labelledby="iniAvisoT">
@@ -428,8 +473,9 @@
       </div>
       <div class="cartao">
         <h3>Medida a medida</h3>
-        <p class="peq mut">Valor de cada medida em cada orçamento. "—" quer dizer que a medida não está nesse orçamento. Os valores de intervalo dos partidos usam a intensidade-padrão do simulador (marcados com *).</p>
+        <p class="peq mut">Valor de cada medida em cada orçamento. "—" quer dizer que a medida não está nesse orçamento. Quando a proposta indica um valor, usa-se esse valor; quando não indica, a intensidade-padrão do simulador (marcada com *). "fora" e "alt.": proposta registada que não entra no pacote.</p>
         <div class="tabela-env"><table class="tabela matriz" id="e6Matriz"></table></div>
+        <details class="nao-mapeadas" id="e6NaoMapeadas" hidden></details>
       </div>
       <div class="acoes-etapa">
         <button type="button" class="btn sec-btn" data-ir="4">← Comparador</button>
@@ -621,7 +667,7 @@
     </div>
     <nav class="doc-links" aria-label="Documentação">
       <span class="peq mut">Documentação:</span>
-      <a href="#doc-instrucoes" data-doc="instrucoes">Instruções</a>
+      <a href="#doc-instrucoes" data-doc="instrucoes">Como usar</a>
       <a href="#doc-metodologia" data-doc="metodologia">Metodologia</a>
       <a href="#doc-fontes" data-doc="fontes">Fontes</a>
       <span class="peq mut">· Cada visita começa do zero: as escolhas não ficam guardadas.</span>

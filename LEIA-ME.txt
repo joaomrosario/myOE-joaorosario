@@ -1,0 +1,29 @@
+O meu orçamento de Estado (MyOE2027) — simulador académico do OE 2027
+Versão 12 · 10 de novembro de 2026 · capa, propostas formais dos partidos e publicação em myoe.joaorosario.pt
+
+PUBLICAR
+  publicar/site/            Versão em várias pastas (index.html, css/, js/, data/, fonts/). Envia o conteúdo desta pasta para qualquer
+                            alojamento de páginas estáticas (GitHub Pages, Netlify, servidor web).
+                            A página de entrada é index.html. Não precisa de servidor nem de base de dados.
+  publicar/ficheiro-unico/  A mesma aplicação num só ficheiro (index.html). Basta publicar este ficheiro,
+                            ou abri-lo com duplo clique no computador.
+
+CÓDIGO-FONTE (codigo-fonte/)
+  index.html, css/, js/, data/   A aplicação
+  fonts/                         Inter e Fraunces (SIL Open Font License 1.1), alojadas com a aplicação
+  docs/                          Textos das páginas Como usar, Metodologia e Fontes; guia técnico; registo de trabalho
+  scripts/                       gerar-docs.js (documentação), gerar-fontes.js (página Fontes),
+                                 gerar-unico.js (cria dist/o-meu-orcamento-de-estado.html)
+  tests/                         testes.js (motor: node tests/testes.js), testes.html (no navegador),
+                                 e2e.js (interface, requer Playwright)
+  dist/                          Versão num único ficheiro, gerada
+
+Depois de alterar dados ou documentação:
+  node scripts/gerar-docs.js && node scripts/gerar-unico.js && node tests/testes.js
+
+PRIVACIDADE
+  A aplicação não faz pedidos de rede nem carrega recursos externos (os tipos de letra vão incluídos). Só guarda no navegador a
+  preferência de modo claro/escuro. Os dados da etapa 7 ficam apenas em memória e são apagados ao
+  sair da etapa; só entram nos PDF do impacto e da análise completa quando o utilizador os pede.
+
+Exercício académico. Não é um documento oficial nem aconselhamento fiscal.

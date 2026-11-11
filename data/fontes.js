@@ -252,6 +252,42 @@
       url: 'https://www.rtp.pt/noticias/economia/oe2027-governo-elogia-contas-solidas-oposicao-critica-proposta_n1770470',
       publicacao: '2026-10-08', consulta: '2026-10-24', tipo: 'imprensa', notas: 'Reações dos partidos à proposta.'
     },
+    F_ECO_PROP: {
+      titulo: 'Partidos apresentam 2.847 propostas de alteração ao Orçamento. Novo máximo histórico',
+      entidade: 'ECO (com Lusa)', url: 'https://eco.sapo.pt/2026/11/06/partidos-apresentam-2-847-propostas-de-alteracao-ao-orcamento-novo-maximo-historico/',
+      publicacao: '2026-11-06', consulta: '2026-11-10', tipo: 'imprensa',
+      notas: 'Propostas de alteração entregues até 6 nov. 2026 (Chega 711, PCP 650, Livre 504, BE 368, PS 195, JPP 164, PAN 125, PSD/CDS 81, IL 50). Resumo jornalístico; não substitui os textos publicados pela Assembleia da República.'
+    },
+    F_RTP_ALT: {
+      titulo: 'Alterações ao Orçamento. AD admite novo "bónus" nas pensões, Chega insiste na descida da idade da reforma',
+      entidade: 'RTP (com Lusa)', url: 'https://www.rtp.pt/noticias/economia/alteracoes-ao-orcamento-ad-admite-novo-bonus-nas-pensoes-chega-insiste-na-descida-da-idade-da-reforma_n1777449',
+      publicacao: '2026-11-06', consulta: '2026-11-10', tipo: 'imprensa', notas: 'Propostas de alteração de PSD/CDS, PS, Chega, PCP e PAN.'
+    },
+    F_SAB_CHEGA: {
+      titulo: 'Chega insiste na descida da idade da reforma e do IVA dos combustíveis',
+      entidade: 'Sábado (Lusa)', url: 'https://www.sabado.pt/portugal/detalhe/chega-insiste-na-descida-da-idade-da-reforma-e-do-iva-dos-combustiveis',
+      publicacao: '2026-11-06', consulta: '2026-11-10', tipo: 'imprensa', notas: 'Propostas de alteração do Chega.'
+    },
+    F_CM_IL: {
+      titulo: 'IL propõe alterações ao OE2027 para "aliviar custo de vida" focadas na habitação',
+      entidade: 'Correio da Manhã', url: 'https://www.cmjornal.pt/politica/detalhe/il-propoe-alteracoes-ao-oe2027-para-aliviar-custo-de-vida-focadas-na-habitacao',
+      publicacao: '2026-11', consulta: '2026-11-10', tipo: 'imprensa', notas: 'Propostas de alteração da IL.'
+    },
+    F_RTP_BE: {
+      titulo: 'BE avança com 30 propostas para habitação e regresso do "autovoucher" nos combustíveis',
+      entidade: 'RTP', url: 'https://www.rtp.pt/noticias/especiais/be-avanca-com-30-propostas-para-habitacao-e-regresso-do-autovoucher-nos-combustiveis_e1777371',
+      publicacao: '2026-11', consulta: '2026-11-10', tipo: 'imprensa', notas: 'Propostas de alteração do BE.'
+    },
+    F_DNOT_JPP: {
+      titulo: 'JPP quer reforço de 35,4 milhões de euros para municípios da Madeira e dos Açores',
+      entidade: 'DNoticias.pt', url: 'https://www.dnoticias.pt/2026/11/4/511613-jpp-quer-reforco-de-354-milhoes-de-euros-para-municipios-da-madeira-e-dos-acores/',
+      publicacao: '2026-11-04', consulta: '2026-11-10', tipo: 'imprensa', notas: 'Proposta de alteração do JPP.'
+    },
+    F_FORBES_GEN: {
+      titulo: 'OE2027: Proposta aprovada na generalidade por PSD e CDS-PP com abstenções de PS, PAN e JPP',
+      entidade: 'Forbes Portugal (Lusa)', url: 'https://www.forbespt.com/?p=198109',
+      publicacao: '2026-10-28', consulta: '2026-11-10', tipo: 'imprensa', notas: 'Votação na generalidade: a favor PSD e CDS-PP; abstenção PS, PAN, JPP; contra Chega, IL, Livre, PCP, BE.'
+    },
     F_CODIGO_CONTRIB: {
       titulo: 'Código dos Regimes Contributivos do Sistema Previdencial de Segurança Social — taxa contributiva global do regime geral',
       entidade: 'Diário da República',

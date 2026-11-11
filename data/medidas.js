@@ -71,7 +71,7 @@
       naReferencia: 'A proposta já atualiza a dedução específica e os escalões (−431 M€) e o mínimo de existência (−121 M€), segundo os Quadros 3.2 e A1.1 do Relatório. As taxas destes escalões (12,2% a 34,6%) já incluem a descida de 0,3 a 0,5 p.p.',
       bussola: { mais: { x: 0.5, y: null }, menos: { x: -1, y: null }, justificacao: 'Descer o IRS alivia diretamente as famílias. Subir reduz a prioridade dada às famílias, com peso menor porque não beneficia diretamente as empresas.' },
       origem: [
-        { partido: 'IL', formulacao: 'Descida significativa e simplificação do IRS, centrada nos rendimentos do trabalho.', fonte: 'F_ED_MEDIDAS' },
+        { partido: 'IL', formulacao: 'Descer entre 1,4 e 2,3 p.p. as taxas dos seis primeiros escalões (cerca de 1 600 M€).', fonte: 'F_ECO_PROP', formal: true, valor: -1.8, nota: 'A descida varia por escalão; o simulador usa o ponto médio (−1,8 p.p.).' },
         { partido: 'Livre', formulacao: 'Descer a carga fiscal sobre os rendimentos do trabalho e sobre quem tem menores rendimentos.', fonte: 'F_ED_PARTIDOS' }
       ]
     },
@@ -104,7 +104,11 @@
       indiretos: 'Pode aumentar a procura de habitação; não quantificado.',
       pressupostos: 'Medida aplicada em todo o ano.',
       bussola: { mais: { x: -1, y: null }, justificacao: 'Benefício fiscal dirigido a famílias.' },
-      origem: [{ partido: 'PAN', formulacao: 'Dedução dos juros do crédito à habitação para famílias de rendimentos baixos e médios.', fonte: 'F_ED_MEDIDAS' , exato: true }]
+      origem: [
+        { partido: 'PAN', formulacao: 'Dedução dos juros do crédito à habitação.', fonte: 'F_RTP_ALT', formal: true, exato: true },
+        { partido: 'Chega', formulacao: 'Regresso da dedução em IRS dos juros do crédito à habitação, até 1 200 €.', fonte: 'F_SAB_CHEGA', formal: true, nota: 'O simulador usa os parâmetros da medida do catálogo, não o limite de 1 200 €.' },
+        { partido: 'IL', formulacao: 'Dedução dos juros do crédito à habitação de 400 € (até 600 € para rendimentos mais baixos).', fonte: 'F_ECO_PROP', formal: true, nota: 'O simulador usa os parâmetros da medida do catálogo.' }
+      ]
     },
     {
       id: 'poup', categoria: 'irs', tipo: 'receita',
@@ -138,7 +142,12 @@
       pressupostos: 'Efeito linear e imediato; a cobrança efetiva desfasa-se parcialmente para o ano seguinte.',
       naReferencia: 'Já legislado (Lei n.º 64/2025): 18% em 2027, com custo de ≈300 M€ incluído; 17% previsto para 2028; 15% nos primeiros 50 000 € das PME.',
       bussola: { mais: { x: -0.5, y: null }, menos: { x: 1, y: null }, justificacao: 'Descer o IRC beneficia diretamente as empresas. Subir reduz a prioridade dada às empresas.' },
-      origem: [{ partido: 'IL', formulacao: 'Redução do IRC pago pelas empresas.', fonte: 'F_ED_PARTIDOS' }]
+      origem: [
+        { partido: 'IL', formulacao: 'Redução do IRC pago pelas empresas.', fonte: 'F_ED_PARTIDOS' },
+        { partido: 'PS', formulacao: 'Suspender em 2027 a descida de 1 p.p. do IRC: a taxa geral fica nos 19%.', fonte: 'F_RTP_ALT', formal: true, valor: 19, exato: true },
+        { partido: 'PCP', formulacao: 'Repor a taxa geral do IRC nos 21%.', fonte: 'F_ECO_PROP', formal: true, valor: 21, exato: true },
+        { partido: 'BE', formulacao: 'IRC de 21% para empresas com faturação superior a 50 M€ por ano.', fonte: 'F_RTP_BE', formal: true, fora: 'Só para grandes empresas: o simulador não separa a taxa por dimensão da empresa.' }
+      ]
     },
     {
       id: 'tsu', categoria: 'irc', tipo: 'receita',
@@ -221,9 +230,8 @@
       interacoes: [{ id: 'isp', nota: 'Com IVA a 13%, uma descida do ISP reduz menos o IVA cobrado sobre o ISP. Os custos das duas medidas não se somam exatamente; o simulador soma os efeitos diretos.' }],
       bussola: { mais: { x: -1, y: null }, justificacao: 'Alívio no preço pago pelo consumidor final.' },
       origem: [
-        { partido: 'Chega', formulacao: 'Descer temporariamente o IVA dos combustíveis de 23% para 13%.', fonte: 'F_ED_MEDIDAS' , exato: true },
-        { partido: 'BE', formulacao: 'Descer o IVA dos combustíveis de 23% para 13% e fixar um preço máximo.', fonte: 'F_ED_MEDIDAS' , exato: true },
-        { partido: 'PS', formulacao: 'Baixar o ISP e/ou o IVA dos combustíveis.', fonte: 'F_ED_MEDIDAS' , alternativa: true }
+        { partido: 'Chega', formulacao: 'Reduzir temporariamente o IVA dos combustíveis, enquanto se mantiver a crise dos combustíveis.', fonte: 'F_SAB_CHEGA', formal: true, nota: 'A proposta não indica a taxa nem a duração; o simulador usa 13% (anúncio anterior) durante o ano inteiro.' },
+        { partido: 'BE', formulacao: 'Descer o IVA dos combustíveis de 23% para 13% e fixar um preço máximo.', fonte: 'F_ED_MEDIDAS', exato: true }
       ]
     },
     {
@@ -241,9 +249,9 @@
       incompativel: ['ivaRefund'],
       bussola: { mais: { x: -1, y: null }, justificacao: 'Alívio no preço dos alimentos para as famílias.' },
       origem: [
-        { partido: 'Chega', formulacao: 'IVA zero num cabaz de alimentos essenciais.', fonte: 'F_DN_CHEGA' , exato: true },
+        { partido: 'Chega', formulacao: 'IVA zero num cabaz de alimentos essenciais.', fonte: 'F_DN_CHEGA', exato: true },
         { partido: 'BE', formulacao: 'IVA zero temporário no cabaz alimentar, renovável trimestralmente, com acordos de preços.', fonte: 'F_ED_MEDIDAS' },
-        { partido: 'PS', formulacao: 'Reduzir o IVA dos bens alimentares essenciais.', fonte: 'F_ED_MEDIDAS' },
+        { partido: 'PS', formulacao: 'Isenção de IVA no cabaz alimentar essencial, financiada pelo fim do regime das rendas moderadas.', fonte: 'F_RTP_ALT', formal: true, exato: true },
         { partido: 'JPP', formulacao: 'Redução temporária do IVA nos alimentos.', fonte: 'F_ED_MEDIDAS' }
       ]
     },
@@ -261,7 +269,7 @@
       pressupostos: 'Todos os elegíveis recebem.',
       incompativel: ['ivaFood'],
       bussola: { mais: { x: -1, y: 0.5 }, justificacao: 'Apoio dirigido a famílias através de um novo instrumento público.' },
-      origem: [{ partido: 'PAN', formulacao: 'Devolver o IVA de um cabaz de bens essenciais a quem está abaixo do limiar de pobreza.', fonte: 'F_ED_MEDIDAS' , exato: true }]
+      origem: [{ partido: 'PAN', formulacao: 'Devolver o IVA do cabaz essencial a famílias carenciadas.', fonte: 'F_RTP_ALT', formal: true, exato: true }]
     },
     {
       id: 'ivaEnergy', categoria: 'iva', tipo: 'receita',
@@ -276,7 +284,10 @@
       indiretos: 'Pode aumentar o consumo de energia; não quantificado.',
       pressupostos: 'Medida em vigor todo o ano.',
       bussola: { mais: { x: -1, y: null }, justificacao: 'Alívio no preço da energia doméstica.' },
-      origem: [{ partido: 'PS', formulacao: 'Baixar o custo da eletricidade e do gás.', fonte: 'F_ED_MEDIDAS' }]
+      origem: [
+        { partido: 'PS', formulacao: 'Baixar o custo da eletricidade e do gás.', fonte: 'F_ED_MEDIDAS' },
+        { partido: 'PCP', formulacao: 'IVA de 6% em bens alimentares, energia e telecomunicações.', fonte: 'F_ECO_PROP', formal: true, nota: 'O simulador aplica só a parte da eletricidade e do gás das casas.' }
+      ]
     },
     {
       id: 'ivaVet', categoria: 'iva', tipo: 'receita',
@@ -291,7 +302,7 @@
       indiretos: 'Não quantificado.',
       pressupostos: 'Repercussão total no preço.',
       bussola: { mais: { x: -1, y: null }, justificacao: 'Alívio no preço pago pelas famílias.' },
-      origem: [{ partido: 'PAN', formulacao: 'Reduzir o IVA da saúde animal, atualmente a 23%.', fonte: 'F_ED_PARTIDOS' }]
+      origem: [{ partido: 'PAN', formulacao: 'Descer o IVA dos serviços veterinários de 23% para 6%.', fonte: 'F_RTP_ALT', formal: true, exato: true }]
     },
     {
       id: 'isp', categoria: 'iva', tipo: 'receita',
@@ -342,7 +353,7 @@
       indiretos: 'Possível efeito no mercado imobiliário; não quantificado.',
       pressupostos: 'Sem alteração de comportamento.',
       bussola: { mais: { x: null, y: 0.5 }, justificacao: 'Tributação redistributiva de património; a bússola não mede redistribuição entre famílias.' },
-      origem: [{ partido: 'BE', formulacao: 'Duplicar o Adicional ao IMI.', fonte: 'F_ED_MEDIDAS' , exato: true }]
+      origem: [{ partido: 'BE', formulacao: 'Duplicar o Adicional ao IMI.', fonte: 'F_RTP_BE', formal: true, exato: true }]
     },
     {
       id: 'wealth', categoria: 'iva', tipo: 'receita',
@@ -373,7 +384,7 @@
       indiretos: 'Depende dos benefícios escolhidos; não quantificado.',
       pressupostos: 'Receita integralmente cobrada.',
       bussola: { mais: { x: 0, y: null }, justificacao: 'Sem identificar os benefícios, o efeito é repartido.' },
-      origem: []
+      origem: [{ partido: 'PS', formulacao: 'Revogar o regime fiscal das rendas moderadas (receita de 209 M€, segundo o PS).', fonte: 'F_RTP_ALT', formal: true, valor: 200, nota: 'Arredondado para 200 M€ (passo do controlo).' }]
     },
 
     /* ================= Fraude ================= */
@@ -412,7 +423,7 @@
       naReferencia: 'Programa da Saúde: 17 858,4 M€, menos 1,5% do que a execução estimada de 2026. O investimento cai de 1 022 para 678 M€ no primeiro ano sem PRR.',
       bussola: { mais: { x: -0.5, y: 1 }, menos: { x: null, y: -1 }, justificacao: 'Mais despesa pública num serviço usado sobretudo pelas famílias.' },
       origem: [
-        { partido: 'PCP', formulacao: 'Reforçar as verbas para o SNS.', fonte: 'F_DN_PCP' },
+        { partido: 'PCP', formulacao: 'Integrar o internato médico na carreira e criar um programa de regresso de profissionais ao SNS.', fonte: 'F_RTP_ALT', formal: true },
         { partido: 'BE', formulacao: 'Mais investimento nos serviços públicos.', fonte: 'F_ED_PARTIDOS' },
         { partido: 'PAN', formulacao: 'Mais investimento no SNS e na saúde mental.', fonte: 'F_ED_PARTIDOS' },
         { partido: 'JPP', formulacao: 'Reforço do SNS.', fonte: 'F_ED_PARTIDOS' },
@@ -436,7 +447,7 @@
       pressupostos: 'A verba é executada no ano.',
       naReferencia: 'Programa da Educação: 7 787,9 M€ (+1,5%).',
       bussola: { mais: { x: -0.5, y: 1 }, menos: { x: null, y: -1 }, justificacao: 'Mais despesa num serviço usado pelas famílias.' },
-      origem: [{ partido: 'PCP', formulacao: 'Reforçar a escola pública e alargar a rede de creches.', fonte: 'F_DN_PCP' }]
+      origem: [{ partido: 'PCP', formulacao: 'Material escolar, refeições e visitas de estudo gratuitos e valorização da carreira docente.', fonte: 'F_RTP_ALT', formal: true }]
     },
     {
       id: 'ens', categoria: 'educacao', tipo: 'despesa',
@@ -469,8 +480,8 @@
       pressupostos: 'O Estado compensa a receita que as instituições deixam de cobrar.',
       bussola: { mais: { x: -1, y: 0.5 }, justificacao: 'O Estado assume um custo para aliviar famílias.' },
       origem: [
-        { partido: 'PS', formulacao: 'Travar a atualização das propinas.', fonte: 'F_JPN_PROP' , exato: true },
-        { partido: 'Chega', formulacao: 'Travar a atualização das propinas.', fonte: 'F_JPN_PROP' , exato: true }
+        { partido: 'PS', formulacao: 'Congelar as propinas do ensino superior.', fonte: 'F_RTP_ALT', formal: true, exato: true },
+        { partido: 'Chega', formulacao: 'Travar a atualização das propinas.', fonte: 'F_JPN_PROP', exato: true }
       ]
     },
 
@@ -493,7 +504,8 @@
       bussola: { mais: { x: -1, y: 1 }, menos: { x: 0.5, y: -1 }, justificacao: 'Transferência para famílias de pensionistas.' },
       origem: [
         { partido: 'PCP', formulacao: 'Valorização efetiva das pensões.', fonte: 'F_DN_PCP' },
-        { partido: 'BE', formulacao: 'Aumentos de pensões.', fonte: 'F_ED_PARTIDOS' }
+        { partido: 'BE', formulacao: 'Aumentos de pensões.', fonte: 'F_ED_PARTIDOS' },
+        { partido: 'Chega', formulacao: 'Aumentar 1,5% as pensões até três vezes o IAS.', fonte: 'F_ECO_PROP', formal: true, valor: 1.5, nota: 'O simulador aplica o aumento a todas as pensões: sobrestima o custo.' }
       ]
     },
     {
@@ -594,8 +606,8 @@
       naReferencia: 'Incentivos fiscais já aprovados: IVA de 6% na construção (−94 M€) e IRS de 10% nas rendas moderadas (−209 M€).',
       bussola: { mais: { x: -0.5, y: 1 }, justificacao: 'Intervenção pública direta no mercado de habitação.' },
       origem: [
-        { partido: 'PCP', formulacao: 'Promover a habitação pública.', fonte: 'F_DN_PCP' },
-        { partido: 'PAN', formulacao: 'Reforçar apoios à habitação, incluindo a habitação jovem.', fonte: 'F_ED_PARTIDOS' },
+        { partido: 'PCP', formulacao: '900 M€ para investimento público em habitação.', fonte: 'F_ECO_PROP', formal: true, valor: 900, exato: true },
+        { partido: 'PAN', formulacao: 'Programa de 90 M€ para cooperativas de habitação.', fonte: 'F_ECO_PROP', formal: true, valor: 100, nota: 'Arredondado para 100 M€ (passo do controlo).' },
         { partido: 'PS', formulacao: 'Medidas para a habitação.', fonte: 'F_ED_MEDIDAS' }
       ]
     },
@@ -634,7 +646,7 @@
       bussola: { mais: { x: -1, y: 1 }, justificacao: 'Despesa pública que reduz custos das famílias.' },
       origem: [
         { partido: 'Livre', formulacao: 'Passe de mobilidade nacional, a partir do Passe Ferroviário Verde.', fonte: 'F_DN_LIVRE' },
-        { partido: 'PCP', formulacao: 'Alargar o passe de 20 € aos passes Navegante e Andante.', fonte: 'F_DN_PCP' },
+        { partido: 'PCP', formulacao: 'Passes mensais de 20 € e transportes públicos gratuitos para maiores de 65 anos.', fonte: 'F_ECO_PROP', formal: true },
         { partido: 'PAN', formulacao: 'Passes gratuitos ou quase gratuitos para alguns grupos.', fonte: 'F_ED_PARTIDOS' }
       ]
     },
@@ -865,7 +877,10 @@
       pressupostos: 'Verba executada no ano.',
       naReferencia: 'Fundo de Equilíbrio Financeiro dos municípios: 3 466,3 M€.',
       bussola: { mais: { x: null, y: 1 }, justificacao: 'Mais despesa pública territorial.' },
-      origem: [{ partido: 'JPP', formulacao: 'Subsídio social de mobilidade sem adiantamento, Estatuto da Continuidade Territorial e ferry Madeira–continente.', fonte: 'F_ED_PARTIDOS' }]
+      origem: [
+        { partido: 'JPP', formulacao: 'Subsídio social de mobilidade sem adiantamento, Estatuto da Continuidade Territorial e ferry Madeira–continente.', fonte: 'F_ED_PARTIDOS' },
+        { partido: 'JPP', formulacao: 'Reforço de 35,4 M€ para municípios e freguesias dos Açores e da Madeira.', fonte: 'F_DNOT_JPP', formal: true, fora: 'Financiado pela dotação provisional do Ministério das Finanças: não altera o saldo.' }
+      ]
     }
   ];
 
@@ -875,9 +890,24 @@
   /* Estado da base de dados de origens */
   var ORIGENS_META = {
     validada: false,
-    motivo: 'As correspondências vêm de anúncios noticiados antes e logo depois da entrega da proposta. As propostas de alteração formais só são entregues na fase de especialidade, depois da votação na generalidade (27–28 out. 2026); a votação final global está prevista para 24 nov. 2026.',
-    fonteCalendario: 'F_ED_CFP',
-    atualizar: 'Substituir por propostas de alteração publicadas pela Assembleia da República (parlamento.pt) e marcar validada: true.'
+    estado: 'propostas formais noticiadas',
+    dataAtualizacao: '2026-11-10',
+    motivo: 'As correspondências marcadas como proposta formal vêm das propostas de alteração entregues pelos partidos até 6 de novembro de 2026, tal como foram noticiadas (2 847 propostas, um máximo histórico). As restantes vêm de anúncios anteriores. Ainda não foram conferidas com os textos publicados pela Assembleia da República. A votação na especialidade começa a 18 de novembro e a votação final global está marcada para 24 de novembro de 2026.',
+    fonteCalendario: 'F_ECO_PROP',
+    atualizar: 'Conferir com os textos da Assembleia da República (parlamento.pt); depois de 24 nov. 2026, registar quais foram aprovadas e marcar validada: true.',
+    /* Propostas formais relevantes sem medida correspondente no catálogo (não entram nos pacotes) */
+    naoMapeadas: [
+      { partido: 'PS', texto: 'Isentar de IRS as mais-valias da venda de segundas habitações até 300 000 € (metade entre 300 000 € e 500 000 €).', fonte: 'F_ECO_PROP' },
+      { partido: 'PS', texto: 'Duplicar o apoio ao gasóleo agrícola, de 10 para 20 cêntimos por litro.', fonte: 'F_RTP_ALT' },
+      { partido: 'PS', texto: 'Alargar as tarifas sociais a quem ganha até 8 640 € por ano.', fonte: 'F_ECO_PROP' },
+      { partido: 'Chega', texto: 'Congelar a idade da reforma em 66 anos e 9 meses em 2027.', fonte: 'F_SAB_CHEGA' },
+      { partido: 'Chega', texto: 'Aumentar para 25% a dedução das rendas em IRS; subir o subsídio de refeição.', fonte: 'F_SAB_CHEGA' },
+      { partido: 'IL', texto: 'Dedução das rendas de 1 000 € (até 1 500 €), IVA de 6% na construção de habitação, taxa autónoma de 15% no trabalho suplementar e fim da CESE.', fonte: 'F_ECO_PROP' },
+      { partido: 'Livre', texto: 'Adicional de 7,5% na transmissão de imóveis de valor igual ou superior a 1 150 853 €; mais 200 € na dedução de educação em agregados com mais de quatro pessoas.', fonte: 'F_ECO_PROP' },
+      { partido: 'BE', texto: '"Autovoucher" de 20 € por mês nos combustíveis no primeiro semestre; IMT de 50% na compra de casas por fundos e grandes proprietários.', fonte: 'F_RTP_BE' },
+      { partido: 'PAN', texto: 'Aumentar para 1 000 € o limite da dedução das rendas; restringir o IRS Jovem.', fonte: 'F_RTP_ALT' },
+      { partido: 'PSD/CDS-PP', texto: 'Novo suplemento extraordinário de pensões, se as finanças públicas o permitirem (corresponde à medida "Suplemento extraordinário de pensões"; o partido do Governo não tem pacote no simulador).', fonte: 'F_RTP_ALT' }
+    ]
   };
 
   var DADOS = { categorias: CATEGORIAS, grupos: GRUPOS, medidas: M, partidos: PARTIDOS, origensMeta: ORIGENS_META };

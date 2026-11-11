@@ -5,14 +5,18 @@
  * a partir do campo `origem` do catálogo. Funções puras (navegador: MFPartidos; Node: require).
  *
  * Regras (documentadas em docs/METODOLOGIA.md, secção 10):
- *  1. Só entram medidas do catálogo com anúncio registado para o partido.
- *  2. Anúncios marcados `alternativa` (ex.: "ISP e/ou IVA") não entram no pacote, para não
- *     somar duas vezes a mesma intenção; ficam disponíveis na etapa 7.
+ *  1. Só entram medidas do catálogo com proposta formal ou anúncio registado para o partido.
+ *  2. Ficam fora do pacote (mas visíveis em Combinar propostas): anúncios `alternativa`
+ *     ("ISP e/ou IVA") e propostas com `fora` (o simulador não as consegue representar,
+ *     ex.: IRC só para grandes empresas, ou medida financiada dentro da própria despesa).
  *  3. Interruptores: a medida é aplicada tal como está no catálogo.
- *  4. Controlos de intervalo: os partidos não quantificaram. Usa-se uma INTENSIDADE-PADRÃO
- *     igual para todos (25% da amplitude do controlo), no sentido do anúncio: descida nos
- *     impostos, aumento na despesa. É um valor ilustrativo do simulador, não do partido.
- *  5. Incompatibilidades e contagem: aplica-se o mesmo motor de cálculo do resto da aplicação.
+ *  4. Controlos de intervalo: se a proposta indica um valor (`valor`), usa-se esse valor,
+ *     limitado ao intervalo do controlo e ao seu passo (podendo ir no sentido de subir
+ *     impostos, como o IRC). Sem valor, usa-se uma INTENSIDADE-PADRÃO igual para todos
+ *     (25% da amplitude do controlo), no sentido do anúncio: descida nos impostos, aumento
+ *     na despesa. É um valor ilustrativo do simulador, não do partido.
+ *  5. Medidas temporárias com valor indicado: usa-se o equivalente anual (ex.: 3 meses = 1/4).
+ *  6. Incompatibilidades e contagem: aplica-se o mesmo motor de cálculo do resto da aplicação.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./motor.js'));
@@ -24,8 +28,9 @@
 
   function sentidoDe(m) { return m.tipo === 'receita' ? 'menos' : 'mais'; }
 
-  function valorPadrao(m) {
+  function valorPadrao(m, o) {
     if (m.controlo.tipo === 'interruptor') return 1;
+    if (o && typeof o.valor === 'number') return Motor.limitar(m, o.valor);
     var c = m.controlo, sentido = sentidoDe(m);
     var limite = sentido === 'mais' ? c.max : c.min;
     return Motor.limitar(m, c.base + INTENSIDADE_PADRAO * (limite - c.base));
@@ -39,11 +44,12 @@
         if (o.partido !== partido) return;
         var item = {
           id: m.id, nome: m.nome, formulacao: o.formulacao, fonte: o.fonte,
-          exato: !!o.exato, alternativa: !!o.alternativa,
-          valor: valorPadrao(m), intensidadePadrao: m.controlo.tipo === 'intervalo',
+          exato: !!o.exato, alternativa: !!o.alternativa, formal: !!o.formal, nota: o.nota || '', fora: o.fora || '',
+          valor: valorPadrao(m, o), valorPartido: typeof o.valor === 'number',
+          intensidadePadrao: m.controlo.tipo === 'intervalo' && typeof o.valor !== 'number',
           natureza: m.natureza, tipo: m.tipo
         };
-        if (o.alternativa) { excluidos.push(item); return; }
+        if (o.alternativa || o.fora) { excluidos.push(item); return; }
         if (valores[m.id] !== undefined) return; /* uma medida conta uma vez */
         valores[m.id] = item.valor;
         itens.push(item);
