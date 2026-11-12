@@ -282,3 +282,18 @@ Mantém-se a simulação de sensibilidade da etapa 4 ("E se a economia reagir?")
 | Capa (porta de entrada, opção A) | Ecrã inteiro sem barra de etapas: título em Fraunces, "E se fosses tu a decidir?", «Começar» (etapa 1), «Ver a visão geral» (Início), uma linha de factos e o rodapé académico. Composição da capa do design system (blocos Atlântico, um bloco coral, filetes). Ligações diretas (#etapaN, #inicio, #doc-…) saltam a capa. Imagem de partilha `og-image.png` (1200×630) gerada a partir da capa; `favicon.svg`. |
 | Propostas formais dos partidos | 21 correspondências marcadas como proposta de alteração (entregues até 6 nov. 2026), com valor do partido quando indicado (IL −1,8 p.p. no IRS; PS IRC 19%; PCP IRC 21% e 900 M€ em habitação; PS ISP −4 cêntimos equivalentes; Chega pensões +1,5%; PAN 100 M€; PS 200 M€ das rendas moderadas). Propostas que o simulador não representa ficam "fora" do pacote mas visíveis. Dez propostas relevantes sem medida listadas em Orçamento dos partidos. Fontes: ECO, RTP, Sábado, CM, DNoticias (Lusa). Não conferidas com os textos da AR. |
 | Publicação em GitHub e Cloudflare Pages | Endereço `https://myoe.joaorosario.pt/` nos metadados, ligação canónica, rodapé e PDF. `scripts/preparar-publicacao.js` gera a pasta `publicar/` (comando de build do Cloudflare Pages). `_headers` com política de segurança de conteúdo que proíbe pedidos de rede (`connect-src 'none'`), `robots.txt`, `README.md` e `.gitignore`. |
+
+## 14. Adenda — versão 13 (12 de novembro de 2026)
+
+Evolução visual e de experiência de utilização segundo a especificação UI/UX, com base visual híbrida: Atlântico e Fraunces mantidos; fundo quente, cantos de 8 a 12px, sombras muito suaves e verde/vermelho semânticos adotados da especificação. Receitas e despesas continuam em azul e ocre.
+
+| Área | Implementação |
+|---|---|
+| Tokens | Fundo `#f5f4ef`, superfícies brancas, filetes `#e3e2dc`; cantos 8px (cartões 12px); duas sombras suaves; transições de 0,18–0,24 s, desligadas com `prefers-reduced-motion`. Verde `#1f7a4d` e vermelho `#a3202e` para variações. Modo escuro com sombras próprias. |
+| Ícones | Subconjunto Lucide (licença ISC) num sprite SVG embutido no `index.html`; sem pedidos externos. Usados em botões de exportar, importar, imprimir, copiar, na página de início e nos módulos da etapa 7. |
+| Cabeçalho e navegação | Ligação direta a Metodologia; etapas visitadas com visto verde; barra de progresso de 3px; em ecrãs pequenos, linha "Etapa N de 7 · nome". Correção do excesso de largura a 360px. |
+| Página de início | Herói com pergunta, dois botões (Começar a experiência, Explorar os números), linha "7 etapas · 10 a 15 minutos · As escolhas não são guardadas", quadro de indicadores ao lado, faixa de confiança com cinco garantias, cartões das sete etapas com ícone e descrição. Os textos e valores são os mesmos. |
+| Bússola | Rótulos dos quadrantes e halo nos rótulos dos pontos. Posições inalteradas. |
+| Indicadores | Explicação ao passar o rato (receitas, despesas, saldo, dívida). |
+| Combinar propostas | Linha selecionada destacada; propostas fora do pacote atenuadas. |
+| O que não mudou | Motor, dados, medidas, cenários, fontes, critérios da bússola, ordem das etapas, gravação, exportação e PDF, regras de privacidade. Comparação automática antes/depois: 11 cenários, 66 comparações, 0 diferenças. |

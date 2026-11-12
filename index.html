@@ -22,6 +22,28 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<!-- Ícones: subconjunto de Lucide (https://lucide.dev, licença ISC), traço 1,75 px, cor do texto -->
+<svg class="vh" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 
 <!-- Capa: porta de entrada, com pouca informação. Mostrada ao abrir sem ligação direta (#etapaN, #inicio, #doc-…). -->
@@ -63,6 +85,7 @@
       <span class="marca-nome">O meu orçamento <em>de Estado</em></span>
     </button>
     <div class="topo-dir">
+      <a class="topo-link" href="#doc-metodologia" data-doc="metodologia"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-book"/></svg>Metodologia</a>
       <span class="marca-estado" id="estadoDocumento">Exercício académico · proposta ainda não aprovada</span>
       <button type="button" class="tema-btn" id="temaBtn" aria-label="Mudar para o modo escuro" title="Mudar para o modo escuro">
         <svg class="ic-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
@@ -82,11 +105,13 @@
       <li><button type="button" data-etapa="6"><span class="etapa-n">6</span><span class="etapa-t">Combinar propostas</span></button></li>
       <li><button type="button" data-etapa="7"><span class="etapa-n">7</span><span class="etapa-t">O impacto na minha vida</span></button></li>
     </ol>
+    <div class="nav-progresso" aria-hidden="true"><span id="navProg"></span></div>
+    <p class="nav-atual" id="navAtual"></p>
     <div class="kpis" id="kpis" hidden role="group" aria-label="O teu orçamento, em tempo real">
-      <div class="kpi" id="kpiR"><span class="kpi-r">Receitas</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
-      <div class="kpi" id="kpiD"><span class="kpi-r">Despesas</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
-      <div class="kpi kpi-saldo" id="kpiS"><span class="kpi-r">Saldo</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
-      <div class="kpi" id="kpiDiv"><span class="kpi-r">Dívida</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
+      <div class="kpi" id="kpiR" title="Receitas totais das Administrações Públicas em 2027 no teu cenário. Por baixo: diferença face à proposta do Governo."><span class="kpi-r">Receitas</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
+      <div class="kpi" id="kpiD" title="Despesas totais das Administrações Públicas em 2027 no teu cenário. Por baixo: diferença face à proposta do Governo."><span class="kpi-r">Despesas</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
+      <div class="kpi kpi-saldo" id="kpiS" title="Saldo orçamental = receitas − despesas. Por baixo: em percentagem do PIB."><span class="kpi-r">Saldo</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
+      <div class="kpi" id="kpiDiv" title="Dívida pública no fim de 2027, em percentagem do PIB. Por baixo: diferença face à proposta, em pontos percentuais."><span class="kpi-r">Dívida</span><b class="kpi-v num"></b><span class="kpi-d num"></span></div>
       <button type="button" class="fx-ir" id="fxIr" hidden>Resultado completo ↓</button>
     </div>
     <p class="vh" id="kpiVivo" aria-live="polite"></p>
@@ -98,27 +123,39 @@
   <!-- ===================== INÍCIO ===================== -->
   <section class="etapa inicio" id="etapa0" data-etapa="0" aria-labelledby="t0" hidden>
     <div class="ini-hero">
-      <p class="sobre">Exercício académico · Orçamento do Estado 2027</p>
-      <h1 id="t0">E se fosses tu a decidir o Orçamento do Estado?</h1>
-      <p class="lead">Partes da proposta real do Governo para 2027. Escolhes impostos e despesas, vês a receita, a despesa, o saldo e a dívida mudarem em tempo real e, no fim, comparas o teu orçamento com as propostas dos partidos.</p>
-      <div class="ini-acoes">
-        <button type="button" class="btn prim grande" data-ir="1">Começar · 10 a 15 minutos</button>
-        <button type="button" class="btn sec-btn" data-ir="2">Ir direto ao orçamento</button>
-        <button type="button" class="btn sec-btn" id="iniContinuar" hidden></button>
+      <div class="ini-hero-txt">
+        <p class="sobre">Exercício académico · Orçamento do Estado 2027</p>
+        <h1 id="t0">E se fosses tu a decidir o Orçamento do Estado?</h1>
+        <p class="lead">Explora as escolhas, altera receitas e despesas e descobre como as tuas decisões podem transformar as contas públicas e a tua vida. Partes da proposta real do Governo para 2027 e, no fim, comparas o teu orçamento com as propostas dos partidos.</p>
+        <div class="ini-acoes">
+          <button type="button" class="btn prim grande" data-ir="1">Começar a experiência<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn sec-btn grande" data-ir="2">Explorar os números</button>
+          <button type="button" class="btn sec-btn" id="iniContinuar" hidden></button>
+        </div>
+        <p class="ini-meta"><span>7 etapas</span><span>10 a 15 minutos</span><span>As escolhas não são guardadas</span></p>
       </div>
+      <div class="ini-kpis cartao" id="iniKpis" aria-label="Proposta do Governo para 2027"></div>
     </div>
-    <div class="ini-kpis" id="iniKpis" aria-label="Proposta do Governo para 2027"></div>
+    <ul class="ini-confianca" aria-label="Natureza do projeto">
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg>Exercício académico independente</li>
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg>Não é um documento oficial</li>
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg>Sem ligação a entidades públicas ou partidos</li>
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg>Não recomenda voto</li>
+      <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg>Só informação pública, cada valor identificado</li>
+    </ul>
     <div class="ini-mapa cartao">
       <div class="ini-mapa-cab"><h2>Para onde vão os 143 mil milhões de euros</h2><span class="peq mut" id="iniMapaFonte"></span></div>
       <div id="iniMapa"></div>
     </div>
-    <h2 class="sec">O que podes fazer</h2>
+    <h2 class="sec">Sete etapas, navegação livre</h2>
     <ol class="ini-passos">
-      <li><button type="button" data-ir="1"><span class="ini-n">1</span><strong>Compreender</strong><span>Doze conceitos e seis gráficos sobre as contas públicas, e uma simulação: como pagar 1 000 M€ a mais para o SNS?</span></button></li>
-      <li><button type="button" data-ir="2"><span class="ini-n">2</span><strong>O meu orçamento</strong><span>46 medidas de receita e despesa, cada uma com fonte, método e grau de incerteza.</span></button></li>
-      <li><button type="button" data-ir="3"><span class="ini-n">3</span><strong>Perfil orçamental</strong><span>Resultado, riscos, regras europeias e a tua posição na bússola orçamental.</span></button></li>
-      <li><button type="button" data-ir="4"><span class="ini-n">4–6</span><strong>Comparar e combinar</strong><span>Com cenários exemplificativos e com os orçamentos que resultam das propostas de cada partido.</span></button></li>
-      <li><button type="button" data-ir="7"><span class="ini-n">7</span><strong>O impacto na minha vida</strong><span>Quanto mudam o teu rendimento ou os impostos da tua empresa com as medidas que escolheste. Os dados que introduzes não são guardados.</span></button></li>
+      <li><button type="button" data-ir="1"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-book"/></svg></span><span class="ini-n">Etapa 1</span></span><strong>Compreender</strong><span class="ini-desc">Doze conceitos e seis gráficos sobre as contas públicas, e uma simulação: como pagar 1 000 M€ a mais para o SNS?</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
+      <li><button type="button" data-ir="2"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="ini-n">Etapa 2</span></span><strong>O meu orçamento</strong><span class="ini-desc">46 medidas de receita e despesa, cada uma com fonte, método e grau de incerteza.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
+      <li><button type="button" data-ir="3"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-compass"/></svg></span><span class="ini-n">Etapa 3</span></span><strong>Perfil orçamental</strong><span class="ini-desc">Resultado, riscos, regras europeias e a tua posição na bússola orçamental.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
+      <li><button type="button" data-ir="4"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-compare"/></svg></span><span class="ini-n">Etapa 4</span></span><strong>Comparador</strong><span class="ini-desc">Dois cenários lado a lado: a proposta do Governo, o teu orçamento, versões guardadas e exemplos.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
+      <li><button type="button" data-ir="5"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-users"/></svg></span><span class="ini-n">Etapa 5</span></span><strong>Orçamento dos partidos</strong><span class="ini-desc">O teu orçamento ao lado dos orçamentos que resultam das propostas de cada partido, com regras iguais para todos.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
+      <li><button type="button" data-ir="6"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="ini-n">Etapa 6</span></span><strong>Combinar propostas</strong><span class="ini-desc">Escolhe medidas partido a partido e vê o resultado no cálculo e na bússola.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
+      <li><button type="button" data-ir="7"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-wallet"/></svg></span><span class="ini-n">Etapa 7</span></span><strong>O impacto na minha vida</strong><span class="ini-desc">Quanto mudam o teu rendimento ou os impostos da tua empresa entre 2026 e 2027. Os dados que introduzes não são guardados.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
     </ol>
     <aside class="ini-aviso" aria-labelledby="iniAvisoT">
       <h2 id="iniAvisoT">Exercício académico</h2>
@@ -219,9 +256,9 @@
           </div>
           <div class="ficheiro-linha" role="group" aria-label="Os teus cenários em ficheiro">
             <span class="ficheiro-t">Os teus cenários em ficheiro</span>
-            <button type="button" class="btn sec-btn so-local" id="e3FichJson">Guardar JSON</button>
-            <button type="button" class="btn sec-btn so-local" id="e3FichCsv">Guardar CSV</button>
-            <label class="btn sec-btn ficheiro-carregar" for="e3FichEntrada">Carregar JSON ou CSV</label>
+            <button type="button" class="btn sec-btn so-local" id="e3FichJson"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Guardar JSON</button>
+            <button type="button" class="btn sec-btn so-local" id="e3FichCsv"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Guardar CSV</button>
+            <label class="btn sec-btn ficheiro-carregar" for="e3FichEntrada"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Carregar JSON ou CSV</label>
             <input type="file" id="e3FichEntrada" class="vh" accept=".json,.csv,application/json,text/csv">
             <span class="peq mut ficheiro-nota">Guarda as tuas escolhas num ficheiro e carrega-o noutra visita: os resultados são sempre recalculados com os dados atuais.</span>
           </div>
@@ -300,7 +337,7 @@
     </header>
     <div class="rel-barra" role="group" aria-label="Exportar ou imprimir">
       <button type="button" class="btn prim" data-relatorio="perfil" data-modo="pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg> Exportar PDF</button>
-      <button type="button" class="btn sec-btn" data-relatorio="perfil" data-modo="imprimir">Imprimir</button>
+      <button type="button" class="btn sec-btn" data-relatorio="perfil" data-modo="imprimir"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Imprimir</button>
       <span class="peq mut">Relatório com capa, o teu nome, gráficos a cores e rodapé MyOE2027 em todas as páginas.</span>
     </div>
 
@@ -386,7 +423,7 @@
     </header>
     <div class="rel-barra" role="group" aria-label="Exportar ou imprimir">
       <button type="button" class="btn prim" data-relatorio="comparador" data-modo="pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg> Exportar PDF</button>
-      <button type="button" class="btn sec-btn" data-relatorio="comparador" data-modo="imprimir">Imprimir</button>
+      <button type="button" class="btn sec-btn" data-relatorio="comparador" data-modo="imprimir"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Imprimir</button>
       <span class="peq mut">Relatório com capa, o teu nome, gráficos a cores e rodapé MyOE2027 em todas as páginas.</span>
     </div>
 
@@ -415,10 +452,10 @@
     <div class="cartao">
       <p class="peq">O resumo inclui o ano de referência, as medidas escolhidas, os resultados, os pressupostos e as limitações.</p>
       <div class="exportar">
-        <button type="button" class="btn sec-btn so-local" id="xJson">Descarregar JSON</button>
-        <button type="button" class="btn sec-btn so-local" id="xCsv">Descarregar CSV</button>
-        <button type="button" class="btn sec-btn" id="xCopiar">Copiar resumo</button>
-        <button type="button" class="btn sec-btn" data-relatorio="comparador" data-modo="pdf">Exportar PDF</button>
+        <button type="button" class="btn sec-btn so-local" id="xJson"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descarregar JSON</button>
+        <button type="button" class="btn sec-btn so-local" id="xCsv"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Descarregar CSV</button>
+        <button type="button" class="btn sec-btn" id="xCopiar"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar resumo</button>
+        <button type="button" class="btn sec-btn" data-relatorio="comparador" data-modo="pdf"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Exportar PDF</button>
       </div>
       <p class="peq mut so-moldura" hidden>Neste visualizador não é possível descarregar ficheiros. Usa "Copiar resumo", ou abre a aplicação localmente.</p>
       <label class="vh" for="xTexto">Resumo exportado</label>
@@ -453,7 +490,7 @@
     <div id="e6Conteudo" hidden>
     <div class="rel-barra" role="group" aria-label="Exportar ou imprimir">
       <button type="button" class="btn prim" data-relatorio="partidos" data-modo="pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg> Exportar PDF</button>
-      <button type="button" class="btn sec-btn" data-relatorio="partidos" data-modo="imprimir">Imprimir</button>
+      <button type="button" class="btn sec-btn" data-relatorio="partidos" data-modo="imprimir"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Imprimir</button>
       <span class="peq mut">Relatório com capa, o teu nome, gráficos a cores e rodapé MyOE2027 em todas as páginas.</span>
     </div>
       <div class="cartao">
@@ -495,7 +532,7 @@
     <div id="e7Conteudo" class="e7" hidden>
     <div class="rel-barra rel-barra-larga" role="group" aria-label="Exportar ou imprimir">
       <button type="button" class="btn prim" data-relatorio="combinar" data-modo="pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg> Exportar PDF</button>
-      <button type="button" class="btn sec-btn" data-relatorio="combinar" data-modo="imprimir">Imprimir</button>
+      <button type="button" class="btn sec-btn" data-relatorio="combinar" data-modo="imprimir"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Imprimir</button>
       <span class="peq mut">Relatório com capa, o teu nome, gráficos a cores e rodapé MyOE2027 em todas as páginas.</span>
     </div>
       <div class="e7-lista">
@@ -545,8 +582,8 @@
 
     <h2 class="sec">Escolhe o simulador</h2>
     <div class="imp-modulos" role="group" aria-label="Simulador">
-      <button type="button" class="imp-mod" data-imp-mod="rendimento" aria-pressed="false"><strong>O meu rendimento</strong><span>Trabalho por conta de outrem, trabalho independente ou pensão</span></button>
-      <button type="button" class="imp-mod" data-imp-mod="empresa" aria-pressed="false"><strong>A minha empresa</strong><span>Opcional: IRC, derramas e TSU de uma sociedade</span></button>
+      <button type="button" class="imp-mod" data-imp-mod="rendimento" aria-pressed="false"><span class="imp-mod-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-wallet"/></svg></span><strong>O meu rendimento</strong><span>Trabalho por conta de outrem, trabalho independente ou pensão</span></button>
+      <button type="button" class="imp-mod" data-imp-mod="empresa" aria-pressed="false"><span class="imp-mod-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-building"/></svg></span><strong>A minha empresa</strong><span>Opcional: IRC, derramas e TSU de uma sociedade</span></button>
     </div>
 
     <div id="impRendimento" class="imp-bloco" hidden>
@@ -607,9 +644,9 @@
     <div class="imp-exportar cartao" id="impExportar" hidden>
       <div><strong>Exportar</strong><p class="peq mut">O PDF inclui os teus valores. Só fica no ficheiro que guardares ou imprimires.</p></div>
       <div class="acoes-dir">
-        <button type="button" class="btn sec-btn" data-imp-rel="impacto" data-modo="pdf">Exportar PDF do impacto</button>
-        <button type="button" class="btn sec-btn" data-imp-rel="impacto" data-modo="imprimir">Imprimir</button>
-        <button type="button" class="btn prim" data-imp-rel="completo" data-modo="pdf">Exportar a análise completa (PDF)</button>
+        <button type="button" class="btn sec-btn" data-imp-rel="impacto" data-modo="pdf"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Exportar PDF do impacto</button>
+        <button type="button" class="btn sec-btn" data-imp-rel="impacto" data-modo="imprimir"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg>Imprimir</button>
+        <button type="button" class="btn prim" data-imp-rel="completo" data-modo="pdf"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Exportar a análise completa (PDF)</button>
       </div>
     </div>
 
@@ -663,7 +700,7 @@
     </details>
     <div class="autor">
       <p><strong>Contacto:</strong> <a href="mailto:joao.m.rosario@gmail.com?subject=O%20meu%20or%C3%A7amento%20de%20Estado" id="emailLink">joao.m.rosario@gmail.com</a></p>
-      <p>© 2026 João Rosário. Todos os direitos reservados. Exercício académico, atualizado a 31 de outubro de 2026.</p>
+      <p>© 2026 João Rosário. Todos os direitos reservados. Exercício académico, atualizado a 12 de novembro de 2026.</p>
     </div>
     <nav class="doc-links" aria-label="Documentação">
       <span class="peq mut">Documentação:</span>

@@ -1,6 +1,6 @@
 # Fontes e proveniência dos dados
 
-Gerado automaticamente a partir de `data/` por `scripts/gerar-fontes.js` em 2026-11-10.
+Gerado automaticamente a partir de `data/` por `scripts/gerar-fontes.js` em 2026-11-12.
 
 **Legenda da natureza:** oficial (publicado por entidade pública, incluindo as previsões da proposta) · estimado (estimativa ou projeção de uma entidade identificada: custos de medidas, CFP, sensibilidades) · calculado (derivado pelo simulador com método explícito) · ilustrativo (sem base; só para simular).
 

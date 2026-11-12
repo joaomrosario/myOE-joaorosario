@@ -126,9 +126,13 @@
     s += '<line class="bs-eixo" x1="' + sx(0) + '" y1="' + P + '" x2="' + sx(0) + '" y2="' + (P + L) + '"/><line class="bs-eixo" x1="' + P + '" y1="' + sy(0) + '" x2="' + (P + L) + '" y2="' + sy(0) + '"/>';
     s += '<text class="bs-txt" x="' + P + '" y="' + (P + L + 18) + '">← Famílias</text><text class="bs-txt" x="' + (P + L) + '" y="' + (P + L + 18) + '" text-anchor="end">Empresas →</text>';
     s += '<text class="bs-txt" x="' + (T / 2) + '" y="' + (P - 26) + '" text-anchor="middle">↑ Mais despesa e intervenção pública</text><text class="bs-txt" x="' + (T / 2) + '" y="' + (P + L + 38) + '" text-anchor="middle">↓ Contenção da despesa</text>';
+    /* quadrantes: nomes derivados dos dois eixos (não alteram a posição dos pontos) */
+    var Q = opcoes.semQuadrantes ? [] : [['Mais despesa · famílias', P + 6, P + 14, 'start'], ['Mais despesa · empresas', P + L - 6, P + 14, 'end'], ['Contenção · famílias', P + 6, P + L - 7, 'start'], ['Contenção · empresas', P + L - 6, P + L - 7, 'end']];
+    Q.forEach(function (q) { s += '<text class="bs-quad" x="' + q[1] + '" y="' + q[2] + '" text-anchor="' + q[3] + '">' + q[0] + '</text>'; });
     s += '<path class="bs-ref" d="M ' + sx(0) + ' ' + (sy(0) - 6) + ' L ' + (sx(0) + 6) + ' ' + sy(0) + ' L ' + sx(0) + ' ' + (sy(0) + 6) + ' L ' + (sx(0) - 6) + ' ' + sy(0) + ' Z"><title>Proposta do Governo</title></path>';
     /* rótulos: colocação gulosa para evitar sobreposições */
     var caixas = [{ x: sx(0) - 8, y: sy(0) - 8, w: 16, h: 16 }];
+    Q.forEach(function (q) { var w = q[0].length * 5.2; caixas.push({ x: q[3] === 'start' ? q[1] : q[1] - w, y: q[2] - 10, w: w, h: 13 }); });
     function livre(b) { return caixas.every(function (c) { return b.x + b.w < c.x || c.x + c.w < b.x || b.y + b.h < c.y || c.y + c.h < b.y; }); }
     var ordem = pontos.slice().sort(function (a, b) { return (a.tipo === 'tu' ? -1 : 0) - (b.tipo === 'tu' ? -1 : 0); });
     var camadas = { fundo: '', topo: '' };

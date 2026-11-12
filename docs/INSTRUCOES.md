@@ -22,7 +22,7 @@ Não é uma ferramenta oficial, não está ligada a nenhuma entidade pública ne
 6. **Combinar propostas:** escolhe medidas de vários partidos e vê o resultado.
 7. **O impacto na minha vida:** quanto muda o teu rendimento líquido, ou os impostos da tua empresa, entre 2026 e 2027.
 
-A aplicação abre numa capa: «Começar» leva à etapa 1 e «Ver a visão geral» à página de início, com os grandes números da proposta. Podes seguir as etapas por ordem ou saltar diretamente para qualquer uma no menu do topo. Uma ligação direta, como myoe.joaorosario.pt/#etapa5, abre logo essa etapa.
+A aplicação abre numa capa: «Começar» leva à etapa 1 e «Ver a visão geral» à página de início, com os grandes números da proposta. Podes seguir as etapas por ordem ou saltar diretamente para qualquer uma no menu do topo. Uma ligação direta, como myoe.joaorosario.pt/#etapa5, abre logo essa etapa. No menu, as etapas já visitadas têm um visto verde e a barra fina por baixo mostra em que ponto estás.
 
 ---
 

@@ -59,3 +59,7 @@ Testes de interface (precisam do Playwright): `node tests/e2e.js` ou, com um ser
 ## Licença dos tipos de letra
 
 Inter e Fraunces: SIL Open Font License 1.1 (`fonts/OFL-*.txt`).
+
+## Licença dos ícones
+
+Ícones do projeto Lucide (https://lucide.dev), licença ISC, embutidos em `index.html` como sprite SVG.

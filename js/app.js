@@ -197,7 +197,11 @@
       const k = Number(b.dataset.etapa);
       if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       b.classList.toggle('visitada', E.visitadas.indexOf(k) >= 0);
+      b.title = k >= 1 && k !== n && E.visitadas.indexOf(k) >= 0 ? 'Etapa já visitada' : '';
     });
+    /* Progresso e etapa atual (no telemóvel, os nomes das etapas não cabem na barra) */
+    if ($('navProg')) $('navProg').style.width = (n / 7 * 100).toFixed(2) + '%';
+    if ($('navAtual')) $('navAtual').textContent = n === 0 ? 'Início · 7 etapas, navegação livre' : `Etapa ${n} de 7 · ${NOMES_ETAPA[n]}`;
     /* Em ecrãs estreitos a barra desliza: mantém a etapa atual à vista */
     const lista = $('navEtapas'), atual = lista && lista.querySelector('[aria-current="step"]');
     if (atual && lista.scrollWidth > lista.clientWidth) {
@@ -1697,6 +1701,7 @@
     const d = DOCS.filter(x => x.id === id)[0] || DOCS[0];
     if (!d) return;
     esconderCapa();
+    if ($('navAtual')) $('navAtual').textContent = 'Documentação · ' + d.titulo;
     if (!docAberto) avisarMudanca(E.etapa, 'doc');
     docAberto = true;
     document.querySelectorAll('section.etapa').forEach(s => { s.hidden = s.id !== 'etapaDoc'; });
