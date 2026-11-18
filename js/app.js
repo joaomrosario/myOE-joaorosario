@@ -1174,7 +1174,11 @@
       if (t.dataset && t.dataset.e7) {
         const m = POR_ID[t.dataset.e7];
         if (t.checked) {
-          E.e7.sel[m.id] = Partidos.valorPadrao(m);
+          /* Valor do partido desta caixa (o mesmo do pacote e da etiqueta); só sem valor do partido se usa a intensidade-padrão */
+          const pk = PACOTES[t.dataset.partido];
+          let v = pk ? pk.valores[m.id] : undefined;
+          if (v === undefined) { const it = Partidos.ofertas(CAT, t.dataset.partido).filter(x => x.id === m.id && !x.fora)[0]; v = it ? it.valor : Partidos.valorPadrao(m); }
+          E.e7.sel[m.id] = v;
           (m.incompativel || []).forEach(o => { if (E.e7.sel[o] !== undefined) { delete E.e7.sel[o]; avisarE7(`Retirámos "${POR_ID[o].nome}": não pode coexistir com "${m.nome}" (mesma base de IVA).`); } });
         } else delete E.e7.sel[m.id];
         document.querySelectorAll('[data-e7]').forEach(c => { c.checked = E.e7.sel[c.dataset.e7] !== undefined; });
