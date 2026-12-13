@@ -1,6 +1,6 @@
 # O meu Orçamento do Estado (MyOE2027)
 
-Simulador académico do Orçamento do Estado português para 2027: escolhes impostos e despesas, vês o saldo e a dívida mudarem, comparas com as propostas dos partidos e estimas o impacto no teu rendimento entre 2026 e 2027.
+Orçamento do Estado português para 2027: a proposta do Governo e a versão aprovada no Parlamento (24 de novembro de 2026), lado a lado, e um simulador académico onde escolhes impostos e despesas, vês o saldo e a dívida mudarem, comparas com o Orçamento aprovado e com as propostas dos partidos e estimas o impacto no teu rendimento entre 2026 e 2027.
 
 **Site:** https://myoe.joaorosario.pt/
 

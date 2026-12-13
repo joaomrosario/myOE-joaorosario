@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>O meu orçamento de Estado</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Simulador do Orçamento do Estado português para 2027: compreender, escolher, financiar e comparar.">
+<meta name="description" content="Orçamento do Estado para 2027: a proposta do Governo e a versão aprovada no Parlamento, lado a lado. Com um simulador para construíres o teu orçamento.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="E se fosses tu a decidir o Orçamento do Estado?">
-<meta property="og:description" content="Simulador do OE 2027: escolhe impostos e despesas, vê o saldo e a dívida mudarem e compara com as propostas dos partidos. Exercício académico com dados públicos.">
+<meta property="og:title" content="Orçamento do Estado 2027: o que mudou no Parlamento">
+<meta property="og:description" content="A proposta do Governo previa um excedente de 0,1% do PIB; o Orçamento aprovado a 24 de novembro prevê um défice de 0,2%. Análise das duas versões e simulador do OE 2027. Exercício académico com dados públicos.">
 <meta property="og:url" content="https://myoe.joaorosario.pt/">
 <link rel="canonical" href="https://myoe.joaorosario.pt/">
 <meta property="og:image" content="https://myoe.joaorosario.pt/og-image.png">
-<meta property="og:image:alt" content="O meu Orçamento do Estado: e se fosses tu a decidir?">
+<meta property="og:image:alt" content="Orçamento do Estado 2027: proposta do Governo e Orçamento aprovado, lado a lado">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_PT">
@@ -43,50 +43,45 @@
   <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="m12 2 8 5H4z"/></symbol>
 </svg>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 
-<!-- Capa: porta de entrada, com pouca informação. Mostrada ao abrir sem ligação direta (#etapaN, #inicio, #doc-…). -->
+<!-- Capa: porta de entrada. Mostra a comparação entre a proposta e o Orçamento aprovado; o simulador é secundário.
+     Mostrada ao abrir sem ligação direta (#analise, #etapaN, #inicio, #doc-…). Os números vêm de data/aprovado-2027.js. -->
 <section class="capa" id="capa" aria-labelledby="capaT" hidden>
   <div class="capa-in">
     <div class="capa-texto">
-      <p class="capa-sobre">Exercício académico · Orçamento do Estado 2027</p>
-      <h1 id="capaT" tabindex="-1">O meu Orçamento do Estado</h1>
-      <p class="capa-pergunta">E se fosses tu a decidir?</p>
+      <p class="capa-sobre">Orçamento do Estado 2027 · aprovado a 24 de novembro de 2026</p>
+      <h1 id="capaT" tabindex="-1">O que mudou no Orçamento</h1>
+      <p class="capa-pergunta" id="capaFrase">Do excedente de 0,1% ao défice de 0,2% do PIB.</p>
+      <p class="capa-lead" id="capaLead">O Parlamento aprovou o Orçamento para 2027 com 343 alterações à proposta do Governo. Compara as duas versões, número a número.</p>
       <div class="capa-acoes">
-        <button type="button" class="btn prim capa-btn" id="capaComecar">Começar</button>
-        <button type="button" class="btn sec-btn capa-btn" id="capaVisao">Ver a visão geral</button>
+        <button type="button" class="btn prim capa-btn" id="capaAnalise">Ver a análise das duas versões<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button type="button" class="btn sec-btn capa-btn" id="capaSimulador"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Abrir o simulador</button>
       </div>
-      <p class="capa-factos">7 etapas · 10 a 15 minutos · nada do que escolhes é guardado</p>
+      <p class="capa-factos" id="capaVotos"></p>
+      <p class="capa-estado" id="capaEstado"></p>
     </div>
-    <div class="capa-arte" aria-hidden="true">
-      <svg viewBox="0 0 480 320" preserveAspectRatio="xMaxYMid meet" focusable="false">
-        <rect class="ca-tint" x="16" y="160" width="64" height="112" rx="4"/>
-        <rect class="ca-brand" x="96" y="64" width="120" height="208" rx="4"/>
-        <rect class="ca-deep" x="232" y="-16" width="264" height="288" rx="4"/>
-        <rect class="ca-coral" x="248" y="192" width="96" height="64" rx="4"/>
-        <line class="ca-regra" x1="0" y1="96" x2="480" y2="96"/>
-        <line class="ca-regra" x1="0" y1="136" x2="480" y2="136"/>
-        <line class="ca-regra" x1="0" y1="176" x2="480" y2="176"/>
-        <line class="ca-regra" x1="0" y1="216" x2="480" y2="216"/>
-      </svg>
-    </div>
+    <div class="capa-comp" id="capaComp" aria-label="Proposta do Governo e Orçamento aprovado"></div>
   </div>
   <footer class="capa-rodape">
-    <span>Exercício académico de João Rosário. Não é um documento oficial nem uma recomendação de voto.</span>
-    <span><a href="#doc-instrucoes" data-doc="instrucoes">Como usar</a> · <a href="#doc-metodologia" data-doc="metodologia">Metodologia</a></span>
+    <span>Exercício académico de João Rosário, com informação pública. Não é um documento oficial nem uma recomendação de voto.</span>
+    <span><a href="#doc-instrucoes" data-doc="instrucoes">Como usar</a> · <a href="#doc-metodologia" data-doc="metodologia">Metodologia</a> · <a href="#doc-fontes" data-doc="fontes">Fontes</a></span>
   </footer>
 </section>
 
 <header class="topo">
   <div class="topo-in">
-    <button type="button" class="marca" data-ir="0" aria-label="Ir para a página de início">
+    <button type="button" class="marca" id="marcaCapa" aria-label="Ir para a capa">
       <span class="marca-selo" aria-hidden="true">OE<br>27</span>
       <span class="marca-nome">O meu orçamento <em>de Estado</em></span>
     </button>
     <div class="topo-dir">
+      <a class="topo-link so-simulador" href="#analise" id="topoAnalise" aria-label="Proposta e Orçamento aprovado"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-landmark"/></svg><span class="tl-t">Proposta e aprovado</span></a>
+      <a class="topo-link so-analise" href="#inicio" id="topoSimulador" aria-label="Abrir o simulador"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-sliders"/></svg><span class="tl-t">Simulador</span></a>
       <a class="topo-link" href="#doc-metodologia" data-doc="metodologia"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-book"/></svg>Metodologia</a>
-      <span class="marca-estado" id="estadoDocumento">Exercício académico · proposta ainda não aprovada</span>
+      <span class="marca-estado" id="estadoDocumento">Exercício académico · OE aprovado · decreto publicado a 11 dez. 2026</span>
       <button type="button" class="tema-btn" id="temaBtn" aria-label="Mudar para o modo escuro" title="Mudar para o modo escuro">
         <svg class="ic-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="ic-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
@@ -94,7 +89,7 @@
       </button>
     </div>
   </div>
-  <nav class="etapas" aria-label="Etapas da experiência">
+  <nav class="etapas" aria-label="Etapas do simulador">
     <ol class="etapas-lista" id="navEtapas">
       <li><button type="button" data-etapa="0"><span class="etapa-n" aria-hidden="true">⌂</span><span class="etapa-t">Início</span></button></li>
       <li><button type="button" data-etapa="1"><span class="etapa-n">1</span><span class="etapa-t">Compreender</span></button></li>
@@ -124,9 +119,9 @@
   <section class="etapa inicio" id="etapa0" data-etapa="0" aria-labelledby="t0" hidden>
     <div class="ini-hero">
       <div class="ini-hero-txt">
-        <p class="sobre">Exercício académico · Orçamento do Estado 2027</p>
+        <p class="sobre">Simulador · Orçamento do Estado 2027</p>
         <h1 id="t0">E se fosses tu a decidir o Orçamento do Estado?</h1>
-        <p class="lead">Explora as escolhas, altera receitas e despesas e descobre como as tuas decisões podem transformar as contas públicas e a tua vida. Partes da proposta real do Governo para 2027 e, no fim, comparas o teu orçamento com as propostas dos partidos.</p>
+        <p class="lead">Explora as escolhas, altera receitas e despesas e descobre como as tuas decisões podem transformar as contas públicas e a tua vida. Partes da proposta do Governo para 2027 e podes comparar o teu orçamento com o Orçamento aprovado no Parlamento e com as propostas dos partidos.</p>
         <div class="ini-acoes">
           <button type="button" class="btn prim grande" data-ir="1">Começar a experiência<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <button type="button" class="btn sec-btn grande" data-ir="2">Explorar os números</button>
@@ -134,7 +129,10 @@
         </div>
         <p class="ini-meta"><span>7 etapas</span><span>10 a 15 minutos</span><span>As escolhas não são guardadas</span></p>
       </div>
-      <div class="ini-kpis cartao" id="iniKpis" aria-label="Proposta do Governo para 2027"></div>
+      <div class="ini-kpis-col">
+        <div class="ini-kpis cartao" id="iniKpis" aria-label="Proposta do Governo para 2027"></div>
+        <p class="ini-aprovado" id="iniAprovado"></p>
+      </div>
     </div>
     <ul class="ini-confianca" aria-label="Natureza do projeto">
       <li><svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg>Exercício académico independente</li>
@@ -152,7 +150,7 @@
       <li><button type="button" data-ir="1"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-book"/></svg></span><span class="ini-n">Etapa 1</span></span><strong>Compreender</strong><span class="ini-desc">Doze conceitos e seis gráficos sobre as contas públicas, e uma simulação: como pagar 1 000 M€ a mais para o SNS?</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
       <li><button type="button" data-ir="2"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="ini-n">Etapa 2</span></span><strong>O meu orçamento</strong><span class="ini-desc">46 medidas de receita e despesa, cada uma com fonte, método e grau de incerteza.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
       <li><button type="button" data-ir="3"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-compass"/></svg></span><span class="ini-n">Etapa 3</span></span><strong>Perfil orçamental</strong><span class="ini-desc">Resultado, riscos, regras europeias e a tua posição na bússola orçamental.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
-      <li><button type="button" data-ir="4"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-compare"/></svg></span><span class="ini-n">Etapa 4</span></span><strong>Comparador</strong><span class="ini-desc">Dois cenários lado a lado: a proposta do Governo, o teu orçamento, versões guardadas e exemplos.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
+      <li><button type="button" data-ir="4"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-compare"/></svg></span><span class="ini-n">Etapa 4</span></span><strong>Comparador</strong><span class="ini-desc">Dois cenários lado a lado: a proposta do Governo, o Orçamento aprovado, o teu orçamento, versões guardadas e exemplos.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
       <li><button type="button" data-ir="5"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-users"/></svg></span><span class="ini-n">Etapa 5</span></span><strong>Orçamento dos partidos</strong><span class="ini-desc">O teu orçamento ao lado dos orçamentos que resultam das propostas de cada partido, com regras iguais para todos.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
       <li><button type="button" data-ir="6"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="ini-n">Etapa 6</span></span><strong>Combinar propostas</strong><span class="ini-desc">Escolhe medidas partido a partido e vê o resultado no cálculo e na bússola.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
       <li><button type="button" data-ir="7"><span class="ini-cab"><span class="ini-ic"><svg class="ic ic-lg" aria-hidden="true"><use href="#i-wallet"/></svg></span><span class="ini-n">Etapa 7</span></span><strong>O impacto na minha vida</strong><span class="ini-desc">Quanto mudam o teu rendimento ou os impostos da tua empresa entre 2026 e 2027. Os dados que introduzes não são guardados.</span><span class="ini-ir">Entrar<svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span></button></li>
@@ -419,7 +417,7 @@
     <header class="cabeca">
       <p class="sobre">Etapa 4 de 7 · Comparador</p>
       <h1 id="t4">Comparador</h1>
-      <p class="lead">Coloca dois cenários lado a lado: a proposta do Governo, o teu orçamento, versões que guardaste e exemplos com prioridades diferentes.</p>
+      <p class="lead">Coloca dois cenários lado a lado: a proposta do Governo, o Orçamento aprovado no Parlamento, o teu orçamento, versões que guardaste e exemplos com prioridades diferentes.</p>
     </header>
     <div class="rel-barra" role="group" aria-label="Exportar ou imprimir">
       <button type="button" class="btn prim" data-relatorio="comparador" data-modo="pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg> Exportar PDF</button>
@@ -661,6 +659,88 @@
   </section>
 
   <!-- ===================== DOCUMENTAÇÃO ===================== -->
+  <!-- ===================== ANÁLISE: PROPOSTA E ORÇAMENTO APROVADO ===================== -->
+  <!-- Conteúdo gerado em js/app.js a partir de data/aprovado-2027.js -->
+  <section class="etapa analise" id="etapaAnalise" data-etapa="analise" aria-labelledby="tA" hidden>
+    <header class="cabeca">
+      <p class="sobre">Análise · Orçamento do Estado 2027</p>
+      <h1 id="tA">A proposta do Governo e o Orçamento aprovado</h1>
+      <p class="lead" id="anLead"></p>
+    </header>
+    <div class="an-estado" id="anEstado"></div>
+    <div class="an-topo">
+      <div class="an-kpis" id="anKpis"></div>
+      <figure class="cartao an-cascata" id="anCascata"></figure>
+    </div>
+    <nav class="an-indice" aria-label="Nesta análise">
+      <a href="#anSecNumeros">Números</a><a href="#anSecMudou">De onde vem a diferença</a><a href="#anSecExecucao">Aprovado e aplicado</a><a href="#anSecProcesso">Até à lei</a><a href="#anSecAlteracoes">Alterações aprovadas</a><a href="#anSecRejeitadas">Rejeitadas</a><a href="#anSecVotos">Votação</a><a href="#anSecLeituras">Leituras</a><a href="#anSecPerCapita">Por residente</a><a href="#anSecSimulador">No simulador</a><a href="#anSecFontes">Fontes</a>
+    </nav>
+
+    <h2 class="sec" id="anSecNumeros">Os números lado a lado</h2>
+    <div class="tabela-env"><table class="tabela an-tabela" id="anTabela"></table></div>
+    <p class="peq mut" id="anTabelaNota"></p>
+
+    <h2 class="sec" id="anSecMudou">De onde vem a diferença</h2>
+    <div class="an-var" id="anVariacoes"></div>
+
+    <h2 class="sec" id="anSecExecucao">Aprovado não quer dizer aplicado</h2>
+    <div class="an-exec" id="anExecucao"></div>
+
+    <h2 class="sec" id="anSecProcesso">Da votação à lei</h2>
+    <ol class="an-proc cartao" id="anProcesso"></ol>
+
+    <h2 class="sec" id="anSecAlteracoes">Principais alterações aprovadas</h2>
+    <p class="peq mut" id="anTemasNota"></p>
+    <div class="an-temas" id="anTemas"></div>
+
+    <h2 class="sec" id="anSecRejeitadas">O que foi rejeitado</h2>
+    <ul class="an-lista cartao" id="anRejeitadas"></ul>
+
+    <h2 class="sec" id="anSecVotos">Votação final global e alterações por partido</h2>
+    <div class="an-votos" id="anVotacao"></div>
+
+    <h2 class="sec" id="anSecLeituras">Leituras diferentes dos números</h2>
+    <div class="an-leituras" id="anLeituras"></div>
+
+    <h2 class="sec" id="anSecPerCapita">Quanto custa a cada um</h2>
+    <p class="lead-peq" id="pcLead"></p>
+    <p class="peq"><a href="infografia/">Ver a infografia animada «Quanto custa o Estado a cada um»</a></p>
+    <div class="pc-div" role="group" aria-label="Dividir a despesa" id="pcDiv"></div>
+    <p class="peq mut" id="pcDivNota"></p>
+    <div class="pc-grelha">
+      <figure class="cartao pc-fig" id="pcProgramas"></figure>
+      <div class="pc-lado">
+        <figure class="cartao pc-fig" id="pcOrgaos"></figure>
+        <section class="cartao pc-fig pc-talao" id="pcTalao" aria-labelledby="pcTalaoT"></section>
+      </div>
+    </div>
+    <figure class="cartao pc-fig" id="pcCofog"></figure>
+    <figure class="cartao pc-fig" id="pcEvol"></figure>
+    <details class="an-limites cartao" id="pcLimites"></details>
+
+    <section class="an-sim cartao" id="anSecSimulador" aria-labelledby="anSimT">
+      <div>
+        <h2 id="anSimT">Explorar no simulador</h2>
+        <p>O simulador parte da proposta do Governo. O Orçamento aprovado está disponível como cenário no Comparador, em Orçamento dos partidos e em O impacto na minha vida.</p>
+        <div class="an-sim-acoes">
+          <button type="button" class="btn prim" id="anComparar"><svg class="ic" aria-hidden="true"><use href="#i-compare"/></svg>Comparar no simulador</button>
+          <button type="button" class="btn sec-btn" id="anImpacto"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>O impacto na minha vida</button>
+          <button type="button" class="btn sec-btn" data-ir="0"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Abrir o simulador</button>
+        </div>
+      </div>
+      <div>
+        <h3>Alterações que o simulador já tinha no catálogo</h3>
+        <ul class="an-cat" id="anCatalogo"></ul>
+      </div>
+    </section>
+
+    <details class="an-limites cartao" id="anLimites"></details>
+
+    <h2 class="sec" id="anSecFontes">Fontes</h2>
+    <ul class="an-fontes" id="anFontes"></ul>
+    <p class="nav-fim"><button type="button" class="btn sec-btn" id="anTopo">↑ Topo da página</button></p>
+  </section>
+
   <section class="etapa doc" id="etapaDoc" data-etapa="doc" aria-labelledby="tDoc" hidden>
     <div class="doc-topo">
       <button type="button" class="btn sec-btn doc-voltar" data-ir="0">← Voltar à página principal</button>
@@ -700,7 +780,7 @@
     </details>
     <div class="autor">
       <p><strong>Contacto:</strong> <a href="mailto:joao.m.rosario@gmail.com?subject=O%20meu%20or%C3%A7amento%20de%20Estado" id="emailLink">joao.m.rosario@gmail.com</a></p>
-      <p>© 2026 João Rosário. Todos os direitos reservados. Exercício académico, atualizado a 12 de novembro de 2026.</p>
+      <p>© 2026 João Rosário. Todos os direitos reservados. Exercício académico, atualizado a 12 de dezembro de 2026.</p>
     </div>
     <nav class="doc-links" aria-label="Documentação">
       <span class="peq mut">Documentação:</span>
@@ -729,6 +809,8 @@
 
 <script src="data/fontes.js"></script>
 <script src="data/referencia-2027.js"></script>
+<script src="data/aprovado-2027.js"></script>
+<script src="data/per-capita-2027.js"></script>
 <script src="data/medidas.js"></script>
 <script src="data/cenarios.js"></script>
 <script src="js/motor.js"></script>

@@ -46,28 +46,85 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
     await page.$eval('#m_' + id, (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }, String(valor));
   }
 
-  await teste('Capa: aparece ao abrir, com pouca informação e sem barra de etapas', async () => {
+  await teste('Capa: aparece ao abrir, com a comparação entre a proposta e o Orçamento aprovado e sem barra de etapas', async () => {
     verdade(await page.isVisible('#capa') && await page.isHidden('.topo') && await page.isHidden('#conteudo') && await page.isHidden('.rodape'), 'só a capa');
     const t = semEsp(await page.textContent('#capa'));
-    verdade(t.includes('OmeuOrçamentodoEstado') && t.includes('Esefossestuadecidir?') && t.includes('7etapas'), 'título, pergunta e factos');
-    verdade(t.length < 400, 'pouca informação: ' + t.length + ' caracteres');
+    verdade(t.includes('OquemudounoOrçamento') && t.includes('Doexcedentede0,1%aodéficede0,2%doPIB.'), 'título e frase');
+    for (const v of ['143356M€', '142656M€', '143081M€', '143181M€', '+275M€', '−525M€', '−800M€']) verdade(t.includes(v), 'valor na capa: ' + v);
+    verdade(t.includes('Decretopublicadoa11dez.2026'), 'capa: situação do decreto');
+    verdade(t.includes('afavorPSDeCDS-PP') && t.includes('abstençãoPSeJPP'), 'votação final global');
+    verdade(t.length < 900, 'pouca informação: ' + t.length + ' caracteres');
     verdade((await page.evaluate(() => location.hash)) === '', 'sem âncora na capa');
-    verdade((await page.$$eval('#capa .ca-coral', e => e.length)) === 1, 'um único acento coral');
     await page.screenshot({ path: path.join(SAIDA, 'capa.png') });
     await page.evaluate(() => window.MF_APP.mostrarCapa(true));
-    verdade((await page.evaluate(() => document.activeElement.id)) === 'capaComecar', 'foco no botão principal');
+    verdade((await page.evaluate(() => document.activeElement.id)) === 'capaAnalise', 'foco no botão principal (análise)');
     await page.keyboard.press('Tab');
-    verdade((await page.evaluate(() => document.activeElement.id)) === 'capaVisao', 'Tab: Ver a visão geral');
+    verdade((await page.evaluate(() => document.activeElement.id)) === 'capaSimulador', 'Tab: Abrir o simulador');
     await page.keyboard.press('Enter');
-    verdade((await page.evaluate(() => window.MF_APP.estado().etapa)) === 0 && await page.isVisible('#etapa0'), 'Ver a visão geral → Início');
+    verdade((await page.evaluate(() => window.MF_APP.estado().etapa)) === 0 && await page.isVisible('#etapa0'), 'Abrir o simulador → Início do simulador');
+    verdade(semEsp(await page.textContent('#iniAprovado')).includes('−525M€'), 'Início do simulador mostra o Orçamento aprovado');
   });
 
-  await teste('Capa: ligações diretas saltam a capa (#etapa5, #inicio, #doc-metodologia)', async () => {
+  await teste('Análise: capa → análise com os números do quadro revisto, sem barra de etapas, e regresso ao simulador', async () => {
+    const pa = await ctx.newPage();
+    const errA = []; pa.on('pageerror', e => errA.push(e.message));
+    await pa.goto(URL_APP); await pa.waitForSelector('#capa:not([hidden])');
+    await pa.click('#capaAnalise');
+    verdade(await pa.isVisible('#etapaAnalise') && await pa.isHidden('#capa') && await pa.isVisible('.topo') && await pa.isHidden('#navEtapas'), 'análise visível, sem barra de etapas');
+    verdade((await pa.evaluate(() => location.hash)) === '#analise', 'âncora #analise');
+    const tab = semEsp(await pa.textContent('#anTabela'));
+    for (const v of ['142656M€', '143181M€', '−525M€', '−800M€', '3296M€', '30083M€', '69972M€', '84,7%']) verdade(tab.includes(v), 'tabela: ' + v);
+    verdade((await pa.$$eval('#anVariacoes .an-var-c', e => e.length)) === 3, 'três variações (ISP, IVA, despesa)');
+    verdade((await pa.$$eval('#anTemas li', e => e.length)) >= 15, 'alterações por tema');
+    verdade((await pa.$$eval('#anFontes li', e => e.length)) >= 14, 'lista de fontes');
+    verdade(await pa.$$eval('#etapaAnalise a[href^="http"]', as => as.every(a => a.target === '_blank' && /noopener/.test(a.rel))), 'ligações externas em nova janela');
+    verdade((await pa.$$eval('#anCascata rect', e => e.length)) === 5, 'cascata com 5 barras');
+    verdade((await pa.$$eval('#anProcesso li', e => e.length)) >= 8 && (await pa.$$eval('#anProcesso li.an-proc-previsto', e => e.length)) >= 2, 'processo legislativo com passos feitos e previstos');
+    const ex = semEsp(await pa.textContent('#anExecucao'));
+    verdade(ex.includes('−325M€') && ex.includes('IVAzero'), 'execução: cenário sem o IVA zero');
+    verdade(semEsp(await pa.textContent('#anEstado')).includes('11dedezembro'), 'situação atualizada a 11 de dezembro');
+    verdade((await pa.$$eval('#pcProgramas .pc-bar', e => e.length)) === 10 && (await pa.$$eval('#pcCofog .pc-cf', e => e.length)) === 10 && (await pa.$$eval('#pcEvol .pc-ev', e => e.length)) === 10, 'por residente: programas, COFOG e evolução');
+    verdade(semEsp(await pa.textContent('#pcProgramas')).includes('1563€') && semEsp(await pa.textContent('#pcOrgaos')).includes('16,73€'), 'por residente: saúde e Assembleia');
+    await pa.click('#pcDiv [data-div="agregado"]');
+    verdade(semEsp(await pa.textContent('#pcProgramas')).includes('poragregadoqueentregaIRS') && semEsp(await pa.textContent('#pcProgramas')).includes('2835€'), 'divisor por agregado');
+    await pa.fill('#pcTalaoV', '1000');
+    verdade((await pa.$$eval('#pcTalaoL li', e => e.length)) === 10 && semEsp(await pa.textContent('#pcTalaoL')).includes('404€'), 'talão reparte 1000 €');
+    await pa.screenshot({ path: path.join(SAIDA, 'analise.png'), fullPage: true });
+    await pa.click('#topoSimulador');
+    await pa.waitForFunction(() => !document.getElementById('etapa0').hidden);
+    verdade(await pa.isVisible('#navEtapas') && await pa.isHidden('#etapaAnalise'), 'cabeçalho: Simulador → Início com a barra de etapas');
+    await pa.click('#topoAnalise'); await pa.waitForFunction(() => !document.getElementById('etapaAnalise').hidden);
+    await pa.click('#marcaCapa');
+    verdade(await pa.isVisible('#capa'), 'marca → capa');
+    verdade(errA.length === 0, errA.join(' | '));
+    await pa.close();
+  });
+
+  await teste('Análise → simulador: Comparador e etapa 7 abrem com o Orçamento aprovado; partidos com a linha do aprovado', async () => {
+    const pa = await ctx.newPage();
+    await pa.goto(URL_APP + '#analise'); await pa.waitForSelector('#etapaAnalise:not([hidden])');
+    await pa.click('#anComparar');
+    verdade((await pa.evaluate(() => window.MF_APP.estado().etapa)) === 4, 'etapa 4');
+    verdade((await pa.inputValue('#e5A')) === 'referencia' && (await pa.inputValue('#e5B')) === 'aprovado', 'A = proposta, B = aprovado');
+    const t = semEsp(await pa.textContent('#e5Tabela'));
+    verdade(t.includes('142656M€') && t.includes('−525M€') && t.includes('−800M€'), 'comparação com os totais aprovados');
+    verdade(semEsp(await pa.textContent('#e5Diferencas')).includes('quadrorevisto'), 'nota sobre o Orçamento aprovado');
+    await pa.evaluate(() => window.MF_APP.abrirAnalise());
+    await pa.click('#anImpacto');
+    verdade((await pa.evaluate(() => window.MF_APP.estado().etapa)) === 7 && (await pa.inputValue('#impCenario')) === 'aprovado', 'etapa 7 com o Orçamento aprovado');
+    verdade(semEsp(await pa.textContent('#impMedidasResumo')).includes('−525M€'), 'saldo do aprovado na etapa 7');
+    await pa.evaluate(() => { window.MF_APP.estado().e5.revelar = true; window.MF_APP.irPara(5); });
+    const l = await pa.$eval('#e6Tabela tr.linha-ap', tr => tr.textContent.replace(/[\s  ]/g, ''));
+    verdade(l.includes('Orçamentoaprovado') && l.includes('−525M€') && l.includes('−700M€'), 'linha do Orçamento aprovado: ' + l);
+    await pa.close();
+  });
+
+  await teste('Capa: ligações diretas saltam a capa (#analise, #etapa5, #inicio, #doc-metodologia)', async () => {
     const pl = await ctx.newPage();
     await pl.goto(URL_APP); await pl.waitForSelector('#capa:not([hidden])');
-    await pl.click('#capaComecar');
-    verdade((await pl.evaluate(() => window.MF_APP.estado().etapa)) === 1 && await pl.isHidden('#capa') && await pl.isVisible('.topo'), 'Começar → etapa 1, com a barra de etapas');
-    for (const [h, ok] of [['#etapa5', async () => (await pl.evaluate(() => window.MF_APP.estado().etapa)) === 5 && await pl.isVisible('#etapa5')], ['#inicio', async () => await pl.isVisible('#etapa0')], ['#doc-metodologia', async () => await pl.isVisible('#etapaDoc')]]) {
+    await pl.click('#capaSimulador');
+    verdade((await pl.evaluate(() => window.MF_APP.estado().etapa)) === 0 && await pl.isHidden('#capa') && await pl.isVisible('#navEtapas'), 'Abrir o simulador → Início, com a barra de etapas');
+    for (const [h, ok] of [['#analise', async () => await pl.isVisible('#etapaAnalise')], ['#etapa5', async () => (await pl.evaluate(() => window.MF_APP.estado().etapa)) === 5 && await pl.isVisible('#etapa5')], ['#inicio', async () => await pl.isVisible('#etapa0')], ['#doc-metodologia', async () => await pl.isVisible('#etapaDoc')]]) {
       await pl.goto(URL_APP + h); await pl.waitForFunction(() => window.MF_APP);
       verdade(await pl.isHidden('#capa') && await ok(), 'ligação ' + h);
     }
@@ -260,7 +317,7 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
     await page.evaluate(() => history.replaceState(null, '', location.pathname));
     await page.reload();
     await page.waitForSelector('#capa:not([hidden])');
-    await page.click('#capaVisao');
+    await page.click('#capaSimulador');
     await page.waitForSelector('#iniKpis .ini-kpi');
     const e = await estado();
     verdade(!(await page.isHidden('#etapa0')), 'capa e depois início');
@@ -286,7 +343,7 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
     verdade(await page.isHidden('#e6Conteudo'), 'oculto');
     await page.check('#porta6');
     verdade(await page.isVisible('#e6Conteudo'), 'visível');
-    verdade((await page.$$('#e6Tabela tbody tr')).length === 10, 'tu + proposta + 8 partidos');
+    verdade((await page.$$('#e6Tabela tbody tr')).length === 11, 'tu + proposta + aprovado + 8 partidos');
     verdade((await page.$$('#e6Bussola .bs-g')).length === 9, '9 pontos na bússola');
     verdade((await page.$$('#e6Matriz tbody tr')).length > 10, 'matriz de medidas');
   });
@@ -400,7 +457,7 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
     verdade(t.includes('Os dados que introduzes nesta simulação são utilizados apenas para calcular os resultados no teu dispositivo. Não são guardados nem enviados para servidores. São eliminados quando sais desta etapa ou reinicias a simulação.'), 'privacidade');
     verdade(!t.includes('claude.ai'), 'sem aviso de alojamento fora de moldura');
     const grupos = await p7.$$eval('#impCenario optgroup', gs => gs.map(g => g.label + ':' + g.querySelectorAll('option:not([disabled])').length));
-    verdade(grupos.join('|') === 'As minhas escolhas:2|Cenários de exemplo:5|Orçamentos dos partidos:0', 'grupos antes de revelar: ' + grupos.join('|'));
+    verdade(grupos.join('|') === 'As minhas escolhas:3|Cenários de exemplo:5|Orçamentos dos partidos:0', 'grupos antes de revelar: ' + grupos.join('|'));
     verdade((await p7.$$eval('#etapa7 input', is => is.filter(i => i.name || i.getAttribute('autocomplete') !== 'off').length)) === 0, 'campos sem name e com autocomplete=off');
     verdade((await p7.$$('#etapa7 input[id*="nif" i], #etapa7 input[id*="iban" i], #etapa7 input[id*="nome" i]')).length === 0, 'não pede identificação');
     await p7.screenshot({ path: path.join(SAIDA, 'etapa7-inicio.png'), fullPage: true });
@@ -433,7 +490,7 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
     verdade(d[0].val === fmtDif(esp.dif.liquido), 'total: ' + d[0].val);
     verdade((await p7.$$('#impResultados .imp-graf .dv-l')).length === 3, 'proposta + medida + total');
     const linhas = await p7.$$eval('.imp-tab-cen tbody tr', trs => trs.length);
-    verdade(linhas === 7, 'sete cenários na tabela (2 + 5 exemplos): ' + linhas);
+    verdade(linhas === 8, 'oito cenários na tabela (3 + 5 exemplos): ' + linhas);
     await p7.selectOption('#impCenario', 'referencia');
     d = await destaques();
     const ref = await motor('pessoa', 'conta_outrem', D_T, 'referencia');
@@ -498,7 +555,7 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
       const e = await motor('pessoa', 'conta_outrem', Object.assign({}, D_T, { anual: 60000 }), p);
       verdade((await destaques())[0].val === fmtDif(e.dif.liquido), p + ' = motor');
     }
-    verdade((await p7.$$eval('.imp-tab-cen tbody tr', t => t.length)) === 2 + 5 + 1 + 8, 'todos os cenários na tabela');
+    verdade((await p7.$$eval('.imp-tab-cen tbody tr', t => t.length)) === 3 + 5 + 1 + 8, 'todos os cenários na tabela');
   });
 
   await teste('Etapa 7: só medidas sem impacto direto, e medidas por validar', async () => {
@@ -639,9 +696,9 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
   await pm.waitForSelector('#capa:not([hidden])');
   await teste('Telemóvel: capa sem deslocamento horizontal e com os botões à vista', async () => {
     await pm.waitForTimeout(600);
-    const l = await pm.evaluate(() => ({ sw: document.documentElement.scrollWidth, w: window.innerWidth, b: document.getElementById('capaComecar').getBoundingClientRect().bottom, h: window.innerHeight }));
+    const l = await pm.evaluate(() => ({ sw: document.documentElement.scrollWidth, w: window.innerWidth, b: document.getElementById('capaAnalise').getBoundingClientRect().bottom, h: window.innerHeight }));
     verdade(l.sw <= l.w + 1, `scrollWidth ${l.sw} > ${l.w}`);
-    verdade(l.b <= l.h, 'Começar visível sem deslocar: ' + Math.round(l.b) + ' ≤ ' + l.h);
+    verdade(l.b <= l.h, 'Botão da análise visível sem deslocar: ' + Math.round(l.b) + ' ≤ ' + l.h);
     await pm.screenshot({ path: path.join(SAIDA, 'telemovel-capa.png'), fullPage: true });
   });
   await pm.evaluate(() => { const E = window.MF_APP.estado(); E.valores = { irs16: -1, ivaFood: 1, sns: 1000 }; E.e5.revelar = true; E.e7.sel = { sns: 500 }; });
@@ -654,6 +711,13 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
       await pm.screenshot({ path: path.join(SAIDA, `telemovel-${n}.png`) });
     });
   }
+
+  await teste('Telemóvel: análise sem deslocamento horizontal', async () => {
+    await pm.evaluate(() => window.MF_APP.abrirAnalise()); await pm.waitForTimeout(500);
+    const l = await pm.evaluate(() => ({ sw: document.documentElement.scrollWidth, w: window.innerWidth }));
+    verdade(l.sw <= l.w + 1, `scrollWidth ${l.sw} > ${l.w}`);
+    await pm.screenshot({ path: path.join(SAIDA, 'telemovel-analise.png'), fullPage: true });
+  });
 
   await teste('Telemóvel: etapa 7 com resultados sem deslocamento horizontal', async () => {
     await pm.evaluate(() => window.MF_APP.irPara(7));
@@ -699,7 +763,7 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
   const pe = await esc.newPage();
   await pe.goto(URL_APP); await pe.waitForTimeout(900);
   await pe.screenshot({ path: path.join(SAIDA, 'escuro-capa.png') });
-  await pe.click('#capaVisao'); await pe.waitForTimeout(1100);
+  await pe.click('#capaSimulador'); await pe.waitForTimeout(1100);
   await pe.screenshot({ path: path.join(SAIDA, 'escuro-inicio.png') });
 
   await teste('Sem erros de JavaScript durante a utilização', async () => { verdade(erros.length === 0, erros.join(' | ')); });

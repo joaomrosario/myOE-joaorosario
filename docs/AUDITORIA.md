@@ -297,3 +297,34 @@ Evolução visual e de experiência de utilização segundo a especificação UI
 | Indicadores | Explicação ao passar o rato (receitas, despesas, saldo, dívida). |
 | Combinar propostas | Linha selecionada destacada; propostas fora do pacote atenuadas. |
 | O que não mudou | Motor, dados, medidas, cenários, fontes, critérios da bússola, ordem das etapas, gravação, exportação e PDF, regras de privacidade. Comparação automática antes/depois: 11 cenários, 66 comparações, 0 diferenças. |
+
+## 15. Adenda — versão 14 (2 de dezembro de 2026)
+
+| Pedido | Implementação |
+|---|---|
+| Atualizar o site com o Orçamento aprovado e compará-lo com a proposta | `data/aprovado-2027.js` com o quadro revisto do Ministério das Finanças (24 nov.): receita 142 656 M€ (−700), despesa 143 181 M€ (+100), saldo −525 M€ (−0,2% do PIB, contra +275 M€ e +0,1%). ISP −500 M€ (travão às subidas), IVA −200 M€ (IVA zero no cabaz). Votação, 343 alterações por partido, principais alterações aprovadas e rejeitadas, leituras do Governo, do PS e da Comissão Europeia, 14 fontes novas. |
+| Nova capa com a comparação | Capa: "O que mudou no Orçamento", quadro proposta/aprovado/diferença, barras do saldo, votação final global; botões «Ver a análise das duas versões» e «Abrir o simulador». |
+| Página de análise das duas propostas | Vista `#analise`: indicadores, cascata do saldo (+275 → −525), tabela com natureza e fonte de cada valor, origem da diferença, alterações por tema com ligação ao catálogo, rejeitadas, votação, leituras, limitações e fontes. Sem a barra de etapas. |
+| Simulador como ferramenta secundária, com a proposta aprovada | O simulador mantém-se igual e abre por «Abrir o simulador», pelo cabeçalho ou por #inicio. O Orçamento aprovado é um cenário a mais (referência derivada, sem medidas do catálogo) no Comparador, em Orçamento dos partidos e em O impacto na minha vida, e uma linha no Início do simulador. |
+| Correção publicada noutra sessão | Integrada: em Combinar propostas, a caixa de um partido usa o valor desse partido (o mesmo do pacote). |
+| Cálculos | Motor, medidas, pacotes e etapa 7 inalterados. Comparação automática com a v13: 5 cenários, 55 comparações, 0 diferenças. Testes do motor 82/82 (4 novos); testes de interface com 3 novos. |
+
+## 16. Adenda — versão 15 (11 de dezembro de 2026)
+
+| Pedido | Implementação |
+|---|---|
+| Atualizar com a versão aprovada do Orçamento e a análise da diferença para a proposta | Situação atualizada: redação final fixada a 10 dez., decreto da Assembleia publicado no Diário da Assembleia da República a 11 dez., envio para Belém previsto a 15 dez. (prazos do Presidente: 20 dias, ou 8 para fiscalização preventiva). Os totais não mudam: nenhuma fonte indica valores novos e o Governo não publicou outro quadro. |
+| Nova secção "Aprovado não quer dizer aplicado" | O Governo diz que não aplica o IVA zero no cabaz (não define a lista) nem o fim da taxa de 10% das rendas moderadas. Reação de Chega, PS, BE e JPP. Saldo calculado sem o IVA zero: −325 M€ (−0,1% do PIB), marcado como **calculado**. |
+| Nova secção "Da votação à lei" | Cronologia de 8 out. 2026 a 1 jan. 2027, com passos feitos e previstos e fonte em cada um. |
+| Alterações aprovadas | Cinco itens novos: serviços de ama nas despesas de educação, dedução dos bilhetes de cinema, englobamento dos ganhos de jogos online, Chave Sénior, habitação pública para profissionais essenciais. Duas leituras novas (Governo depois da votação; Chega, PS, BE e JPP). |
+| Capa e cabeçalho | Linha de situação na capa ("Decreto publicado a 11 dez. 2026 · segue para promulgação", com a nota sobre o IVA zero); estado no cabeçalho; rodapé "atualizado a 11 de dezembro de 2026". |
+| Fontes | Sete novas (ECO, Observador, DN ×2, ComparaJá, Forbes Portugal, Simula.pt). O ComparaJá é um comparador comercial que resume notícias e está identificado como tal. |
+| Cálculos | Motor, medidas, cenário «Orçamento aprovado» e etapa 7 inalterados. Testes do motor 83/83 (1 novo); testes de interface com verificações novas na capa e na análise. |
+
+## 17. Adenda — versão 16 (12 de dezembro de 2026)
+
+| Pedido | Implementação |
+|---|---|
+| Análise per capita da despesa por área de atuação do Governo e da Assembleia da República (opção escolhida: programas do OE + COFOG) | Secção «Quanto custa a cada um» na análise, com dados em `data/per-capita-2027.js`: programas do OE 2027 por residente ou por agregado que entrega IRS (seletor), com juros à parte e transferências assinaladas; Assembleia da República, Presidência e Tribunal Constitucional; COFOG de Portugal contra a média da UE em 2024 (€ por residente e % do PIB); evolução 2015–2024 por função (€ correntes por residente e % do PIB); «talão» que reparte um montante pelas funções, sem guardar o valor. |
+| Fontes | Nove novas: INE/ECO e PORDATA (população), Governo (declarações de IRS), orçamento da Assembleia da República 2027, Lusa (dotações dos órgãos de soberania), PORDATA (COFOG em M€ e % do PIB), Eurostat (COFOG da UE e população). |
+| Cálculos | Motor, cenários e etapa 7 inalterados. Testes do motor 85/85 (2 novos); testes de interface com verificações novas da secção. |

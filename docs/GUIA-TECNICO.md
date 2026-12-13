@@ -107,6 +107,7 @@ index.html                 Início, 7 etapas, páginas de documentação, diálo
 css/app.css                Estilos: tema claro e escuro, telemóvel, impressão, gráficos
 data/fontes.js             Registo de proveniência (URL, entidade, datas, tipo)
 data/referencia-2027.js    Cenário de referência OE 2027, cada valor com natureza e validação
+data/aprovado-2027.js      Orçamento aprovado (24 nov. 2026): totais, variações, alterações, votação; referencia(REF) para o motor
 data/medidas.js            Catálogo de 46 medidas em 13 categorias, origem partidária oculta (8 partidos)
 data/cenarios.js           Conceitos, simulação das escolhas e cenários exemplificativos
 data/documentacao.js       Páginas de documentação (gerado a partir de docs/)

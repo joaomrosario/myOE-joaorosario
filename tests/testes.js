@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   var emNode = typeof module !== 'undefined' && module.exports && typeof require === 'function';
-  var REF, MED, CONT, Motor, Bussola, Partidos, CF, IMP, PAR, MAPA;
+  var REF, MED, CONT, Motor, Bussola, Partidos, CF, IMP, PAR, MAPA, AP, FON, PC;
   if (emNode) {
     REF = require('../data/referencia-2027.js');
     MED = require('../data/medidas.js');
@@ -17,8 +17,9 @@
     Partidos = require('../js/partidos.js');
     CF = require('../js/cenario-ficheiro.js');
     IMP = require('../js/impacto.js'); PAR = require('../data/parametros-2027.js'); MAPA = require('../data/impacto-medidas.js');
+    AP = require('../data/aprovado-2027.js'); FON = require('../data/fontes.js'); PC = require('../data/per-capita-2027.js');
   } else {
-    REF = root.MF_REFERENCIA; MED = root.MF_MEDIDAS; CONT = root.MF_CONTEUDOS; Motor = root.MFMotor; Bussola = root.MFBussola; Partidos = root.MFPartidos; CF = root.MFCenarioFicheiro; IMP = root.MFImpacto; PAR = root.MF_PARAMETROS; MAPA = root.MF_IMPACTO_MEDIDAS;
+    REF = root.MF_REFERENCIA; MED = root.MF_MEDIDAS; CONT = root.MF_CONTEUDOS; Motor = root.MFMotor; Bussola = root.MFBussola; Partidos = root.MFPartidos; CF = root.MFCenarioFicheiro; IMP = root.MFImpacto; PAR = root.MF_PARAMETROS; MAPA = root.MF_IMPACTO_MEDIDAS; AP = root.MF_APROVADO; FON = root.MF_FONTES; PC = root.MF_PER_CAPITA;
   }
   var CAT = MED.medidas;
   var PIB = REF.pib.v;
@@ -597,6 +598,73 @@
     igual(i.A.acrescimo15, Math.max(0, 0.15 * 30000 - Math.max(8.54 * 537.13, i.A.ss)), 'acréscimo da regra dos 15% (limitado a zero)', 1e-6);
     var j = pessoa('independente', { anual: 80000, regime: 'simplificado', atividade: 'outrosServicos', despesas: 0, estado: 'solteiro', dependentes: { n: 0 } });
     igual(j.A.acrescimo15, 0.15 * 80000 - Math.max(8.54 * 537.13, j.A.ss), 'acréscimo positivo com rendimento alto e sem despesas', 1e-6);
+  });
+
+  /* ================= Orçamento aprovado (votação final global) ================= */
+  teste('Aprovado · totais do quadro revisto: receita 142 656, despesa 143 181, saldo −525 M€', function () {
+    var RA = AP.referencia(REF), r = Motor.calcular(RA, CAT, {}, {});
+    igual(r.R, AP.totais.receita.aprovado, 'receita'); igual(r.D, AP.totais.despesa.aprovado, 'despesa'); igual(r.S, AP.totais.saldo.aprovado, 'saldo');
+    igual(r.S - REF.saldo.v, AP.impacto.v, 'efeito de −800 M€ face à proposta');
+    igual(Math.round(r.R / REF.pib.v * 1000) / 10, AP.totais.receitaPct.aprovado, 'receita em % do PIB');
+    igual(Math.round(r.D / REF.pib.v * 100), Math.round(AP.totais.despesaPct.aprovado), 'despesa em % do PIB');
+    igual(Math.round(r.Spct * 10) / 10, AP.totais.saldoPct.aprovado, 'saldo em % do PIB, a uma casa');
+  });
+  teste('Aprovado · a referência da proposta não muda e as variações somam −700 / +100', function () {
+    var antes = JSON.stringify(REF); AP.referencia(REF);
+    verdade(JSON.stringify(REF) === antes, 'MF_REFERENCIA ficou intacta');
+    igual(REF.saldo.v, 275, 'saldo da proposta');
+    var dR = 0, dD = 0; AP.variacoes.forEach(function (x) { if (x.lado === 'receita') dR += x.v; else dD += x.v; });
+    igual(dR, AP.totais.receita.aprovado - AP.totais.receita.proposta, 'receita'); igual(dD, AP.totais.despesa.aprovado - AP.totais.despesa.proposta, 'despesa');
+    igual(AP.receitaFiscal.aprovado, AP.receitaFiscal.proposta + dR, 'receita fiscal do Estado');
+    igual(AP.totais.receita.proposta, REF.receita.total.v, 'proposta igual à referência'); igual(AP.totais.despesa.proposta, REF.despesa.total.v, 'despesa da proposta');
+  });
+  teste('Aprovado · medidas somam-se sobre a versão aprovada; dívida e despesa líquida calculadas', function () {
+    var RA = AP.referencia(REF), v = { irc: 19 };
+    var a = Motor.calcular(RA, CAT, v, {}), p = Motor.calcular(REF, CAT, v, {});
+    igual(a.S - p.S, -800, 'a mesma medida tem o mesmo efeito nas duas bases', 1e-6);
+    igual(RA.divida.pct2027.v, Math.round((84.5 + 800 / REF.pib.v * 100) * 1000) / 1000, 'dívida calculada');
+    verdade(RA.divida.pct2027.nat === 'calculado' && RA.despesaLiquida.desvioAposDefesa.nat === 'calculado', 'derivados marcados como calculados');
+  });
+  teste('Aprovado · todas as fontes e medidas citadas existem', function () {
+    var ids = JSON.stringify(AP).match(/F_[A-Z0-9_]+/g) || [];
+    ids.forEach(function (i) { verdade(FON[i], 'fonte em falta: ' + i); });
+    var porId = {}; CAT.forEach(function (m) { porId[m.id] = m; });
+    AP.temas.forEach(function (t) { t.itens.forEach(function (it) { verdade(!it.medida || porId[it.medida], 'medida em falta: ' + it.medida); verdade(it.fonte && it.fonte.length, 'item sem fonte'); }); });
+    AP.catalogo.concat(AP.rejeitadas).forEach(function (c) { verdade(!c.medida || porId[c.medida], 'medida em falta: ' + c.medida); });
+    var n = AP.alteracoes.porPartido.reduce(function (a, x) { return a + x.n; }, 0);
+    igual(n, AP.alteracoes.aprovadas, 'soma das alterações por partido');
+  });
+
+  teste('Aprovado · processo legislativo por ordem e cenário sem o IVA zero coerente com o quadro revisto', function () {
+    var feitos = AP.processo.filter(function (p) { return p.estado === 'feito'; });
+    verdade(feitos.length >= 5 && AP.processo.every(function (p) { return (p.estado === 'feito' || p.estado === 'previsto') && p.fonte && p.fonte.length; }), 'estados e fontes');
+    for (var i = 1; i < feitos.length; i++) verdade(feitos[i].data >= feitos[i - 1].data, 'datas por ordem: ' + feitos[i].data);
+    verdade(AP.processo.indexOf(feitos[feitos.length - 1]) < AP.processo.length - 1 && AP.processo.slice(AP.processo.indexOf(feitos[feitos.length - 1]) + 1).every(function (p) { return p.estado === 'previsto'; }), 'previstos depois dos feitos');
+    var iva = AP.variacoes.filter(function (x) { return x.id === 'iva'; })[0];
+    igual(AP.execucao.cenario.saldo, AP.totais.saldo.aprovado - iva.v, 'saldo sem o IVA zero = aprovado + 200 M€');
+    igual(Math.round(AP.execucao.cenario.saldo / REF.pib.v * 1000) / 10, AP.execucao.cenario.saldoPct, 'em % do PIB, a uma casa');
+    igual(AP.execucao.itens[0].efeito, -iva.v, 'efeito do IVA zero igual ao do quadro revisto');
+  });
+
+  /* ================= Despesa por residente ================= */
+  teste('Por residente · COFOG: funções somam o total; UE reparte 8 855 mil M€; fontes existem', function () {
+    var C = PC.cofog;
+    C.anos.forEach(function (a) {
+      var s = C.pt[a].reduce(function (x, y) { return x + y; }, 0); verdade(Math.abs(s - C.ptTotal[a]) < 0.5, 'soma ' + a + ': ' + s);
+      igual(C.pt[a].length, C.funcoes.length, 'funções ' + a); igual(C.ptPib[a].length, C.funcoes.length, '% PIB ' + a);
+    });
+    igual(Math.round(C.ue.pib.reduce(function (x, y) { return x + y; }, 0) * 10) / 10, C.ue.pibTotal, 'UE: % do PIB somam o total');
+    var ue = PC.cofogUePorResidente(), tot = ue.reduce(function (x, y) { return x + y; }, 0);
+    igual(tot, C.ue.despesaTotal * 1e6 / (C.ue.populacao * 1000), 'UE: por residente soma o total', 1e-6);
+    var pt = PC.cofogPorResidente(2024); igual(Math.round(pt[9]), Math.round(49649.4e6 / 11295800), 'proteção social 2024 por residente');
+    var r = PC.repartir(1000, 2024); igual(r.reduce(function (x, y) { return x + y; }, 0), 1000, 'talão reparte o montante todo', 1e-9);
+    (JSON.stringify(PC).match(/F_[A-Z0-9_]+/g) || []).forEach(function (i) { verdade(FON[i], 'fonte em falta: ' + i); });
+  });
+  teste('Por residente · programas: Saúde ≈ 1 563 € e Assembleia ≈ 16,73 € por residente', function () {
+    var D = PC.divisores[0], sau = REF.contexto.programas.itens.filter(function (i) { return i.id === 'saude'; })[0];
+    igual(Math.round(PC.porDivisor(sau.v, D)), 1563, 'saúde');
+    igual(Math.round(PC.porDivisor(PC.orgaos.itens[0].v, D) * 100) / 100, 16.73, 'Assembleia da República');
+    verdade(PC.programas.tipo.trabalho === 'transferencias' && REF.contexto.programas.itens.some(function (i) { return i.id === 'trabalho'; }), 'programa de transferências marcado');
   });
 
   /* ================= Relatório ================= */

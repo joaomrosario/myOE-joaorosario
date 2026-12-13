@@ -477,3 +477,54 @@ Os campos não têm nome nem preenchimento automático. Quando a aplicação est
 - Sem retenção na fonte, deduções pessoais, IRS Jovem, benefícios fiscais, tabelas das regiões autónomas e derrama por município.
 - Sem efeitos indiretos: preços, emprego, crescimento, ou o efeito do investimento público nas vendas de uma empresa.
 - Medidas de IVA, ISP e tabaco dependem do consumo, que o simulador não pede.
+
+---
+
+## 15. Orçamento aprovado em votação final global (análise e cenário do simulador)
+
+### 15.1 Dados
+O ficheiro `data/aprovado-2027.js` guarda a versão aprovada a 24 de novembro de 2026: totais da proposta e do aprovado, variações face à proposta, votação, número de alterações por partido, principais alterações aprovadas e rejeitadas, leituras diferentes dos números e limitações. Os totais revistos são os do quadro que o Ministério das Finanças enviou ao Parlamento, citado pela Lusa e por outros órgãos (natureza **oficial**, validação **fonte secundária**). O texto final da lei e os mapas oficiais não foram lidos. A 11 de dezembro de 2026, o decreto da Assembleia foi publicado no Diário da Assembleia da República e seguia para promulgação; as fontes não indicam valores novos na redação final, que só harmonizou o texto.
+
+O mesmo ficheiro regista o processo até à lei (`processo`, com passos feitos e previstos) e as normas aprovadas que o Governo diz que não vai aplicar (`execucao`): o IVA zero no cabaz e o fim da taxa de 10% para as rendas moderadas. O saldo "se o IVA zero não for aplicado" (−325 M€, −0,1% do PIB) é **calculado** pelo simulador: o saldo aprovado sem a perda de 200 M€ no IVA do quadro revisto. Não é um valor publicado pelo Governo. O cenário «Orçamento aprovado» do simulador continua a usar o quadro revisto, com o IVA zero incluído.
+
+| | Proposta | Aprovado | Diferença |
+|---|---:|---:|---:|
+| Receita (M€) | 143 356 | 142 656 | −700 |
+| Despesa (M€) | 143 081 | 143 181 | +100 |
+| Saldo (M€) | +275 | −525 | −800 |
+| Saldo (% do PIB, Governo) | +0,1 | −0,2 | −0,3 p.p. |
+
+A diferença na receita é a soma do ISP (−500 M€: as taxas não podem subir em 2027 sem lei do Parlamento) e do IVA (−200 M€: taxa zero num cabaz alimentar de janeiro a março, renovável). O Governo não discriminou os +100 M€ de despesa nas fontes consultadas.
+
+### 15.2 Referência derivada
+`MF_APROVADO.referencia(REF)` devolve uma cópia de `MF_REFERENCIA` (a proposta não é alterada) com:
+- impostos indiretos −700 M€ (ISP e IVA);
+- uma linha de despesa nova, "Alterações aprovadas no Parlamento (efeito líquido, não discriminado)", de +100 M€;
+- receita, despesa e saldo recalculados como soma das componentes: R = 142 656, D = 143 181, S = −525 M€;
+- **dívida** (calculado): dívida da proposta (84,5% do PIB) mais o défice adicional de 800 M€ sobre o mesmo PIB, ≈ 84,7%;
+- **regra da despesa líquida** (calculado): crescimento e desvio da proposta mais o efeito de 800 M€ (a receita discricionária a menos e a despesa a mais contam ambas), ≈ 3,1% de crescimento e 0,73% do PIB de desvio acumulado.
+
+O PIB nominal é o da proposta (340 539 M€), coerente com os rácios do quadro revisto (receita 41,9% e despesa 42% do PIB). Com este PIB, −525 M€ correspondem a −0,15% do PIB; o Governo publica −0,2% (uma casa decimal). O simulador mostra a percentagem com duas casas nas etapas e a do Governo na análise.
+
+### 15.3 No simulador
+O motor de cálculo não muda: recebe a referência derivada em vez da proposta. O Orçamento aprovado não é convertido em medidas do catálogo e não altera nenhum outro cenário.
+- **Comparador:** cenário «Orçamento aprovado (24 nov. 2026)» no grupo Principais. O financiamento adicional por dívida conta-se face à proposta; os efeitos permanentes ficam "n.d." porque a repartição das alterações entre permanentes e temporárias não é conhecida.
+- **Orçamento dos partidos:** linha própria; variações de receita e despesa face à proposta; fora da bússola (não é uma combinação de medidas).
+- **O impacto na minha vida:** cenário selecionável. As alterações aprovadas não mudam as regras de IRS, Segurança Social e IRC que a etapa calcula, por isso o resultado pessoal é igual ao da proposta; as contas do Estado mostradas são as do aprovado.
+- **Início do simulador:** uma linha com os totais aprovados e a ligação à análise.
+
+### 15.4 Testes
+`tests/testes.js` verifica os totais (142 656, 143 181, −525), que a proposta não é alterada, que as variações somam −700 e +100, que uma medida tem o mesmo efeito sobre as duas bases, e que todas as fontes e medidas citadas existem. `tests/e2e.js` verifica a capa, a análise, a navegação entre análise e simulador e o cenário nas etapas 4, 5 e 7.
+
+## Despesa por residente
+
+A secção «Quanto custa a cada um» da análise (dados em `data/per-capita-2027.js`) mostra a despesa pública dividida pela população, em duas óticas que não se somam:
+
+- **Programas do OE 2027** (classificação orgânica): despesa total consolidada por programa da Administração Central, em contabilidade pública (Quadro 4.32 do Relatório), para os nove programas que o simulador já usa. Juntam-se as dotações da Assembleia da República (transferência do OE de 191,1 M€, segundo o orçamento da Assembleia), da Presidência da República (22,19 M€) e do Tribunal Constitucional (10,7 M€). Os juros da dívida (8 217 M€, contas nacionais) aparecem à parte, por não serem um serviço. "Trabalho, Solidariedade e Segurança Social" está marcado como sobretudo transferências (pensões e prestações). O Orçamento aprovado não alterou os programas nas fontes consultadas.
+- **Funções do Estado (COFOG)**: despesa das Administrações Públicas por função, em contas nacionais, de 2015 a 2024 (INE, via PORDATA), comparada com a média da UE em 2024 (Eurostat).
+
+**Divisores.** Por residente: 11 424 031 residentes a 31 de dezembro de 2025 (INE, série revista em junho de 2026). Por agregado que entrega IRS: cerca de 6,3 milhões de declarações (campanha de 2025). Na COFOG, cada ano usa a população média desse ano.
+
+**Cálculos.** Valor por residente = despesa em euros ÷ divisor (natureza **calculado**). Para a UE, a despesa total de 2024 (8 855 mil M€) é repartida pelas funções segundo o peso de cada uma no PIB e dividida pela população média de 2024 (449,85 milhões). O «talão» reparte um montante escrito pela pessoa segundo o peso de cada função na despesa de Portugal em 2024; o valor não é guardado.
+
+**Limitações.** Valores nominais, sem correção da inflação (a evolução em % do PIB compensa isso) nem do nível de preços entre países (sem paridades de poder de compra). A COFOG mais recente é de 2024, provisória. Os valores da UE por residente são calculados, não lidos diretamente na base de dados do Eurostat.

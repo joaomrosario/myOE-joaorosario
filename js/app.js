@@ -16,6 +16,10 @@
   const MED = window.MF_MEDIDAS;
   const CONT = window.MF_CONTEUDOS;
   const FONTES = window.MF_FONTES;
+  /* Orçamento aprovado em votação final global: dados e referência derivada (data/aprovado-2027.js) */
+  const AP = window.MF_APROVADO;
+  const REF_AP = AP.referencia(REF);
+  const NOME_AP = 'Orçamento aprovado (24 nov. 2026)';
   const Motor = window.MFMotor;
   const Bussola = window.MFBussola;
   const Partidos = window.MFPartidos;
@@ -162,6 +166,9 @@
   const RENDER = {};
   const TITULO = 'O meu orçamento de Estado';
   let docAberto = false;
+  let analiseAberta = false;
+  let cenarioPedido7 = null; /* cenário a abrir na etapa 7 (pedido pela análise) */
+  function vistaAtual() { return docAberto ? 'doc' : analiseAberta ? 'analise' : E.etapa; }
   /* Avisa outros módulos (Etapa 7) de cada mudança de vista, sem lhes dar acesso ao estado */
   function avisarMudanca(de, para) { try { document.dispatchEvent(new CustomEvent('mf:etapa', { detail: { de: de, para: para } })); } catch (e) { /* sem CustomEvent */ } }
   /* Capa (porta de entrada): ecrã inteiro, sem barra de etapas nem rodapé */
@@ -172,7 +179,7 @@
     document.title = TITULO;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sem histórico */ }
     window.scrollTo(0, 0);
-    if (foco) $('capaComecar').focus({ preventScroll: true });
+    if (foco) $('capaAnalise').focus({ preventScroll: true });
   }
   function esconderCapa() {
     if (!capaVisivel()) return;
@@ -182,8 +189,9 @@
     opcoes = opcoes || {};
     esconderCapa();
     n = Math.min(7, Math.max(0, Number(n) || 0));
-    const anterior = docAberto ? 'doc' : E.etapa;
-    docAberto = false;
+    const anterior = vistaAtual();
+    docAberto = false; analiseAberta = false;
+    document.body.classList.remove('em-analise');
     E.etapa = n;
     if (document.title !== TITULO) document.title = TITULO;
     if (n >= 1) E.ultima = n;
@@ -912,10 +920,11 @@
    * ========================================================= */
   function opcoesCenarios() {
     const ops = [
-      { id: 'referencia', nome: 'Proposta do Governo (referência)', valores: {}, pressupostos: pressupostosIniciais() },
-      { id: 'atual', nome: 'O meu cenário atual', valores: E.valores, pressupostos: E.pressupostos }
+      { id: 'referencia', nome: 'Proposta do Governo (referência)', valores: {}, pressupostos: pressupostosIniciais(), grupo: 'principal' },
+      { id: 'aprovado', nome: NOME_AP, valores: {}, pressupostos: pressupostosIniciais(), grupo: 'principal', ref: REF_AP },
+      { id: 'atual', nome: 'O meu cenário atual', valores: E.valores, pressupostos: E.pressupostos, grupo: 'principal' }
     ];
-    E.guardados.forEach(g => ops.push({ id: g.id, nome: g.nome, valores: g.valores, pressupostos: g.pressupostos }));
+    E.guardados.forEach(g => ops.push({ id: g.id, nome: g.nome, valores: g.valores, pressupostos: g.pressupostos, grupo: 'guardado' }));
     CONT.cenarios.forEach(c => ops.push({ id: c.id, nome: c.nome + ' (ilustrativo)', valores: c.valores, pressupostos: pressupostosIniciais(), grupo: 'ex' }));
     if (E.e5.revelar) {
       if (Object.keys(E.e7.sel).length) ops.push({ id: 'sel7', nome: 'A tua seleção em Combinar propostas', valores: E.e7.sel, pressupostos: pressupostosIniciais(), grupo: 'p' });
@@ -930,8 +939,8 @@
     if (!ops.some(o => o.id === E.e5.b)) E.e5.b = 'atual';
     ['e5A', 'e5B'].forEach((sid, i) => {
       const sel = $(sid), atual = i === 0 ? E.e5.a : E.e5.b;
-      sel.innerHTML = `<optgroup label="Principais">${ops.slice(0, 2).map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` +
-        (E.guardados.length ? `<optgroup label="Guardados">${ops.slice(2, 2 + E.guardados.length).map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` : '') +
+      sel.innerHTML = `<optgroup label="Principais">${ops.filter(o => o.grupo === 'principal').map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` +
+        (E.guardados.length ? `<optgroup label="Guardados">${ops.filter(o => o.grupo === 'guardado').map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` : '') +
         `<optgroup label="Exemplos com prioridades diferentes">${ops.filter(o => o.grupo === 'ex').map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` +
         (E.e5.revelar ? `<optgroup label="Partidos (propostas noticiadas, não validadas)">${ops.filter(o => o.grupo === 'p').map(o => `<option value="${o.id}">${esc(o.nome)}</option>`).join('')}</optgroup>` : '');
       sel.value = atual;
@@ -943,20 +952,23 @@
   function renderComparacao(ops) {
     ops = ops || opcoesCenarios();
     const A = ops.filter(o => o.id === E.e5.a)[0], B = ops.filter(o => o.id === E.e5.b)[0];
-    const rA = Motor.calcular(REF, CAT, A.valores, A.pressupostos), rB = Motor.calcular(REF, CAT, B.valores, B.pressupostos);
+    const rA = Motor.calcular(A.ref || REF, CAT, A.valores, A.pressupostos), rB = Motor.calcular(B.ref || REF, CAT, B.valores, B.pressupostos);
+    const baseDif = o => o.ref ? REF.saldo.v - o.ref.saldo.v : 0;
     const linhas = [
       ['Receitas totais', rA.R, rB.R, v => fM(v), false],
       ['Despesas totais', rA.D, rB.D, v => fM(v), true],
       ['Saldo', rA.S, rB.S, v => fM(v, true), false],
       ['Saldo (% do PIB)', rA.Spct, rB.Spct, v => fPct(v, 2, true), false, v => fPP(v, 2)],
       ['Dívida (% do PIB)', rA.dividaPct, rB.dividaPct, v => fPct(v, 1), true, v => fPP(v, 2)],
-      ['Financiamento adicional por dívida', rA.necessidadeAdicional, rB.necessidadeAdicional, v => fM(v, true), true],
-      ['Efeitos permanentes no saldo', rA.porDuracao.permanente, rB.porDuracao.permanente, v => fM(v, true), false],
+      /* Para o Orçamento aprovado, a necessidade de financiamento conta-se face à proposta; a repartição permanente/temporária das alterações não é conhecida */
+      ['Financiamento adicional por dívida', rA.necessidadeAdicional + baseDif(A), rB.necessidadeAdicional + baseDif(B), v => fM(v, true), true],
+      ['Efeitos permanentes no saldo', A.ref ? null : rA.porDuracao.permanente, B.ref ? null : rB.porDuracao.permanente, v => v === null ? 'n.d.' : fM(v, true), false],
       ['Medidas ativas', rA.nAtivas, rB.nAtivas, v => String(v), null, v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v)],
       ['Parte do efeito com valores ilustrativos', rA.quotaIlustrativa * 100, rB.quotaIlustrativa * 100, v => fPct(v, 0), null, v => fPP(v, 0)]
     ];
     $('e5Tabela').innerHTML = `<thead><tr><th></th><th class="n">A · ${esc(A.nome)}</th><th class="n">B · ${esc(B.nome)}</th><th class="n">B − A</th></tr></thead><tbody>` +
       linhas.map(([rot, a, b, f, inv, fd]) => {
+        if (a === null || b === null) return `<tr><td>${rot}</td><td class="n">${f(a)}</td><td class="n">${f(b)}</td><td class="n">n.d.</td></tr>`;
         const d = b - a;
         const fdif = fd || (v => fM(v, true));
         return `<tr><td>${rot}</td><td class="n">${f(a)}</td><td class="n">${f(b)}</td><td class="n ${inv === null ? '' : cls(d, inv)}">${Math.abs(d) < 0.005 ? '=' : fdif(d)}</td></tr>`;
@@ -968,7 +980,8 @@
     $('e5Diferencas').innerHTML = `<p class="peq"><strong>Só em A</strong></p>${lst(so(A, B), m => `<li>${esc(m.nome)}: ${fValor(m, A.valores[m.id])}</li>`)}
       <p class="peq"><strong>Só em B</strong></p>${lst(so(B, A), m => `<li>${esc(m.nome)}: ${fValor(m, B.valores[m.id])}</li>`)}
       <p class="peq"><strong>Em ambos, com valores diferentes</strong></p>${lst(dif, m => `<li>${esc(m.nome)}: ${fValor(m, A.valores[m.id])} → ${fValor(m, B.valores[m.id])}</li>`)}
-      ${JSON.stringify(A.pressupostos) !== JSON.stringify(B.pressupostos) ? '<p class="peq warn">Os pressupostos (PIB, partida, risco ou prudência) são diferentes entre A e B.</p>' : ''}`;
+      ${JSON.stringify(A.pressupostos) !== JSON.stringify(B.pressupostos) ? '<p class="peq warn">Os pressupostos (PIB, partida, risco ou prudência) são diferentes entre A e B.</p>' : ''}
+      ${A.ref || B.ref ? `<p class="peq nota-ap">${notaAprovado()}</p>` : ''}`;
     const bA = bussolaDe(A.valores), bB = bussolaDe(B.valores);
     $('e5Bussola').innerHTML = svgBussola([{ x: bA.x, y: bA.y, tipo: 'a', rotulo: 'A' }, { x: bB.x, y: bB.y, tipo: 'b', rotulo: 'B' }], { id: 'bs5', desc: `A: ${Bussola.descrever(bA).frase} B: ${Bussola.descrever(bB).frase}` }) +
       `<figcaption>A: x ${bA.x.toFixed(2)}, y ${bA.y.toFixed(2)} · B: x ${bB.x.toFixed(2)}, y ${bB.y.toFixed(2)}</figcaption>`;
@@ -1052,6 +1065,7 @@
     const comps = REF.despesa.componentes.map((c, i) => ({ id: c.id, nome: c.nome, curto: c.curto, v: c.v, classe: 'tm-' + i }));
     $('iniMapa').innerHTML = G.treemap(comps, F, { rotulo: 'Composição da despesa das Administrações Públicas em 2027' });
     $('iniMapaFonte').innerHTML = 'Despesa de 2027 por natureza económica. ' + prov({ nat: 'oficial', val: 'verificado', fonte: ['F_REL'] });
+    $('iniAprovado').innerHTML = `<svg class="ic ic-sm" aria-hidden="true"><use href="#i-landmark"/></svg><span>Orçamento aprovado a 24 nov.: receitas ${fM(T_AP.receita.aprovado)}, despesas ${fM(T_AP.despesa.aprovado)}, saldo <b class="neg">${fM(T_AP.saldo.aprovado, true)}</b> (${fPct(T_AP.saldoPct.aprovado, 1, true)} do PIB). <a href="#analise">Ver a análise</a></span>`;
     const c = $('iniContinuar');
     if (E.ultima >= 1) { c.hidden = false; c.textContent = `Continuar na etapa ${E.ultima} · ${NOMES_ETAPA[E.ultima]}`; } else c.hidden = true;
   }
@@ -1073,6 +1087,7 @@
   function cenarioDe(id) {
     if (id === 'tu') return { id: 'tu', nome: 'O teu orçamento', valores: E.valores, pressupostos: E.pressupostos };
     if (id === 'gov') return { id: 'gov', nome: 'Proposta do Governo (PSD/CDS-PP)', valores: {}, pressupostos: pressupostosIniciais() };
+    if (id === 'aprov') return { id: 'aprov', nome: 'Orçamento aprovado', valores: {}, pressupostos: pressupostosIniciais(), ref: REF_AP };
     return { id: id, nome: id, valores: PACOTES[id].valores, pressupostos: pressupostosIniciais(), partido: true };
   }
 
@@ -1081,20 +1096,20 @@
     $('e6Conteudo').hidden = !E.e5.revelar;
     if (!E.e5.revelar) return;
     recalcular();
-    const linhas = ['tu', 'gov'].concat(MED.partidos).map(id => {
-      const c = cenarioDe(id), r = Motor.calcular(REF, CAT, c.valores, c.pressupostos), b = bussolaDe(c.valores);
+    const linhas = ['tu', 'gov', 'aprov'].concat(MED.partidos).map(id => {
+      const c = cenarioDe(id), r = Motor.calcular(c.ref || REF, CAT, c.valores, c.pressupostos), b = bussolaDe(c.valores);
       return { c: c, r: r, b: b };
     });
     $('e6Tabela').innerHTML = `<thead><tr><th>Orçamento</th><th class="n">Medidas</th><th class="n">Var. receitas</th><th class="n">Var. despesas</th><th class="n">Saldo</th><th class="n">Saldo % PIB</th><th class="n">Dívida % PIB</th><th class="n">Despesa líquida</th><th class="n">Parte ilustrativa</th><th></th></tr></thead><tbody>` +
-      linhas.map(({ c, r }) => `<tr class="${c.id === 'tu' ? 'linha-tu' : ''}"><td class="so-nome"><strong>${c.id === 'gov' ? 'Proposta do Governo' : esc(c.nome)}</strong>${c.partido ? '<span class="nv">propostas noticiadas, não validado</span>' : c.id === 'gov' ? '<span class="nv">PSD/CDS-PP</span>' : ''}</td>
-        <td class="n">${r.nAtivas}</td><td class="n ${cls(r.dR)}">${fM(r.dR, true)}</td><td class="n ${cls(r.D - r.referencia.D, true)}">${fM(r.D - r.referencia.D, true)}</td>
+      linhas.map(({ c, r }) => { const dR = c.ref ? r.R - REF.receita.total.v : r.dR, dD = c.ref ? r.D - REF.despesa.total.v : r.D - r.referencia.D; return `<tr class="${c.id === 'tu' ? 'linha-tu' : c.id === 'aprov' ? 'linha-ap' : ''}"><td class="so-nome"><strong>${c.id === 'gov' ? 'Proposta do Governo' : esc(c.nome)}</strong>${c.partido ? '<span class="nv">propostas noticiadas, não validado</span>' : c.id === 'gov' ? '<span class="nv">PSD/CDS-PP</span>' : c.id === 'aprov' ? '<span class="nv">votação final global, 24 nov. 2026</span>' : ''}</td>
+        <td class="n">${c.ref ? '—' : r.nAtivas}</td><td class="n ${cls(dR)}">${fM(dR, true)}</td><td class="n ${cls(dD, true)}">${fM(dD, true)}</td>
         <td class="n ${r.S < 0 ? 'neg' : 'pos'}">${fM(r.S, true)}</td><td class="n">${fPct(r.Spct, 2, true)}</td><td class="n">${fPct(r.dividaPct, 1)}</td>
         <td class="n ${r.despesaLiquida.excede ? 'neg' : ''}">${fPct(r.despesaLiquida.desvio, 2)}${r.despesaLiquida.excede ? ' ▲' : ''}</td><td class="n">${fPct(r.quotaIlustrativa * 100, 0)}</td>
-        <td>${c.partido ? `<button type="button" class="btn sec-btn peq-btn" data-detalhe="${esc(c.id)}" aria-label="Comparar ${esc(c.nome)} em detalhe com o teu orçamento">Detalhe</button>` : ''}</td></tr>`).join('') +
-      `</tbody><tfoot><tr><td colspan="10" class="peq mut">Despesa líquida: desvio acumulado face à regra europeia, em % do PIB (limiar ${fPct(REF.despesaLiquida.limiar.v, 1)}; ▲ acima do limiar; cálculo simplificado). Parte ilustrativa: peso, no efeito total, das medidas cujo custo é ilustrativo.</td></tr></tfoot>`;
+        <td>${c.partido ? `<button type="button" class="btn sec-btn peq-btn" data-detalhe="${esc(c.id)}" aria-label="Comparar ${esc(c.nome)} em detalhe com o teu orçamento">Detalhe</button>` : c.id === 'aprov' ? '<a class="peq" href="#analise">Análise</a>' : ''}</td></tr>`; }).join('') +
+      `</tbody><tfoot><tr><td colspan="10" class="peq mut">Despesa líquida: desvio acumulado face à regra europeia, em % do PIB (limiar ${fPct(REF.despesaLiquida.limiar.v, 1)}; ▲ acima do limiar; cálculo simplificado). Parte ilustrativa: peso, no efeito total, das medidas cujo custo é ilustrativo. Orçamento aprovado: variações face à proposta segundo o quadro revisto do Governo; a dívida e a despesa líquida são calculadas pelo simulador.</td></tr></tfoot>`;
     $('e6Saldos').innerHTML = G.divergentes(linhas.map(({ c, r }) => ({ rotulo: c.id === 'gov' ? 'Proposta do Governo' : c.nome, v: r.S, ghost: REF.saldo.v, destaque: c.id === 'tu', cor: r.S < 0 ? 'var(--neg)' : 'var(--pos)' })), F);
-    const pts = linhas.filter(l => l.c.id !== 'gov').map(({ c, b }) => ({ x: b.x, y: b.y, tipo: c.id === 'tu' ? 'tu' : 'pt', rotulo: c.id === 'tu' ? 'Tu' : c.nome, titulo: c.nome }));
-    const desc = linhas.filter(l => l.c.id !== 'gov').map(({ c, b }) => `${c.id === 'tu' ? 'Tu' : c.nome}: x ${b.x.toFixed(2)}, y ${b.y.toFixed(2)}`).join('; ');
+    const pts = linhas.filter(l => l.c.id !== 'gov' && l.c.id !== 'aprov').map(({ c, b }) => ({ x: b.x, y: b.y, tipo: c.id === 'tu' ? 'tu' : 'pt', rotulo: c.id === 'tu' ? 'Tu' : c.nome, titulo: c.nome }));
+    const desc = linhas.filter(l => l.c.id !== 'gov' && l.c.id !== 'aprov').map(({ c, b }) => `${c.id === 'tu' ? 'Tu' : c.nome}: x ${b.x.toFixed(2)}, y ${b.y.toFixed(2)}`).join('; ');
     $('e6Bussola').innerHTML = svgBussola(pts, { id: 'bs6', desc: 'Posições na bússola. ' + desc }) +
       `<figcaption>${esc(desc)}. O losango é a proposta do Governo. As posições dos partidos dependem das medidas registadas e da intensidade-padrão.</figcaption>`;
     /* Matriz medida a medida */
@@ -1706,8 +1721,9 @@
     if (!d) return;
     esconderCapa();
     if ($('navAtual')) $('navAtual').textContent = 'Documentação · ' + d.titulo;
-    if (!docAberto) avisarMudanca(E.etapa, 'doc');
-    docAberto = true;
+    if (!docAberto) avisarMudanca(vistaAtual(), 'doc');
+    docAberto = true; analiseAberta = false;
+    document.body.classList.remove('em-analise');
     document.querySelectorAll('section.etapa').forEach(s => { s.hidden = s.id !== 'etapaDoc'; });
     const sec = $('etapaDoc'); sec.classList.remove('entrar'); void sec.offsetWidth; sec.classList.add('entrar');
     document.querySelectorAll('#navEtapas button').forEach(b => b.removeAttribute('aria-current'));
@@ -1739,6 +1755,229 @@
     const ir = ev.target.closest('[data-ir]');
     if (ir) { ev.preventDefault(); irPara(Number(ir.dataset.ir), { foco: true }); return; }
   });
+
+  /* =========================================================
+   * 9c. Capa e análise: proposta do Governo e Orçamento aprovado (dados em data/aprovado-2027.js)
+   * ========================================================= */
+  const T_AP = AP.totais;
+  const listaPartidos = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l.join('');
+  function notaAprovado() {
+    return `O Orçamento aprovado não é uma combinação de medidas do catálogo: é a proposta do Governo com as variações do quadro revisto pelo Ministério das Finanças (${AP.variacoes.map(x => `${x.id === 'despesa' ? 'despesa' : x.id.toUpperCase()} ${fM(x.v, true)}`).join(', ')}). A dívida e a despesa líquida são calculadas pelo simulador. <a href="#analise">Ver a análise</a>`;
+  }
+  function deltaChip(d, inverter, f) {
+    if (Math.abs(d) < 0.005) return '<span class="an-d">=</span>';
+    return `<span class="an-d ${cls(d, inverter)}">${f(d)}</span>`;
+  }
+  function renderCapa() {
+    const linhas = [
+      { rot: 'Receitas', a: T_AP.receita.proposta, b: T_AP.receita.aprovado, inv: false },
+      { rot: 'Despesas', a: T_AP.despesa.proposta, b: T_AP.despesa.aprovado, inv: true },
+      { rot: 'Saldo', a: T_AP.saldo.proposta, b: T_AP.saldo.aprovado, inv: false, saldo: true }
+    ];
+    const max = Math.max(Math.abs(T_AP.saldo.proposta), Math.abs(T_AP.saldo.aprovado));
+    const barra = (v, rot) => `<div class="cc-b"><span class="cc-br">${rot}</span><span class="cc-bt"><span class="cc-bz"></span><span class="cc-bb ${v < 0 ? 'neg' : 'pos'}" style="${v < 0 ? 'right:50%' : 'left:50%'};width:${(Math.abs(v) / max * 50).toFixed(2)}%"></span></span><b class="num ${v < 0 ? 'neg' : 'pos'}">${fM(v, true)}</b></div>`;
+    $('capaComp').innerHTML = `<div class="cc cartao">
+      <p class="cc-t">Contas das Administrações Públicas em 2027</p>
+      <table class="cc-tab"><thead><tr><th></th><th class="n">Proposta<br><small>8 out.</small></th><th class="n">Aprovado<br><small>24 nov.</small></th><th class="n">Diferença</th></tr></thead><tbody>` +
+      linhas.map(l => `<tr class="${l.saldo ? 'cc-saldo' : ''}"><th scope="row">${l.rot}</th><td class="n num">${fM(l.a, l.saldo)}</td><td class="n num"><b>${fM(l.b, l.saldo)}</b></td><td class="n num">${deltaChip(l.b - l.a, l.inv, x => fM(x, true))}</td></tr>`).join('') +
+      `</tbody></table>
+      <div class="cc-barras" role="img" aria-label="Saldo: proposta ${fM(T_AP.saldo.proposta, true)}, ${fPct(T_AP.saldo.proposta / REF.pib.v * 100, 1, true)} do PIB; aprovado ${fM(T_AP.saldo.aprovado, true)}, ${fPct(T_AP.saldoPct.aprovado, 1, true)} do PIB">${barra(T_AP.saldo.proposta, 'Proposta')}${barra(T_AP.saldo.aprovado, 'Aprovado')}</div>
+      <p class="cc-f">Milhões de euros. Saldo de ${fPct(T_AP.saldoPct.proposta, 1, true)} para ${fPct(T_AP.saldoPct.aprovado, 1, true)} do PIB. Fonte: quadro revisto do Ministério das Finanças, citado pela Lusa.</p>
+    </div>`;
+    const v = AP.votacao;
+    $('capaVotos').textContent = `Votação final global: a favor ${listaPartidos(v.favor)}; abstenção ${listaPartidos(v.abstencao)}; contra ${listaPartidos(v.contra)}.`;
+    if ($('capaEstado')) $('capaEstado').textContent = `${AP.situacaoCurta}. O Governo diz que não vai aplicar o IVA zero no cabaz, que conta −200 M€ no quadro revisto.`;
+  }
+
+  function linhaFontes(ids) { return (ids || []).map(linkFonte).filter(Boolean).join(' · '); }
+  function renderAnalise() {
+    const pib = REF.pib.v, rA = Motor.calcular(REF_AP, CAT, {}, pressupostosIniciais()), rP = Motor.calcular(REF, CAT, {}, pressupostosIniciais());
+    const v = AP.votacao, alt = AP.alteracoes;
+    $('anLead').textContent = `A ${AP.dataTxt}, a Assembleia da República aprovou o Orçamento do Estado para 2027 com ${alt.aprovadas} alterações à proposta que o Governo entregou a 8 de outubro. Segundo o Ministério das Finanças, as alterações custam cerca de ${fM(Math.abs(AP.impacto.v))}: o saldo passa de um excedente de ${fPct(T_AP.saldoPct.proposta, 1)} para um défice de ${fPct(Math.abs(T_AP.saldoPct.aprovado), 1)} do PIB.`;
+    $('anEstado').innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><div><strong>Situação</strong><p>${esc(AP.situacao)}</p></div>`;
+    const tiles = [
+      { rot: 'Receitas', a: T_AP.receita.proposta, b: T_AP.receita.aprovado, inv: false, sub: `${fPct(T_AP.receitaPct.aprovado, 1)} do PIB` },
+      { rot: 'Despesas', a: T_AP.despesa.proposta, b: T_AP.despesa.aprovado, inv: true, sub: `${fPct(T_AP.despesaPct.aprovado, 1)} do PIB` },
+      { rot: 'Saldo', a: T_AP.saldo.proposta, b: T_AP.saldo.aprovado, inv: false, saldo: true, sub: `${fPct(T_AP.saldoPct.proposta, 1, true)} → ${fPct(T_AP.saldoPct.aprovado, 1, true)} do PIB` }
+    ];
+    $('anKpis').innerHTML = tiles.map(t => `<div class="an-kpi cartao${t.saldo ? ' an-kpi-saldo' : ''}"><span class="kpi-r">${t.rot}</span>
+      <span class="an-kpi-de num">Proposta: ${fM(t.a, t.saldo)}</span>
+      <b class="an-kpi-v num ${t.saldo ? (t.b < 0 ? 'neg' : 'pos') : ''}">${fM(t.b, t.saldo)}</b>
+      <span class="an-kpi-sub">${deltaChip(t.b - t.a, t.inv, x => fM(x, true))} <span class="mut">${t.sub}</span></span></div>`).join('');
+    const passos = [{ rotulo: 'Proposta', v: T_AP.saldo.proposta, total: true }]
+      .concat(AP.variacoes.map(x => ({ rotulo: x.id === 'isp' ? 'ISP sem subidas' : x.id === 'iva' ? 'IVA zero no cabaz' : 'Mais despesa', v: x.lado === 'receita' ? x.v : -x.v })))
+      .concat([{ rotulo: 'Aprovado', v: T_AP.saldo.aprovado, total: true }]);
+    $('anCascata').innerHTML = `<figcaption><strong>Do excedente ao défice</strong><span class="peq mut">Saldo em M€ e efeito de cada alteração</span></figcaption>` +
+      G.cascataSaldo(passos, F, { rotulo: 'Saldo de 2027: proposta, efeito das alterações e Orçamento aprovado, em milhões de euros', passo: 250 }) +
+      `<p class="leg-mini"><span><i class="cs-i cs-tot-pos"></i>excedente</span><span><i class="cs-i cs-tot-neg"></i>défice</span><span><i class="cs-i cs-piora"></i>piora o saldo</span></p>` +
+      `<p class="peq mut">Fonte: quadro revisto do Ministério das Finanças (24 nov. 2026), citado pela imprensa. ${prov({ nat: 'oficial', val: 'secundario', fonte: AP.totais.fonte })}</p>`;
+    /* Tabela */
+    const ofi = { nat: 'oficial', val: 'secundario', fonte: AP.totais.fonte };
+    const calc = metodo => ({ nat: 'calculado', val: 'pendente', fonte: [], metodo: metodo });
+    const RE = REF.contexto.receitaEstado.itens, REA = REF_AP.contexto.receitaEstado.itens, imp = nome => [RE.filter(i => i.nome === nome)[0].v, REA.filter(i => i.nome === nome)[0].v];
+    const isp = imp('ISP (combustíveis)'), iva = imp('IVA');
+    const L = [
+      { g: 'Conta das Administrações Públicas (contabilidade nacional, M€)' },
+      { rot: 'Receita total', a: T_AP.receita.proposta, b: T_AP.receita.aprovado, f: x => fM(x), fd: x => fM(x, true), inv: false, p: ofi },
+      { rot: 'Despesa total', a: T_AP.despesa.proposta, b: T_AP.despesa.aprovado, f: x => fM(x), fd: x => fM(x, true), inv: true, p: ofi },
+      { rot: 'Saldo', a: T_AP.saldo.proposta, b: T_AP.saldo.aprovado, f: x => fM(x, true), fd: x => fM(x, true), inv: false, p: ofi, forte: true },
+      { rot: 'Saldo em % do PIB (Governo, a uma casa)', a: T_AP.saldoPct.proposta, b: T_AP.saldoPct.aprovado, f: x => fPct(x, 1, true), fd: x => fPP(x, 1), inv: false, p: ofi },
+      { rot: 'Receita em % do PIB', a: T_AP.receita.proposta / pib * 100, b: T_AP.receitaPct.aprovado, f: x => fPct(x, 1), fd: x => fPP(x, 1), inv: null, p: ofi, nota: 'proposta: calculado' },
+      { rot: 'Despesa em % do PIB', a: T_AP.despesa.proposta / pib * 100, b: T_AP.despesaPct.aprovado, f: x => fPct(x, 1), fd: x => fPP(x, 1), inv: null, p: ofi, nota: 'proposta: calculado' },
+      { rot: 'Dívida pública no fim de 2027 (% do PIB)', a: REF.divida.pct2027.v, b: REF_AP.divida.pct2027.v, f: x => fPct(x, 1), fd: x => fPP(x, 1), inv: true, p: calc(REF_AP.divida.pct2027.metodo), nota: 'aprovado: calculado' },
+      { rot: 'Despesa líquida: crescimento em 2027 (recomendado: ' + fPct(REF.despesaLiquida.recomendado2027.v, 1) + ')', a: REF.despesaLiquida.crescimento2027.v, b: REF_AP.despesaLiquida.crescimento2027.v, f: x => fPct(x, 1), fd: x => fPP(x, 1), inv: true, p: calc(REF_AP.despesaLiquida.crescimento2027.metodo), nota: 'aprovado: calculado' },
+      { g: 'Receita fiscal do Estado (contabilidade pública, M€)' },
+      { rot: 'Total', a: AP.receitaFiscal.proposta, b: AP.receitaFiscal.aprovado, f: x => fM(x), fd: x => fM(x, true), inv: false, p: { nat: 'oficial', val: 'secundario', fonte: AP.receitaFiscal.fonte } },
+      { rot: 'ISP (combustíveis)', a: isp[0], b: isp[1], f: x => fM(x), fd: x => fM(x, true), inv: false, p: { nat: 'oficial', val: 'secundario', fonte: ['F_AP_JE_ISP'] } },
+      { rot: 'IVA', a: iva[0], b: iva[1], f: x => fM(x), fd: x => fM(x, true), inv: false, p: { nat: 'oficial', val: 'secundario', fonte: ['F_AP_ECO', 'F_AP_OBS_IVA'] } },
+      { rot: 'IRS, IRC, ISV, IUC, tabaco e imposto do selo', txt: 'iguais à proposta', p: { nat: 'oficial', val: 'secundario', fonte: AP.impostosIguais.fonte } }
+    ];
+    $('anTabela').innerHTML = `<thead><tr><th></th><th class="n">Proposta do Governo<br><span class="mut">8 out. 2026</span></th><th class="n">Orçamento aprovado<br><span class="mut">24 nov. 2026</span></th><th class="n">Diferença</th><th>Natureza e fonte</th></tr></thead><tbody>` +
+      L.map(l => l.g ? `<tr class="an-g"><th colspan="5" scope="colgroup">${esc(l.g)}</th></tr>` :
+        l.txt ? `<tr><td>${esc(l.rot)}</td><td class="n" colspan="3">${esc(l.txt)}</td><td>${prov(l.p)}</td></tr>` :
+        `<tr class="${l.forte ? 'an-forte' : ''}"><td>${esc(l.rot)}${l.nota ? `<br><small class="mut">${esc(l.nota)}</small>` : ''}</td><td class="n">${l.f(l.a)}</td><td class="n"><b>${l.f(l.b)}</b></td><td class="n ${l.inv === null ? '' : cls(l.b - l.a, l.inv)}">${Math.abs(l.b - l.a) < 0.005 ? '=' : l.fd(l.b - l.a)}</td><td>${prov(l.p)}${l.p.metodo ? `<small class="mut an-met">${esc(l.p.metodo)}</small>` : ''}</td></tr>`).join('') + '</tbody>';
+    $('anTabelaNota').textContent = `O saldo em percentagem do PIB é o publicado pelo Governo, arredondado a uma casa decimal: com o PIB da proposta (${fM(pib)}), −525 M€ correspondem a ${fPct(rA.Spct, 2, true)} e +275 M€ a ${fPct(rP.Spct, 2, true)}. A receita fiscal do Estado está noutra ótica (contabilidade pública) e não se soma à conta das Administrações Públicas.`;
+    /* Variações */
+    $('anVariacoes').innerHTML = AP.variacoes.map(x => `<article class="an-var-c cartao">
+      <div class="an-var-v"><b class="num neg">${fM(x.lado === 'receita' ? x.v : -x.v, true)}</b><span class="mut">no saldo</span></div>
+      <div><h3>${esc(x.nome)}</h3><p>${esc(x.detalhe)}</p>
+      <p class="peq mut">${x.lado === 'receita' ? 'Receita' : 'Despesa'} ${fM(x.v, true)}${x.proponente && x.proponente !== 'Vários' ? ` · Proposta do ${esc(x.proponente)}` : ''}${x.votos ? ' · ' + esc(x.votos) : ''} · ${linhaFontes(x.fonte)}</p></div></article>`).join('') +
+      `<p class="peq mut an-var-nota">${esc(AP.impostosIguais.texto)} Total: receita ${fM(T_AP.receita.aprovado - T_AP.receita.proposta, true)}, despesa ${fM(T_AP.despesa.aprovado - T_AP.despesa.proposta, true)}, saldo ${fM(T_AP.saldo.aprovado - T_AP.saldo.proposta, true)}. Antes das alterações, a margem do Governo rondava ${fM(AP.margemAntes.v)} (${linhaFontes(AP.margemAntes.fonte)}).</p>`;
+    /* Alterações por tema */
+    $('anTemasNota').textContent = `Seleção das ${alt.aprovadas} alterações aprovadas, tal como noticiadas. ${alt.normas} O efeito indicado é o das fontes; "não quantificado" quer dizer que as fontes não indicam um valor.`;
+    $('anTemas').innerHTML = AP.temas.map(t => `<section class="an-tema cartao"><h3>${esc(t.nome)}</h3><ul>` + t.itens.map(it => `<li><p>${esc(it.texto)}</p>
+      <p class="an-meta"><span class="an-chip">${esc(it.proponente)}</span>${it.votos ? `<span class="mut">${esc(it.votos)}</span>` : ''}<span class="an-ef">${esc(it.efeito)}</span>${it.medida && POR_ID[it.medida] ? `<span class="an-sim-m" title="Medida do catálogo do simulador">No simulador: ${esc(POR_ID[it.medida].nome)}</span>` : ''}</p>
+      <p class="peq mut">${linhaFontes(it.fonte)}</p></li>`).join('') + '</ul></section>').join('');
+    /* Execução: normas aprovadas que o Governo diz que não aplica */
+    const EX = AP.execucao, cen = EX.cenario;
+    $('anExecucao').innerHTML = `<p class="an-exec-lead">${esc(EX.texto)}</p>` +
+      EX.itens.map(it => `<article class="cartao an-exec-c"><h3>${esc(it.titulo)}</h3>
+        <p><strong>Governo:</strong> ${esc(it.posicao)}</p><p><strong>Parlamento:</strong> ${esc(it.reacao)}</p>
+        <p class="an-meta">${it.efeito ? `<span class="an-ef">No quadro revisto: receita ${fM(-it.efeito, true)}</span>` : '<span class="an-ef">Sem efeito no quadro revisto</span>'}${it.medida && POR_ID[it.medida] ? `<span class="an-sim-m">No simulador: ${esc(POR_ID[it.medida].nome)}</span>` : ''}</p>
+        <p class="peq mut">${linhaFontes(it.fonte)}</p></article>`).join('') +
+      `<div class="cartao an-exec-cen"><span class="kpi-r">Se o IVA zero não for aplicado</span>
+        <div class="an-exec-n"><span class="mut num">Aprovado: ${fM(T_AP.saldo.aprovado, true)}</span><b class="num ${cen.saldo < 0 ? 'neg' : 'pos'}">${fM(cen.saldo, true)}</b><span class="mut">${fPct(cen.saldoPct, 1, true)} do PIB</span></div>
+        <p class="peq">${prov({ nat: 'calculado', val: 'pendente', fonte: [], metodo: cen.metodo })} <small class="mut">${esc(cen.metodo)}</small></p></div>`;
+    $('anProcesso').innerHTML = AP.processo.map(p => `<li class="an-proc-${p.estado}"><span class="an-proc-d">${esc(p.dataTxt)}</span><div><p>${esc(p.texto)}${p.estado === 'previsto' ? ' <span class="an-chip">previsto</span>' : ''}</p><p class="peq mut">${linhaFontes(p.fonte)}</p></div></li>`).join('');
+    $('anRejeitadas').innerHTML = AP.rejeitadas.map(r => `<li><p>${esc(r.texto)}</p>${r.votos ? `<p class="peq">${esc(r.votos)}</p>` : ''}<p class="peq mut">${linhaFontes(r.fonte)}</p></li>`).join('');
+    /* Votação */
+    const grupo = (rot, l, c) => `<div class="an-vg an-vg-${c}"><span class="kpi-r">${rot}</span><div>${l.map(p => `<span class="an-chip">${esc(p)}</span>`).join('')}</div></div>`;
+    const maxP = Math.max.apply(null, alt.porPartido.map(x => x.n));
+    $('anVotacao').innerHTML = `<div class="cartao an-vot">${grupo('A favor', v.favor, 'f')}${grupo('Abstenção', v.abstencao, 'a')}${grupo('Contra', v.contra, 'c')}<p class="peq mut">${esc(v.nota)} ${linhaFontes(v.fonte)}</p></div>
+      <figure class="cartao an-alt"><figcaption><strong>${alt.aprovadas} alterações aprovadas</strong><span class="peq mut">de ${esc(alt.apresentadas)} apresentadas; ${alt.daOposicao} da oposição</span></figcaption>
+      <div class="an-bars" role="img" aria-label="Alterações aprovadas por partido: ${alt.porPartido.map(x => x.partido + ' ' + x.n).join(', ')}">${alt.porPartido.map(x => `<div class="an-bar"><span>${esc(x.partido)}</span><span class="an-bar-t"><span style="width:${(x.n / maxP * 100).toFixed(1)}%"></span></span><b class="num">${x.n}</b></div>`).join('')}</div>
+      <p class="peq mut">${linhaFontes(alt.fonte)}</p></figure>`;
+    $('anLeituras').innerHTML = AP.leituras.map(l => `<article class="cartao an-leit"><h3>${esc(l.quem)}</h3><p>${esc(l.texto)}</p><p class="peq mut">${linhaFontes(l.fonte)}</p></article>`).join('') +
+      '<p class="peq mut an-leit-nota">O simulador regista as leituras sem as avaliar. Os números usados nas outras secções são os do quadro revisto do Governo.</p>';
+    $('anCatalogo').innerHTML = AP.catalogo.map(c => `<li><strong>${esc(POR_ID[c.medida] ? POR_ID[c.medida].nome : c.medida)}</strong><span>${esc(c.texto)}</span></li>`).join('');
+    $('anLimites').innerHTML = `<summary><h2>Limitações e pressupostos <span class="mut">(${AP.limitacoes.length})</span></h2></summary><ul>${AP.limitacoes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+    renderPerCapita();
+    const ids = []; (JSON.stringify(AP) + JSON.stringify(PC)).replace(/F_[A-Z0-9_]+/g, m => { if (ids.indexOf(m) < 0) ids.push(m); return m; });
+    $('anFontes').innerHTML = ['F_REL'].concat(ids.filter(x => x !== 'F_REL').sort()).map(k => {
+      const f = FONTES[k]; if (!f) return '';
+      return `<li><strong>${esc(f.entidade)}</strong> — ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titulo)}</a>` : esc(f.titulo)}. Publicação: ${esc(f.publicacao)}; consulta: ${esc(f.consulta)}.</li>`;
+    }).join('');
+  }
+
+  /* =========================================================
+   * 9d. Quanto custa a cada um: despesa por residente (dados em data/per-capita-2027.js)
+   * ========================================================= */
+  const PC = window.MF_PER_CAPITA;
+  let pcDiv = 'residente';
+  function fE(n, casas) { const r = Number(Number(n).toFixed(casas || 0)); return (r < 0 ? '−' : '') + agrupar(r, casas || 0) + NB + '€'; }
+  function barraPc(rot, v, max, sub, cl, extra) {
+    return `<div class="pc-bar${cl ? ' ' + cl : ''}"><span class="pc-bar-r">${esc(rot)}${sub ? `<small class="mut">${esc(sub)}</small>` : ''}</span><span class="pc-bar-t"><span style="width:${Math.max(0.6, v / max * 100).toFixed(1)}%"></span>${extra || ''}</span><b class="num">${fE(v)}</b></div>`;
+  }
+  function renderPcDivisor() {
+    const D = PC.divisores.filter(d => d.id === pcDiv)[0];
+    const P = REF.contexto.programas;
+    const itens = P.itens.map(i => ({ nome: i.nome, v: PC.porDivisor(i.v, D), m: i.v, transf: PC.programas.tipo[i.id] === 'transferencias' })).sort((a, b) => b.v - a.v);
+    const jur = PC.porDivisor(PC.juros.v, D), max = Math.max(itens[0].v, jur);
+    $('pcDivNota').innerHTML = `${esc(D.ref)}: ${agrupar(D.v, 0)}. ${esc(D.nota)} ${prov(D)}`;
+    $('pcProgramas').innerHTML = `<figcaption><strong>Programas do OE 2027, ${esc(D.nome)}</strong><span class="peq mut">Euros por ano. Proposta e Orçamento aprovado iguais nos programas.</span></figcaption>
+      <div class="pc-bars" role="img" aria-label="Despesa por programa ${esc(D.nome)}: ${itens.map(i => i.nome + ' ' + fE(i.v)).join(', ')}">${itens.map(i => barraPc(i.nome, i.v, max, i.transf ? 'sobretudo pensões e prestações' : fM(i.m), i.transf ? 'pc-transf' : '')).join('')}
+      ${barraPc('Juros da dívida', jur, max, 'à parte, contas nacionais', 'pc-juros')}</div>
+      <p class="peq mut">${esc(PC.programas.nota)} ${esc(PC.juros.nota)}</p>
+      <p class="peq mut">${prov({ nat: 'calculado', val: 'verificado', fonte: ['F_REL'].concat(D.fonte) })} <small>${esc(PC.programas.otica)}, a dividir por ${agrupar(D.v, 0)}.</small></p>`;
+    const O = PC.orgaos;
+    $('pcOrgaos').innerHTML = `<figcaption><strong>Órgãos de soberania</strong><span class="peq mut">${esc(D.nome)}, por ano</span></figcaption>` +
+      O.itens.map(o => `<div class="pc-org"><div><b>${esc(o.nome)}</b><span class="num pc-org-v">${fE(PC.porDivisor(o.v, D), 2)}</span></div>
+        <p class="peq">${fM(o.v, false, 1)} em 2027${o.v2026 ? `; ${fM(o.v2026, false, 1)} em 2026` : ''}. ${esc(o.detalhe)}</p><p class="peq mut">${prov(o)}</p></div>`).join('') +
+      `<p class="peq mut">${esc(O.texto)}</p>`;
+  }
+  function renderTalao() {
+    const inp = $('pcTalaoV'); let m = Number(String(inp.value).replace(/\s/g, '').replace(',', '.'));
+    if (!isFinite(m) || m < 0) m = 0;
+    const F2 = PC.cofog.funcoes, rep = PC.repartir(m, 2024), ord = rep.map((v, i) => ({ v, n: F2[i].nome })).sort((a, b) => b.v - a.v);
+    $('pcTalaoL').innerHTML = ord.map(x => `<li><span>${esc(x.n)}</span><b class="num">${fE(x.v)}</b></li>`).join('');
+  }
+  function renderPerCapita() {
+    const C = PC.cofog, F2 = C.funcoes, ano = 2024;
+    const pt = PC.cofogPorResidente(ano), ue = PC.cofogUePorResidente();
+    const ptTot = C.ptTotal[ano] * 1e6 / (C.populacao[ano] * 1000), ueTot = C.ue.despesaTotal * 1e6 / (C.ue.populacao * 1000);
+    const iSau = 6, iSoc = 9;
+    $('pcLead').textContent = `Em 2024, a despesa das Administrações Públicas foi de cerca de ${fE(Math.round(ptTot / 10) * 10)} por residente, contra ${fE(Math.round(ueTot / 10) * 10)} na média da UE. A maior fatia é a proteção social (${fE(Math.round(pt[iSoc] / 10) * 10)}), seguida da saúde (${fE(Math.round(pt[iSau] / 10) * 10)}). No OE 2027, o programa da Assembleia da República custa cerca de ${fE(PC.porDivisor(PC.orgaos.itens[0].v, PC.divisores[0]), 0)} por residente.`;
+    $('pcDiv').innerHTML = PC.divisores.map(d => `<button type="button" class="pc-div-b" data-div="${esc(d.id)}" aria-pressed="${d.id === pcDiv}">${esc(d.nome[0].toUpperCase() + d.nome.slice(1))}</button>`).join('');
+    renderPcDivisor();
+    /* COFOG Portugal vs UE */
+    const ord = F2.map((f, i) => ({ f, pt: pt[i], ue: ue[i], pp: C.ptPib[ano][i], up: C.ue.pib[i] })).sort((a, b) => b.ue - a.ue);
+    const max = Math.max.apply(null, ord.map(o => Math.max(o.pt, o.ue)));
+    $('pcCofog').innerHTML = `<figcaption><strong>Por função do Estado: Portugal e média da UE, ${ano}</strong><span class="peq mut">Euros por residente (nominais) e % do PIB</span></figcaption>
+      <p class="leg-mini"><span><i class="pc-i pc-i-pt"></i>Portugal</span><span><i class="pc-i pc-i-ue"></i>Média da UE</span></p>
+      <div class="pc-cofog" role="img" aria-label="Despesa por residente em ${ano}, Portugal e UE: ${ord.map(o => o.f.nome + ' ' + fE(o.pt) + ' e ' + fE(o.ue)).join('; ')}">` +
+      ord.map(o => `<div class="pc-cf"><span class="pc-cf-r">${esc(o.f.nome)}${o.f.inclui ? `<small class="mut">${esc(o.f.inclui)}</small>` : ''}</span>
+        <span class="pc-cf-b"><span class="pc-cf-t pt"><span style="width:${(o.pt / max * 100).toFixed(1)}%"></span><b class="num">${fE(o.pt)}</b></span><span class="pc-cf-t ue"><span style="width:${(o.ue / max * 100).toFixed(1)}%"></span><b class="num">${fE(o.ue)}</b></span></span>
+        <span class="pc-cf-p num">${fPct(o.pp, 1)}<small class="mut">UE ${fPct(o.up, 1)}</small></span></div>`).join('') +
+      `</div><p class="peq mut">Total: Portugal ${fE(ptTot)} (${fPct(C.ptPibTotal[ano], 1)} do PIB), UE ${fE(ueTot)} (${fPct(C.ue.pibTotal, 1)} do PIB). Em % do PIB a distância é muito menor do que em euros, porque o PIB por residente de Portugal é mais baixo e os preços também.</p>
+      <p class="peq mut">Portugal: ${prov({ nat: 'calculado', val: 'secundario', fonte: C.fontePt })} <small>${esc(C.notaPt)}</small></p>
+      <p class="peq mut">UE: ${prov({ nat: 'calculado', val: 'verificado', fonte: C.ue.fonte })} <small>${esc(C.ue.metodo)}</small></p>`;
+    /* Evolução 2015–2024 */
+    const spark = (vals, cl) => {
+      const mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), w = 120, h = 34, d = mx - mn || 1;
+      const pts = vals.map((v, i) => `${(i / (vals.length - 1) * w).toFixed(1)},${(h - 3 - (v - mn) / d * (h - 6)).toFixed(1)}`).join(' ');
+      return `<svg class="pc-sp ${cl}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>`;
+    };
+    const a0 = C.anos[0], a1 = C.anos[C.anos.length - 1];
+    $('pcEvol').innerHTML = `<figcaption><strong>Evolução em Portugal, ${a0}–${a1}</strong><span class="peq mut">Euros correntes por residente (linha azul) e % do PIB (linha ocre)</span></figcaption><div class="pc-evol">` +
+      F2.map((f, i) => {
+        const e = C.anos.map(a => C.pt[a][i] * 1e6 / (C.populacao[a] * 1000)), p = C.anos.map(a => C.ptPib[a][i]);
+        return `<div class="pc-ev"><span class="pc-ev-n">${esc(f.nome)}</span><div class="pc-ev-g">${spark(e, 'eur')}${spark(p, 'pib')}</div>
+          <span class="pc-ev-v num">${fE(e[0])} → <b>${fE(e[e.length - 1])}</b></span><span class="pc-ev-v num mut">${fPct(p[0], 1)} → ${fPct(p[p.length - 1], 1)} do PIB</span></div>`;
+      }).join('') + `</div><p class="peq mut">Os euros correntes sobem também com a inflação; a % do PIB mostra o peso de cada função na economia. Os picos de 2017 e 2020 em assuntos económicos refletem apoios extraordinários (recapitalização da CGD em 2017 e apoios da pandemia em 2020). ${prov({ nat: 'calculado', val: 'secundario', fonte: C.fontePt })}</p>`;
+    /* Talão */
+    $('pcTalao').innerHTML = `<h3 id="pcTalaoT">Para onde iriam os teus impostos</h3><p class="peq">${esc(PC.talao.texto)}</p>
+      <label class="pc-talao-in" for="pcTalaoV">Impostos pagos por ano (€)<input id="pcTalaoV" type="text" inputmode="decimal" autocomplete="off" value="${PC.talao.exemplo}"></label>
+      <ol class="pc-talao-l" id="pcTalaoL"></ol><p class="peq mut">${prov({ nat: 'calculado', val: 'secundario', fonte: ['F_COFOG_PORDATA'] })} <small>Pesos de 2024.</small></p>`;
+    renderTalao();
+    $('pcTalaoV').addEventListener('input', renderTalao);
+    $('pcDiv').addEventListener('click', ev => { const b = ev.target.closest('[data-div]'); if (!b) return; pcDiv = b.dataset.div; $('pcDiv').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderPcDivisor(); });
+    $('pcLimites').innerHTML = `<summary><h2>Despesa por residente: limitações <span class="mut">(${PC.limitacoes.length})</span></h2></summary><ul>${PC.limitacoes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  }
+  let analiseFeita = false;
+  function abrirAnalise() {
+    esconderCapa();
+    const anterior = vistaAtual();
+    docAberto = false;
+    if (!analiseFeita) { renderAnalise(); analiseFeita = true; }
+    document.querySelectorAll('section.etapa').forEach(s => { s.hidden = s.id !== 'etapaAnalise'; });
+    const sec = $('etapaAnalise'); sec.classList.remove('entrar'); void sec.offsetWidth; sec.classList.add('entrar');
+    document.body.classList.add('em-analise');
+    document.querySelectorAll('#navEtapas button').forEach(b => b.removeAttribute('aria-current'));
+    $('kpis').hidden = true; $('fxIr').hidden = true;
+    if ($('navAtual')) $('navAtual').textContent = 'Análise · proposta e Orçamento aprovado';
+    document.title = 'Proposta e Orçamento aprovado · ' + TITULO;
+    try { history.replaceState(null, '', '#analise'); } catch (e) { /* sem histórico */ }
+    window.scrollTo(0, 0);
+    $('tA').setAttribute('tabindex', '-1'); $('tA').focus({ preventScroll: true });
+    if (!analiseAberta) { analiseAberta = true; if (anterior !== 'analise') avisarMudanca(anterior, 'analise'); }
+  }
+  $('etapaAnalise').addEventListener('click', ev => {
+    const a = ev.target.closest('a[href^="#an"]');
+    if (a) { const alvo = document.getElementById(a.getAttribute('href').slice(1)); if (alvo) { ev.preventDefault(); alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+  });
+  $('anTopo').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  $('anComparar').addEventListener('click', () => { E.e5.a = 'referencia'; E.e5.b = 'aprovado'; irPara(4, { foco: true }); });
+  $('anImpacto').addEventListener('click', () => { cenarioPedido7 = 'aprovado'; irPara(7, { foco: true }); });
 
   /* =========================================================
    * 10. Arranque
@@ -1777,8 +2016,10 @@
     window.addEventListener('hashchange', () => {
       const d = /^#doc-([a-z]+)$/.exec(location.hash);
       if (d) { abrirDoc(d[1]); return; }
-      const m = /^#etapa([0-7])$/.exec(location.hash); if (m && (Number(m[1]) !== E.etapa || !$('etapaDoc').hidden)) irPara(Number(m[1]));
-      if (location.hash === '#inicio' && (E.etapa !== 0 || capaVisivel() || !$('etapaDoc').hidden)) irPara(0);
+      if (location.hash === '#analise') { if (!analiseAberta || capaVisivel()) abrirAnalise(); return; }
+      const fora = () => !$('etapaDoc').hidden || !$('etapaAnalise').hidden;
+      const m = /^#etapa([0-7])$/.exec(location.hash); if (m && (Number(m[1]) !== E.etapa || fora() || capaVisivel())) irPara(Number(m[1]));
+      if (location.hash === '#inicio' && (E.etapa !== 0 || capaVisivel() || fora())) irPara(0);
     });
     if (EM_MOLDURA) {
       /* Dentro do visualizador: os ficheiros saem pela capacidade "downloads", se estiver disponível */
@@ -1811,12 +2052,15 @@
     recalcular();
     renderInicio();
     construirE6E7();
-    $('capaComecar').addEventListener('click', () => irPara(1, { foco: true }));
-    $('capaVisao').addEventListener('click', () => irPara(0, { foco: true }));
-    /* Arranque: as escolhas começam sempre do zero. Uma ligação direta (#etapaN, #inicio, #doc-…)
-     * abre essa vista; sem ligação direta, mostra-se a capa. */
+    renderCapa();
+    $('capaAnalise').addEventListener('click', () => abrirAnalise());
+    $('capaSimulador').addEventListener('click', () => irPara(0, { foco: true }));
+    $('marcaCapa').addEventListener('click', () => mostrarCapa(true));
+    /* Arranque: as escolhas começam sempre do zero. Uma ligação direta (#analise, #etapaN, #inicio, #doc-…)
+     * abre essa vista; sem ligação direta, mostra-se a capa (comparação entre a proposta e o aprovado). */
     const h = location.hash, md = /^#doc-([a-z]+)$/.exec(h), me = /^#etapa([0-7])$/.exec(h);
     if (md) { irPara(0, { semScroll: false }); abrirDoc(md[1]); }
+    else if (h === '#analise') { irPara(0, { semScroll: false }); abrirAnalise(); }
     else if (me) irPara(Number(me[1]), { semScroll: false });
     else { irPara(0, { semScroll: false }); if (h !== '#inicio') mostrarCapa(); }
   }
@@ -1829,7 +2073,9 @@
     const copia = v => Object.assign({}, v);
     const ops = [
       { id: 'atual', nome: 'O meu orçamento', grupo: 'meu', valores: copia(E.valores) },
-      { id: 'referencia', nome: 'Proposta do Governo, sem alterações', grupo: 'meu', valores: {} }
+      { id: 'referencia', nome: 'Proposta do Governo, sem alterações', grupo: 'meu', valores: {} },
+      { id: 'aprovado', nome: NOME_AP, grupo: 'meu', valores: {}, ref: 'aprovado',
+        nota: 'As alterações aprovadas no Parlamento não mudam as regras de IRS, Segurança Social e IRC que esta etapa calcula: o resultado para ti é igual ao da proposta. O IVA zero no cabaz alimentar, o travão ao ISP, o fim da taxa de 10% nas rendas moderadas ou o congelamento das propinas afetam o teu orçamento por outras vias, que esta etapa não calcula. As contas do Estado mudam: saldo de −525 M€ em vez de +275 M€.' }
     ];
     E.guardados.forEach(g => ops.push({ id: g.id, nome: g.nome, grupo: 'guardado', valores: copia(g.valores) }));
     CONT.cenarios.forEach(c => ops.push({ id: c.id, nome: c.nome + ' (ilustrativo)', grupo: 'exemplo', valores: copia(c.valores) }));
@@ -1839,10 +2085,12 @@
     }
     return { opcoes: ops, partidosRevelados: !!E.e5.revelar };
   }
-  function contasDe(valores) {
-    const r = Motor.calcular(REF, CAT, valores || {}, pressupostosIniciais()), ref = r.referencia;
-    return { S: r.S, Spct: r.Spct, dS: r.S - ref.S, dividaPct: r.dividaPct, R: r.R, D: r.D, dR: r.dR, dD: r.D - ref.D, ignoradas: r.linhas.filter(l => l.ignorada).map(l => l.id), linhas: r.linhas.map(l => ({ id: l.id, nome: l.nome, valor: l.valor, dS: l.dS, ignorada: !!l.ignorada })) };
+  function contasDe(valores, ref) {
+    const r = Motor.calcular(ref === 'aprovado' ? REF_AP : REF, CAT, valores || {}, pressupostosIniciais());
+    ref = { S: REF.saldo.v, D: REF.despesa.total.v, ap: ref === 'aprovado' }; /* diferenças sempre face à proposta do Governo */
+    return { S: r.S, Spct: r.Spct, dS: r.S - ref.S, dividaPct: r.dividaPct, R: r.R, D: r.D, dR: ref.ap ? r.R - REF.receita.total.v : r.dR, dD: r.D - ref.D, ignoradas: r.linhas.filter(l => l.ignorada).map(l => l.id), linhas: r.linhas.map(l => ({ id: l.id, nome: l.nome, valor: l.valor, dS: l.dS, ignorada: !!l.ignorada })) };
   }
-  window.MF_APP = { mostrarCapa: mostrarCapa, estado: () => E, resultado: () => R, resumoObjeto: resumoObjeto, irPara: irPara, abrirDoc: abrirDoc, pacotes: () => PACOTES, construirRelatorio: construirRelatorio, documentoRelatorio: documentoRelatorio,
+  function cenarioPedido() { const c = cenarioPedido7; cenarioPedido7 = null; return c; }
+  window.MF_APP = { mostrarCapa: mostrarCapa, abrirAnalise: abrirAnalise, cenarioPedido: cenarioPedido, estado: () => E, resultado: () => R, resumoObjeto: resumoObjeto, irPara: irPara, abrirDoc: abrirDoc, pacotes: () => PACOTES, construirRelatorio: construirRelatorio, documentoRelatorio: documentoRelatorio,
     cenariosParaImpacto: cenariosParaImpacto, contasDe: contasDe, pedirRelatorio: abrirDialogoRelatorio, fValor: (id, v) => fValor(POR_ID[id], v) };
 })();

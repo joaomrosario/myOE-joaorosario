@@ -11,7 +11,7 @@ const path = require('path');
 
 const RAIZ = path.join(__dirname, '..');
 const SAIDA = path.join(RAIZ, 'publicar');
-const INCLUIR = ['index.html', 'css', 'js', 'data', 'fonts', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt'];
+const INCLUIR = ['index.html', 'css', 'js', 'data', 'fonts', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'infografia'];
 
 function copiar(origem, destino) {
   const st = fs.statSync(origem);

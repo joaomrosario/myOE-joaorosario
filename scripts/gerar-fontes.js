@@ -10,6 +10,8 @@ const REF = require('../data/referencia-2027.js');
 const MED = require('../data/medidas.js');
 const PAR = require('../data/parametros-2027.js');
 const IMP = require('../data/impacto-medidas.js');
+const AP = require('../data/aprovado-2027.js');
+const RA = AP.referencia(REF);
 
 const n = v => typeof v === 'number' ? v.toLocaleString('pt-PT', { maximumFractionDigits: 2 }) : v;
 const lf = ids => (ids || []).map(id => F[id] ? `[${id}](#${id.toLowerCase()})` : id).join(', ') || '—';
@@ -32,6 +34,28 @@ Gerado automaticamente a partir de \`data/\` por \`scripts/gerar-fontes.js\` em 
 ${REF.documento}. ${REF.estado}
 
 **Ótica:** ${REF.otica}. ${REF.oticaNota}
+
+### 1.1 Orçamento aprovado em votação final global (${AP.dataTxt})
+${AP.situacao}
+
+| Valor | Proposta | Aprovado | Unidade | Natureza | Validação | Fonte |
+|---|---:|---:|---|---|---|---|
+| Receita total | ${n(AP.totais.receita.proposta)} | ${n(AP.totais.receita.aprovado)} | M€ | oficial | ${VAL.secundario} | ${lf(AP.totais.fonte)} |
+| Despesa total | ${n(AP.totais.despesa.proposta)} | ${n(AP.totais.despesa.aprovado)} | M€ | oficial | ${VAL.secundario} | ${lf(AP.totais.fonte)} |
+| Saldo | ${n(AP.totais.saldo.proposta)} | ${n(AP.totais.saldo.aprovado)} | M€ | oficial | ${VAL.secundario} | ${lf(AP.totais.fonte)} |
+| Saldo | ${n(AP.totais.saldoPct.proposta)} | ${n(AP.totais.saldoPct.aprovado)} | % PIB | oficial | ${VAL.secundario} | ${lf(AP.totais.fonte)} |
+| Receita fiscal do Estado (contabilidade pública) | ${n(AP.receitaFiscal.proposta)} | ${n(AP.receitaFiscal.aprovado)} | M€ | oficial | ${VAL.secundario} | ${lf(AP.receitaFiscal.fonte)} |
+| Dívida pública 2027 | ${n(REF.divida.pct2027.v)} | ${n(RA.divida.pct2027.v)} | % PIB | calculado (aprovado) | ${VAL.pendente} | ${RA.divida.pct2027.metodo} |
+| Despesa líquida: crescimento 2027 | ${n(REF.despesaLiquida.crescimento2027.v)} | ${n(RA.despesaLiquida.crescimento2027.v)} | % | calculado (aprovado) | ${VAL.pendente} | ${RA.despesaLiquida.crescimento2027.metodo} |
+
+**Variações do quadro revisto face à proposta:**
+${AP.variacoes.map(x => `- ${x.nome}: ${x.lado} ${n(x.v)} M€. ${x.detalhe} ${x.proponente && x.proponente !== 'Vários' ? 'Proposta do ' + x.proponente + '. ' : ''}${x.votos || ''} Fonte: ${lf(x.fonte)}.`).join('\n')}
+
+**Alterações aprovadas:** ${AP.alteracoes.aprovadas} (${AP.alteracoes.daOposicao} da oposição), de ${AP.alteracoes.apresentadas} apresentadas: ${AP.alteracoes.porPartido.map(x => x.partido + ' ' + x.n).join(', ')} (${lf(AP.alteracoes.fonte)}).
+
+**Votação final global:** a favor ${AP.votacao.favor.join(', ')}; abstenção ${AP.votacao.abstencao.join(', ')}; contra ${AP.votacao.contra.join(', ')} (${lf(AP.votacao.fonte)}).
+
+**Limitações:** ${AP.limitacoes.join(' ')}
 
 ## 2. Totais do cenário de referência (entram no cálculo do saldo)
 ${CAB}

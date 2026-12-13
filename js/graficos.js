@@ -274,6 +274,41 @@
     return s + '</svg><p class="leg-mini"><span><i class="cs-i cs-tot"></i>nível da dívida</span><span><i class="cs-i cs-desce"></i>reduz a dívida</span><span><i class="cs-i cs-sobe"></i>aumenta a dívida</span></p>';
   }
 
+  /* ---------- Cascata do saldo em M€ (atravessa o zero) ----------
+     passos: [{ rotulo, v, total }]; total = nível absoluto, senão variação. */
+  function cascataSaldo(passos, F, opcoes) {
+    opcoes = opcoes || {};
+    var W = 420, H = 230, P = { l: 52, r: 10, t: 22, b: 44 };
+    var nivel = 0, barras = [];
+    passos.forEach(function (p) {
+      if (p.total) { barras.push({ p: p, a: 0, b: p.v }); nivel = p.v; }
+      else { barras.push({ p: p, a: nivel, b: nivel + p.v }); nivel += p.v; }
+    });
+    var vals = barras.reduce(function (a, b) { return a.concat([b.a, b.b]); }, [0]);
+    var passo = opcoes.passo || 250;
+    var mn = Math.floor(Math.min.apply(null, vals) / passo) * passo, mx = Math.ceil(Math.max.apply(null, vals) / passo) * passo;
+    if (mx === mn) mx = mn + passo;
+    var sy = function (v) { return P.t + (1 - (v - mn) / (mx - mn)) * (H - P.t - P.b); };
+    var bw = (W - P.l - P.r) / barras.length;
+    var fmt = function (v, sinal) { return (sinal && v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+    var s = '<svg class="cascata cs-saldo" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + F.esc(opcoes.rotulo || '') + '"><title>' + F.esc(opcoes.rotulo || '') + '</title>';
+    for (var t = mn; t <= mx + 1e-9; t += passo) s += '<line class="ev-g' + (t === 0 ? ' cs-zero' : '') + '" x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + sy(t).toFixed(1) + '" y2="' + sy(t).toFixed(1) + '"/><text class="ev-t" x="' + (P.l - 6) + '" y="' + (sy(t) + 3.5).toFixed(1) + '" text-anchor="end">' + fmt(t, true) + '</text>';
+    barras.forEach(function (b, i) {
+      var x = P.l + i * bw + bw * 0.18, w = bw * 0.64;
+      var y = sy(Math.max(b.a, b.b)), h = Math.max(1.5, Math.abs(sy(b.a) - sy(b.b)));
+      var cl = b.p.total ? (b.p.v < 0 ? 'cs-tot-neg' : 'cs-tot-pos') : (b.p.v < 0 ? 'cs-piora' : 'cs-melhora');
+      var txt = fmt(b.p.v, true);
+      s += '<rect class="' + cl + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2"><title>' + F.esc(b.p.rotulo) + ': ' + txt + ' M€</title></rect>';
+      if (i < barras.length - 1) s += '<line class="cs-liga" x1="' + (x + w).toFixed(1) + '" x2="' + (x + bw).toFixed(1) + '" y1="' + sy(b.b).toFixed(1) + '" y2="' + sy(b.b).toFixed(1) + '"/>';
+      var ytxt = b.b >= b.a ? y - 5 : y + h + 12;
+      if (b.p.total && b.p.v < 0) ytxt = y + h + 12;
+      s += '<text class="col-v" x="' + (x + w / 2).toFixed(1) + '" y="' + ytxt.toFixed(1) + '" text-anchor="middle">' + txt + '</text>';
+      var pal = b.p.rotulo.split(' '), l1 = pal.slice(0, Math.ceil(pal.length / 2)).join(' '), l2 = pal.slice(Math.ceil(pal.length / 2)).join(' ');
+      s += '<text class="ev-t" x="' + (x + w / 2).toFixed(1) + '" y="' + (H - P.b + 16) + '" text-anchor="middle">' + F.esc(l1) + (l2 ? '<tspan x="' + (x + w / 2).toFixed(1) + '" dy="11">' + F.esc(l2) + '</tspan>' : '') + '</text>';
+    });
+    return s + '</svg>';
+  }
+
   /* ---------- Barras horizontais a partir de zero ---------- */
   function barrasH(itens, F, opcoes) {
     var max = Math.max.apply(null, itens.map(function (i) { return i.v; })) * 1.04;
@@ -296,5 +331,5 @@
       '<ul class="pl-leg">' + segs.map(function (sg) { return '<li><i class="' + sg.classe + '"></i>' + F.esc(sg.rotulo) + ' <b class="num">' + F.Pct(sg.v, 1) + '</b></li>'; }).join('') + '<li><i class="pl-mi"></i>' + (opcoes.marca ? F.esc(opcoes.marca.rotulo) : '') + '</li></ul></div>';
   }
 
-  root.MFGraficos = { treemap: treemap, squarify: squarify, barrasRD: barrasRD, divergentes: divergentes, evolucao: evolucao, bussola: bussola, moverPonto: moverPonto, animarNumero: animarNumero, waffle: waffle, colunas: colunas, colunasPar: colunasPar, cascata: cascata, barrasH: barrasH, pilha: pilha };
+  root.MFGraficos = { treemap: treemap, squarify: squarify, barrasRD: barrasRD, divergentes: divergentes, evolucao: evolucao, bussola: bussola, moverPonto: moverPonto, animarNumero: animarNumero, waffle: waffle, colunas: colunas, colunasPar: colunasPar, cascata: cascata, cascataSaldo: cascataSaldo, barrasH: barrasH, pilha: pilha };
 })(this);

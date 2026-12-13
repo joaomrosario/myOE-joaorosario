@@ -66,6 +66,8 @@
   var GRUPOS = [['meu', 'As minhas escolhas'], ['guardado', 'Cenários que guardei'], ['exemplo', 'Cenários de exemplo'], ['partidos', 'Orçamentos dos partidos']];
   function carregarCenarios() {
     cenarios = APP.cenariosParaImpacto();
+    var pedido = APP.cenarioPedido ? APP.cenarioPedido() : null;
+    if (pedido && cenarios.opcoes.some(function (o) { return o.id === pedido; })) sessao.cenario = pedido;
     if (!cenarios.opcoes.some(function (o) { return o.id === sessao.cenario; })) sessao.cenario = 'atual';
     $('impCenario').innerHTML = GRUPOS.map(function (g) {
       var ops = cenarios.opcoes.filter(function (o) { return o.grupo === g[0]; });
@@ -81,13 +83,15 @@
   function resumoMedidas() {
     var o = opcao(sessao.cenario), v = medidasDe(sessao.cenario), ids = Object.keys(o.valores), n = ids.length;
     var calc = Object.keys(v).filter(function (k) { return MAPA.medidas[k] && MAPA.medidas[k].classe === 'calculado'; });
-    var c = APP.contasDe(o.valores);
+    var c = APP.contasDe(o.valores, o.ref);
     var ign = ids.length - Object.keys(v).length;
-    $('impMedidasResumo').innerHTML = (n === 0
+    $('impMedidasResumo').innerHTML = (o.ref ? '<b>' + esc(o.nome) + '</b>: nas regras que esta etapa calcula, igual à proposta do Governo.'
+      : n === 0
       ? '<b>' + esc(o.nome) + '</b>: sem medidas além da proposta do Governo. A diferença entre 2026 e 2027 resulta só da proposta' + (o.id === 'atual' ? '. <button type="button" class="btn sec-btn peq-btn" data-imp-ir="2">Escolher medidas</button>' : '.')
       : '<b>' + esc(o.nome) + '</b>: ' + n + ' medida' + (n > 1 ? 's' : '') + (ign ? ' (' + ign + ' ignorada' + (ign > 1 ? 's' : '') + ' por incompatibilidade)' : '') + '. ' +
         (calc.length ? calc.length + ' muda' + (calc.length > 1 ? 'm' : '') + ' regras com efeito calculável em euros: ' + calc.map(function (k) { return esc(nomeMedida(k)); }).join(', ') + '.' : 'Nenhuma muda uma regra com efeito calculável em euros para uma pessoa ou empresa.')) +
-      ' <span class="mut">Saldo orçamental de 2027 neste cenário: ' + mEur(c.S, true) + ' (' + (c.Spct >= 0 ? '+' : '−') + agrupar(Math.abs(c.Spct), 2) + '% do PIB).</span>';
+      ' <span class="mut">Saldo orçamental de 2027 neste cenário: ' + mEur(c.S, true) + ' (' + (c.Spct >= 0 ? '+' : '−') + agrupar(Math.abs(c.Spct), 2) + '% do PIB).</span>' +
+      (o.nota ? '<span class="imp-nota-ap">' + esc(o.nota) + ' <a href="#analise">Ver a análise</a></span>' : '');
   }
   function privacidade() {
     $('impPrivacidade').innerHTML = '<p><strong>Os teus dados.</strong> Os dados que introduzes nesta simulação são utilizados apenas para calcular os resultados no teu dispositivo. Não são guardados nem enviados para servidores. São eliminados quando sais desta etapa ou reinicias a simulação. Só ficam num ficheiro se tu exportares o PDF do impacto ou da análise completa.</p>' +
@@ -375,7 +379,7 @@
     var u = sessao.ultimo; if (!u) return null;
     /* cópia do momento do pedido: não fica ligada à sessão */
     var snap = JSON.parse(JSON.stringify({ tipo: u.tipo, perfil: u.perfil, d: u.d }));
-    var r = u.r, o = opcao(sessao.cenario), lista = porCenario(u), contas = APP.contasDe(o.valores), empresa = u.tipo === 'empresa';
+    var r = u.r, o = opcao(sessao.cenario), lista = porCenario(u), contas = APP.contasDe(o.valores, o.ref), empresa = u.tipo === 'empresa';
     return function (N, H) {
       var D = r.dif, chave = empresa ? 'resultadoLiquido' : 'liquido';
       var caps = ['Resumo do impacto', 'Os meus dados e o resultado', 'As medidas do cenário escolhido', 'O impacto em cada cenário', 'Pressupostos, parâmetros e fontes'];
@@ -394,7 +398,7 @@
         (g ? N.g(2, 'De onde vem a diferença (€ por ano)', g, 'cálculos MyOE2027. Cada medida mostra o seu efeito sozinha, face à proposta do Governo.') : '');
       var ids = Object.keys(o.valores), porId = {}; (r.efeitos || []).forEach(function (e) { porId[e.id] = e.efeito; });
       var linhasSaldo = {}; contas.linhas.forEach(function (l) { linhasSaldo[l.id] = l; });
-      var c3 = '<p>Cenário: <b>' + esc(o.nome) + '</b>. ' + (ids.length ? ids.length + ' medida' + (ids.length > 1 ? 's' : '') + ' além da proposta do Governo.' : 'Sem medidas além da proposta do Governo.') + '</p>' +
+      var c3 = '<p>Cenário: <b>' + esc(o.nome) + '</b>. ' + (ids.length ? ids.length + ' medida' + (ids.length > 1 ? 's' : '') + ' além da proposta do Governo.' : 'Sem medidas além da proposta do Governo.') + (o.nota ? ' ' + esc(o.nota) : '') + '</p>' +
         (ids.length ? N.q(3, 'Medidas do cenário e efeito no meu caso', H.tabela(['Medida', 'Escolha', 'No meu caso', empresa ? 'Efeito no resultado (€)' : 'Efeito no rendimento (€)', 'Efeito no saldo do Estado (M€)'],
           ids.map(function (id) { var ls = linhasSaldo[id]; return [esc(nomeMedida(id)), esc(valorMedida(id, o.valores[id])), classeMedida(r, id) + (ls && ls.ignorada ? ' (ignorada: incompatível)' : ''), porId[id] !== undefined ? difEur(porId[id]) : '—', ls ? (ls.ignorada ? '—' : mEur(ls.dS, true)) : '—']; }), ['', 'n', '', 'n', 'n']),
           'catálogo de medidas MyOE2027 (cada medida tem fonte e método na página Fontes); cálculos MyOE2027.') : '') +

@@ -22,7 +22,7 @@
   var REF = {
     ano: 2027,
     documento: 'Proposta de Lei do Orçamento do Estado para 2027 (n.º 110/XVII/2.ª)',
-    estado: 'Proposta do Governo entregue na Assembleia da República a 8 de outubro de 2026. Ainda não é lei: a votação final global está prevista para 24 de novembro de 2026.',
+    estado: 'Proposta do Governo entregue na Assembleia da República a 8 de outubro de 2026. Aprovada com alterações em votação final global a 24 de novembro de 2026; os totais da versão aprovada estão na análise «Proposta e aprovado».',
     estadoFonte: ['F_CFP_REL', 'F_ED_CFP'],
     otica: 'Administrações Públicas, contas nacionais, sem PRR (Quadro 3.1 do Relatório)',
     oticaNota: 'Conta das Administrações Públicas em contabilidade nacional (Quadro 3.1 do Relatório do OE 2027). Em 2027 já não há despesa nem receita do PRR. A execução mensal da Entidade Orçamental está noutra ótica (contabilidade pública, caixa).',

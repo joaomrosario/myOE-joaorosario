@@ -365,6 +365,215 @@
       url: 'https://seg-social.pt/documents/10152/14965/1009+Trabalhador+independente+-+novo+regime+-+Perguntas+Frequentes/9b8e7299-98c0-4d5b-9556-2e650604b72a',
       publicacao: '2023-06-02', consulta: '2026-10-31', tipo: 'oficial',
       notas: 'Taxa de 21,4% (25,2% para empresários em nome individual); rendimento relevante de 70% das prestações de serviços e 20% das vendas de bens; contribuição mínima de 20 € por mês; base limitada a 12 × IAS por mês.'
+    },
+
+    /* ---------- Orçamento aprovado em votação final global (24 nov. 2026) ---------- */
+    F_AP_CM: {
+      titulo: 'OE2027: Governo prevê défice de 0,2% do PIB com impacto das alterações aprovadas',
+      entidade: 'Correio da Manhã / Lusa',
+      url: 'https://www.cmjornal.pt/politica/detalhe/oe2027-governo-preve-defice-de-0-2-do-pib-com-impacto-das-alteracoes-aprovadas',
+      publicacao: '2026-11-24', consulta: '2026-12-02', tipo: 'oficial-indireto',
+      notas: 'Quadro revisto enviado pelo Ministério das Finanças ao Parlamento: receita de 143 356 para 142 656 M€ (41,9% do PIB), despesa de 143 081 para 143 181 M€ (42% do PIB), saldo de +275 M€ (0,1%) para −525 M€ (−0,2%); ISP 3 296 M€ (−8,7%); IVA 200 M€ abaixo da proposta.'
+    },
+    F_AP_FORBES: {
+      titulo: 'OE2027: votação final global confirma aprovação. Bruxelas alerta para aumento da despesa acima do recomendado',
+      entidade: 'Forbes Portugal',
+      url: 'https://www.forbespt.com/oe2027-votacao-final-global-confirma-aprovacao-bruxelas-alerta-para-aumento-da-despesa-acima-do-recomendado/',
+      publicacao: '2026-11-24', consulta: '2026-12-02', tipo: 'oficial-indireto',
+      notas: 'Votação: a favor PSD e CDS-PP; abstenção PS e JPP; contra Chega, IL, Livre, PCP, BE e PAN. Impacto de 800 M€ segundo o Ministro das Finanças. Comissão Europeia: proposta conforme ao Pacto, com risco de exceder o crescimento máximo recomendado da despesa líquida.'
+    },
+    F_AP_ECO: {
+      titulo: 'Orçamento do Estado para 2027 aprovado em votação final graças à abstenção do PS',
+      entidade: 'ECO',
+      url: 'https://eco.sapo.pt/2026/11/24/orcamento-do-estado-para-2027-aprovado-em-votacao-final-gracas-a-abstencao-do-ps/',
+      publicacao: '2026-11-24', consulta: '2026-12-02', tipo: 'oficial-indireto',
+      notas: 'Receita fiscal revista: 69 972 M€ (+3,2% face a 2026; antes +4,2%). ISP 3 296 M€ (−8,7%). IVA 30 083 M€ (+4,6%; antes +5,5%).'
+    },
+    F_AP_JE_ISP: {
+      titulo: 'Receita do ISP baixa 500 milhões de euros após travão da oposição',
+      entidade: 'Jornal Económico / Lusa',
+      url: 'https://jornaleconomico.sapo.pt/noticias/receita-do-isp-baixa-500-milhoes-de-euros-apos-travao-da-oposicao/',
+      publicacao: '2026-11-24', consulta: '2026-12-02', tipo: 'oficial-indireto',
+      notas: 'Proposta do PS: as taxas máximas do ISP em 2027 ficam nas que vigorarem a 31 de dezembro de 2026; subir exige lei do Parlamento. Previsão de 3 796 M€ (+5,2%) revista para 3 296 M€ (−8,7%). IRS, IRC, ISV, IUC, tabaco e selo iguais à proposta; IVA −0,7%.'
+    },
+    F_AP_ED: {
+      titulo: 'PS viabiliza, Chega contraria e Governo faz novas contas: Orçamento do Estado aprovado com 343 alterações e previsão de défice',
+      entidade: 'Executive Digest',
+      url: 'https://executivedigest.sapo.pt/ps-viabiliza-chega-contraria-e-governo-faz-novas-contas-orcamento-do-estado-aprovado-com-343-alteracoes-e-previsao-de-defice/',
+      publicacao: '2026-11-24', consulta: '2026-12-02', tipo: 'imprensa',
+      notas: '343 propostas aprovadas (273 da oposição) em quase 2 900: PS 108, PSD e CDS-PP 70, Chega 57, BE 33, PCP 26, Livre 21, PAN 12, JPP 11, IL 5. Receita −700 M€ (ISP −500, IVA −200), despesa +100 M€.'
+    },
+    F_AP_RTP: {
+      titulo: 'Proposta de Orçamento do Estado para 2027 aprovada em votação final global',
+      entidade: 'RTP',
+      url: 'https://www.rtp.pt/noticias/economia/orcamento-do-estado-para-2027-submetido-a-votacao-final-global-no-parlamento_e1781227',
+      publicacao: '2026-11-24', consulta: '2026-12-02', tipo: 'imprensa',
+      notas: 'Margem orçamental antes das alterações de cerca de 200 M€. O PS contesta a atribuição do impacto ao ISP. Reforço de 110 M€ para o INEM; suplementos da PSP e GNR; IRS reduzido para pensionistas emigrantes que regressem.'
+    },
+    F_AP_NEG: {
+      titulo: 'As principais alterações do OE 2027 que vai a votação final',
+      entidade: 'Jornal de Negócios',
+      url: 'https://www.jornaldenegocios.pt/economia/financas-publicas/orcamento-do-estado/detalhe/as-principais-alteracoes-do-oe-2027-que-vai-a-votacao-final',
+      publicacao: '2026-11-23', consulta: '2026-12-02', tipo: 'imprensa',
+      notas: 'Lista de alterações aprovadas por tema e proponente. Rejeitadas as normas do Governo sobre alterações orçamentais no capítulo 60 e na dotação centralizada das Finanças.'
+    },
+    F_AP_NEG2: {
+      titulo: 'IVA zero no cabaz alimentar aprovado por PS e Chega. Benefícios em IRS para "renda moderada" revogados',
+      entidade: 'Jornal de Negócios',
+      url: 'https://www.jornaldenegocios.pt/economia/financas-publicas/orcamento-do-estado/detalhe/impostos-e-habitacao-marcam-segundo-dia-de-debate-e-votacao-do-oe-na-especialidade',
+      publicacao: '2026-11-19', consulta: '2026-12-02', tipo: 'imprensa',
+      notas: 'Chumbada a descida das taxas do ISP (equivalente a IVA de 13%) e a suspensão da descida do IRC proposta pelo PS. Aprovado o prolongamento dos limites máximos do ISP até 31 de dezembro de 2027.'
+    },
+    F_AP_OBS: {
+      titulo: 'IVA zero nos alimentos, subidas no ISP na AR, isenção nas mais-valias: PS já transformou o Orçamento para 2027 com ajuda do Chega',
+      entidade: 'Observador',
+      url: 'https://observador.pt/especiais/iva-zero-nos-alimentos-subidas-no-isp-na-ar-isencao-nas-mais-valias-ps-ja-transformou-o-orcamento-para-2027-com-ajuda-do-chega/',
+      publicacao: '2026-11-20', consulta: '2026-12-02', tipo: 'imprensa',
+      notas: 'Votações de 19 de novembro: 105 alterações aprovadas. Freguesias +44 M€; bombeiros ≈ +3,5 M€.'
+    },
+    F_AP_OBS_IVA: {
+      titulo: 'Fraude nos combustíveis. Alteração ao IVA que ia dar mais 300 milhões de receita em 2027 suspensa até ao aval de Bruxelas',
+      entidade: 'Observador',
+      url: 'https://observador.pt/2026/11/25/fraude-nos-combustiveis-alteracao-ao-iva-que-ia-dar-mais-300-milhoes-de-receita-em-2027-suspenso-ate-ao-aval-de-bruxelas/',
+      publicacao: '2026-11-25', consulta: '2026-12-02', tipo: 'imprensa',
+      notas: 'A nova regra do IVA nos combustíveis só entra em vigor depois de autorização do Conselho da UE. O Governo manteve os 300 M€ nas contas. A quebra de 200 M€ no IVA é atribuída ao IVA zero no cabaz.'
+    },
+    F_AP_EURONEWS: {
+      titulo: 'Há um novo OE2027? Principais alterações aprovadas mexem na habitação, pensões, alimentação e propinas',
+      entidade: 'Euronews',
+      url: 'https://pt.euronews.com/2026/11/24/ha-um-novo-oe2027-principais-alteracoes-aprovadas-mexem-na-habitacao-pensoes-alimentacao-e',
+      publicacao: '2026-11-24', consulta: '2026-12-02', tipo: 'imprensa',
+      notas: '343 alterações aprovadas em 2 864 apresentadas. Propinas de 2027/2028 com teto igual aos valores de 2026/2027.'
+    },
+    F_AP_DN: {
+      titulo: 'OE2027. Proposta aprovada esta terça-feira em votação final global após várias alterações à revelia do Governo',
+      entidade: 'Diário de Notícias',
+      url: 'https://www.dn.pt/pol%C3%ADtica/oe2027-proposta-aprovada-esta-tera-feira-em-votao-final-global-aps-vrias-alteraes-revelia-do-governo',
+      publicacao: '2026-11-24', consulta: '2026-12-02', tipo: 'imprensa',
+      notas: 'Limites ao acesso do Governo ao saldo dos ativos financeiros; bónus de pensões convertido em atualização permanente; INEM +110 M€; vistos gold em investigação de 500 mil para 250 mil euros.'
+    },
+    F_AP_VISAO: {
+      titulo: 'OE2027: Governo diz que alterações de 800 milhões levam contas a défice',
+      entidade: 'Visão / Lusa',
+      url: 'https://visao.pt/atualidade/economia/2026-11-24-oe2027-governo-diz-que-alteracoes-de-800-milhoes-levam-contas-a-defice/',
+      publicacao: '2026-11-24', consulta: '2026-12-02', tipo: 'oficial-indireto',
+      notas: 'O Governo entregou 138 normas; o Parlamento acrescentou 220, 130 do PS ou do Chega (Secretário de Estado do Orçamento).'
+    },
+
+    /* ---------- Depois da votação: redação final, decreto e execução (consulta a 11 dez. 2026) ---------- */
+    F_AP_DAR_ECO: {
+      titulo: 'Decreto do OE2027 publicado no Diário da Assembleia da República',
+      entidade: 'ECO / Lusa',
+      url: 'https://eco.sapo.pt/2026/12/11/decreto-do-oe2027-publicado-no-diario-da-assembleia-da-republica/',
+      publicacao: '2026-12-11', consulta: '2026-12-11', tipo: 'imprensa',
+      notas: 'Redação final aprovada a 10 de dezembro na comissão de Orçamento e Finanças; prazo de reclamações reduzido de três dias para um (requerimento do PSD, aprovado por unanimidade); envio para Belém na terça-feira. O Chega viabilizou a redação final com uma declaração anexa à ata, sem força vinculativa; o artigo 106.º (IVA zero) manteve a formulação aprovada.'
+    },
+    F_AP_DAR_OBS: {
+      titulo: 'OE27. Decreto publicado no Diário da Assembleia da República',
+      entidade: 'Observador / Lusa',
+      url: 'https://observador.pt/2026/12/11/oe2027-decreto-publicado-no-diario-da-assembleia-da-republica/',
+      publicacao: '2026-12-11', consulta: '2026-12-11', tipo: 'imprensa',
+      notas: 'Decreto assinado pelo Presidente da Assembleia. A redação final harmoniza as normas aprovadas na especialidade, corrige gralhas e faz revisão linguística. O Presidente da República tem 20 dias a contar da receção para promulgar ou vetar, ou 8 dias para pedir a fiscalização preventiva; entrada em vigor a 1 de janeiro de 2027.'
+    },
+    F_AP_DN_RF: {
+      titulo: 'Chega faz última tentativa para inscrever IVA Zero no OE2027 antes do envio para Belém',
+      entidade: 'Diário de Notícias',
+      url: 'https://www.dn.pt/pol%C3%ADtica/chega-quer-colocar-iva-zero-num-artigo-autnomo-e-mudar-redao-final-do-oramento-do-estado',
+      publicacao: '2026-12-08', consulta: '2026-12-11', tipo: 'imprensa',
+      notas: 'Requerimento do Chega para passar o IVA zero para um artigo autónomo na redação final. A redação final tem de ser fixada sem votos contra. Prazos do Presidente: 20 dias para promulgar ou vetar, 8 dias para pedir fiscalização preventiva; o Tribunal Constitucional tem, em regra, 25 dias.'
+    },
+    F_AP_DN_CHEGA: {
+      titulo: 'Chega apresenta projeto de lei para aplicar IVA zero ao mesmo cabaz alimentar de 2023',
+      entidade: 'Diário de Notícias / Lusa',
+      url: 'https://www.dn.pt/pol%C3%ADtica/chega-apresenta-projeto-de-lei-para-aplicar-iva-zero-ao-mesmo-cabaz-alimentar-de-2023',
+      publicacao: '2026-11-27', consulta: '2026-12-11', tipo: 'imprensa',
+      notas: 'Projeto de lei do Chega com a lista de 2023, para vigorar de 1 de janeiro a 31 de março de 2027. O primeiro-ministro disse a 25 de novembro, na RTP, que o Governo não vai implementar o IVA zero, que considera interferência na esfera executiva e meras recomendações. O PS remete para a lista de 44 bens de 2023.'
+    },
+    F_AP_CJ_GOV: {
+      titulo: 'Governo recusa aplicar medidas do PS e Chega no OE2027',
+      entidade: 'ComparaJá (resumo de imprensa)',
+      url: 'https://www.comparaja.pt/financas-pessoais/noticias/governo-recusa-aplicar-medidas-do-ps-e-chega-no-oe2027',
+      publicacao: '2026-12-04', consulta: '2026-12-11', tipo: 'imprensa',
+      notas: 'O Governo não vai definir o cabaz do IVA zero nem concretizar a revogação da taxa de 10% para as rendas moderadas; entende que nem todas as normas que mandam o Executivo agir são vinculativas. Sem intenção, nesta fase, de recorrer ao Tribunal Constitucional. Debate de urgência pedido pelo Chega a 3 de dezembro; projetos do BE e do JPP para definir a lista. Página de um comparador comercial que resume notícias (cita o ECO).'
+    },
+    F_AP_FORBES_ESP: {
+      titulo: 'OE2027: O que foi votado e aprovado na especialidade',
+      entidade: 'Forbes Portugal',
+      url: 'https://www.forbespt.com/oe2027-o-que-foi-votado-e-aprovado-na-especialidade/',
+      publicacao: '2026-11-19', consulta: '2026-12-11', tipo: 'imprensa',
+      notas: 'Chave Sénior e habitação pública para profissionais essenciais (Chega), aprovados com a mudança de voto do PSD; dedução dos bilhetes de cinema (PS); englobamento dos ganhos de jogos online (Livre). O ministro da Presidência disse que o pacote do PS podia levar o défice a 0,3% do PIB.'
+    },
+    F_AP_SIMULA: {
+      titulo: 'Orçamento de 2027 aprovado: o que muda no IRS e nas famílias',
+      entidade: 'Simula.pt',
+      url: 'https://simula.pt/noticias/orcamento-2027-aprovado-votacao-final/',
+      publicacao: '2026-11-25', consulta: '2026-12-11', tipo: 'imprensa',
+      notas: 'Leitura das propostas de alteração aprovadas (Proposta de Lei n.º 110/XVII/2.ª): despesas de educação com serviços de ama; IVA zero (proposta 2090C); Chave Sénior (564C); conversão do suplemento de pensões em atualização (1960C). Entrada em vigor a 1 de janeiro de 2027. Anterior à redação final.'
+    },
+
+    /* ---------- Despesa por residente (consulta a 12 dez. 2026) ---------- */
+    F_POP_ECO: {
+      titulo: 'Mais residentes, menos PIB per capita. Portugal cai no ranking europeu',
+      entidade: 'ECO (dados do INE)',
+      url: 'https://eco.sapo.pt/2026/06/23/mais-residentes-menos-pib-per-capita-portugal-cai-no-ranking-europeu/',
+      publicacao: '2026-06-23', consulta: '2026-12-12', tipo: 'oficial-indireto',
+      notas: 'INE: 11 424 031 residentes a 31 de dezembro de 2025; série revista desde 2021 com dados administrativos da AIMA.'
+    },
+    F_POP_PORDATA: {
+      titulo: 'População residente, média anual: total e por sexo',
+      entidade: 'PORDATA (INE)',
+      url: 'https://www.pordata.pt/en/portugal/annual+average+resident+population+total+and+by+sex-6',
+      publicacao: '2026-08-05', consulta: '2026-12-12', tipo: 'oficial-indireto',
+      notas: 'Milhares: 2015 10 381,8 … 2024 11 295,8; 2025 11 405,6. 2021–2024 revistos pelo INE a 22 de junho de 2026.'
+    },
+    F_IRS_GOV: {
+      titulo: 'Campanha de IRS: mais de 6 milhões de declarações entregues',
+      entidade: 'Governo de Portugal',
+      url: 'https://portugal.gov.pt/gc25/comunicacao/comunicados/campanha-de-irs-mais-de-6-milhoes-de-declaracoes-entregues',
+      publicacao: '2025-07-03', consulta: '2026-12-12', tipo: 'oficial',
+      notas: 'Cerca de 6,3 milhões de declarações de IRS entregues até 30 de junho de 2025 (rendimentos de 2024).'
+    },
+    F_OAR27: {
+      titulo: 'Orçamento da Assembleia da República 2027 (proposta)',
+      entidade: 'Assembleia da República',
+      url: 'https://www.parlamento.pt/GestaoAR/Documents/oar/PropostaOrcamentoAR2027.pdf',
+      publicacao: '2026', consulta: '2026-12-12', tipo: 'oficial',
+      notas: 'Despesa total 191 622 725 €; transferências do OE 191 097 225 € (+28,8%): 141 333 916 € para a Assembleia, 27 796 563 € para entidades autónomas e 21 966 746 € de subvenções aos partidos.'
+    },
+    F_OS_LUSA: {
+      titulo: 'OE2027: Parlamento e Constitucional com dotação maior, Presidência desce',
+      entidade: 'Rádio Comercial / Lusa',
+      url: 'https://radiocomercial.pt/noticia/oe2027-dotacao-do-parlamento-e-tribunal-constitucional-sobe-e-da-presidencia-desce',
+      publicacao: '2026-10-08', consulta: '2026-12-12', tipo: 'oficial-indireto',
+      notas: 'Assembleia da República 191,1 M€ (148,4 M€ em 2026, +28,8%); Presidência da República 22,19 M€ (22,39 M€ em 2026); Tribunal Constitucional 10,7 M€ (+2,2%).'
+    },
+    F_COFOG_PORDATA: {
+      titulo: 'Despesas das Administrações Públicas: total e por funções',
+      entidade: 'PORDATA (INE)',
+      url: 'https://www.pordata.pt/portugal/despesas+das+administracoes+publicas+total+e+por+funcoes-3699',
+      publicacao: '2026-03-30', consulta: '2026-12-12', tipo: 'oficial-indireto',
+      notas: 'Milhões de euros, 2015–2024 (2024 provisório), dez funções da COFOG. Total de 2024: 122 805,3 M€.'
+    },
+    F_COFOG_PORDATA_PIB: {
+      titulo: 'Despesas das Administrações Públicas em % do PIB: total e por funções',
+      entidade: 'PORDATA (INE)',
+      url: 'https://www.pordata.pt/portugal/despesas+das+administracoes+publicas+em+percentagem+do+pib+total+e+por+funcoes-3700',
+      publicacao: '2026-09-23', consulta: '2026-12-12', tipo: 'oficial-indireto',
+      notas: '% do PIB, 2015–2024 (2024 provisório). Total de 2024: 42,2%.'
+    },
+    F_COFOG_EUROSTAT: {
+      titulo: 'Government expenditure by function – COFOG (Statistics Explained)',
+      entidade: 'Eurostat',
+      url: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_expenditure_by_function_%E2%80%93_COFOG',
+      publicacao: '2026-08-20', consulta: '2026-12-12', tipo: 'oficial',
+      notas: 'UE, 2024: despesa total 49,1% do PIB (8 855 mil M€); proteção social 19,6%, saúde 7,4%, serviços gerais 6,1%, assuntos económicos 5,3%, educação 4,8%, segurança 1,7%, defesa 1,5%, cultura 1,2%, ambiente 0,8%, habitação 0,7%.'
+    },
+    F_POP_EUROSTAT: {
+      titulo: 'EU population increases for the 4th consecutive year',
+      entidade: 'Eurostat',
+      url: 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250711-1',
+      publicacao: '2025-07-11', consulta: '2026-12-12', tipo: 'oficial',
+      notas: 'População da UE a 1 de janeiro de 2025: 450,4 milhões (+1 070 702 face a 2024).'
     }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = FONTES;
