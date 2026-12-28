@@ -53,7 +53,7 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
     for (const v of ['143356M€', '142656M€', '143081M€', '143181M€', '+275M€', '−525M€', '−800M€']) verdade(t.includes(v), 'valor na capa: ' + v);
     verdade(t.includes('Promulgadoa23dez.2026'), 'capa: situação do Orçamento');
     verdade(t.includes('afavorPSDeCDS-PP') && t.includes('abstençãoPSeJPP'), 'votação final global');
-    verdade(t.length < 900, 'pouca informação: ' + t.length + ' caracteres');
+    verdade(t.length < 1050, 'pouca informação: ' + t.length + ' caracteres');
     verdade((await page.evaluate(() => location.hash)) === '', 'sem âncora na capa');
     await page.screenshot({ path: path.join(SAIDA, 'capa.png') });
     await page.evaluate(() => window.MF_APP.mostrarCapa(true));
@@ -63,6 +63,24 @@ const semEsp = t => t.replace(/[\s  ]/g, '');
     await page.keyboard.press('Enter');
     verdade((await page.evaluate(() => window.MF_APP.estado().etapa)) === 0 && await page.isVisible('#etapa0'), 'Abrir o simulador → Início do simulador');
     verdade(semEsp(await page.textContent('#iniAprovado')).includes('−525M€'), 'Início do simulador mostra o Orçamento aprovado');
+  });
+
+  await teste('Capa: faixa da infografia com os valores por residente, ligação e regresso', async () => {
+    const pi = await ctx.newPage();
+    pi.on('pageerror', e => erros.push('infografia pageerror: ' + e.message));
+    await pi.goto(URL_APP); await pi.waitForSelector('#capa:not([hidden])');
+    const t = semEsp(await pi.textContent('#capaInfo'));
+    verdade(t.includes('10872€') && t.includes('19684€'), 'valores por residente: ' + t);
+    const h = await pi.getAttribute('#capaInfo', 'href');
+    if (h === 'infografia/') {
+      await pi.goto(new URL('infografia/' + (/^https?:/.test(URL_APP) ? '' : 'index.html'), pi.url()).href);
+      const cab = semEsp(await pi.textContent('.capa .ue'));
+      verdade(cab.includes('19684€') && (await pi.locator('#waffle i').count()) === 100, 'infografia desenhada com os mesmos valores');
+      const soma = await pi.$$eval('#fatiaL b', bs => bs.reduce((a, b) => a + Number(b.textContent.replace(/[^\d]/g, '')), 0));
+      verdade(Math.abs(soma - 10872) <= 4, 'a legenda soma o total: ' + soma);
+      verdade((await pi.getAttribute('.volta', 'href')) === '../', 'ligação de regresso');
+    } else verdade(h === 'https://myoe.joaorosario.pt/infografia/', 'ficheiro único: ligação ao site');
+    await pi.close();
   });
 
   await teste('Análise: capa → análise com os números do quadro revisto, sem barra de etapas, e regresso ao simulador', async () => {

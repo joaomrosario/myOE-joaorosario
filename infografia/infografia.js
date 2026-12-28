@@ -16,7 +16,7 @@ const pc=id=>M24[id]*1e6/(POP24*1e3), ue=id=>UE_PC*PIB[id][1]/UE_PIB;
 /* Capa: fatia */
 const share=FN.map(f=>({f,v:M24[f[0]]/TOT24}));
 document.getElementById('fatiaB').innerHTML=share.map(s=>`<span data-w="${(s.v*100).toFixed(2)}" style="background:var(${s.f[2]})${s.f[2]==='--c8'?';opacity:'+(s.f[0]==='cul'?1:s.f[0]==='amb'?.75:.5):''}" title="${esc(s.f[1])}"></span>`).join('');
-document.getElementById('fatiaL').innerHTML=share.slice(0,6).map(s=>`<div><span><i style="background:var(${s.f[2]})"></i>${esc(s.f[1])}</span><b class="num">${eur(pc(s.f[0]))}</b></div>`).join('')+`<div><span><i style="background:var(--c8)"></i>Outras (cultura, ambiente, habitação)</span><b class="num">${eur(pc('cul')+pc('amb')+pc('hab'))}</b></div>`;
+document.getElementById('fatiaL').innerHTML=share.slice(0,7).map(s=>`<div><span><i style="background:var(${s.f[2]})"></i>${esc(s.f[1])}</span><b class="num">${eur(pc(s.f[0]))}</b></div>`).join('')+`<div><span><i style="background:var(--c8)"></i>Outras (cultura, ambiente, habitação)</span><b class="num">${eur(pc('cul')+pc('amb')+pc('hab'))}</b></div>`;
 
 /* Quadrícula: maiores restos */
 const raw=share.map(s=>s.v*100),base=raw.map(Math.floor);let falta=100-base.reduce((a,b)=>a+b,0);

@@ -1529,3 +1529,14 @@ body.em-analise .etapas { display: none; }
   .pc-bar { grid-template-columns: minmax(0, 1fr) 4.4rem; } .pc-bar-t { grid-column: 1 / -1; grid-row: 2; }
   .pc-cf { grid-template-columns: minmax(0, 1fr) 4.4rem; } .pc-cf-b { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* v18: faixa da infografia na capa */
+.capa-info { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 28px; box-sizing: border-box; width: calc(100% - 80px); max-width: 1200px; margin: 8px auto 28px; padding: 18px 24px; border-radius: var(--r); background: #082f4f; color: #fff; text-decoration: none; }
+.capa-info-v { font-family: var(--f-serif); font-weight: 500; font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1; white-space: nowrap; }
+.capa-info-t { display: grid; gap: 2px; font-size: .9rem; }
+.capa-info-t strong { font-size: 1.05rem; font-weight: 600; }
+.capa-info-ir { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.capa-info:hover .capa-info-ir { text-decoration: underline; text-underline-offset: 3px; }
+.capa-info:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 900px) { .capa-info { width: calc(100% - 32px); } }
+@media (max-width: 600px) { .capa-info { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; } }

@@ -337,3 +337,10 @@ Evolução visual e de experiência de utilização segundo a especificação UI
 | IAS de 2027 na etapa 7 | 555,39 € em 2027 e 537,13 € em 2026 (antes: 537,13 € nos dois anos). Marcado como provisório até sair a portaria. A dedução específica de 2027 passa a 4 743,03 €. |
 | Por conferir | Tabela de IRS, taxa de solidariedade e mínimo de existência de 2027 com o texto final da lei. |
 | Fontes | Cinco novas: Presidência da República, ECO, Idealista/Lusa, Notícias ao Minuto e Observador. |
+
+## 19. Adenda — versão 18 (28 de dezembro de 2026)
+
+| Pedido | Implementação |
+|---|---|
+| Acrescentar a infografia «Quanto custa o Estado a cada um» ao site e atualizar a página inicial | A infografia já estava em `infografia/`, com o mesmo conteúdo, mas só com uma ligação na análise. A capa passa a ter uma faixa com a despesa por residente de Portugal e da UE (calculada a partir de `data/per-capita-2027.js`) e ligação à infografia; a infografia ganha uma ligação de regresso e a Defesa na legenda do topo (faltava, e as parcelas não somavam o total). No ficheiro único, as ligações apontam para o site. |
+| Cálculos | Motor, cenários e etapa 7 inalterados. |

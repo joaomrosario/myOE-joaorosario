@@ -24,6 +24,9 @@ const embutirFontes = (css, f) => css.replace(/url\("([^"]+\.woff2)"\)/g, (_, u)
 html = html.replace('href="favicon.svg"', () => `href="data:image/svg+xml;base64,${fs.readFileSync(path.join(RAIZ, 'favicon.svg')).toString('base64')}"`);
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, f) => `<style>\n${embutirFontes(ler(f), f)}\n</style>`);
 
+/* A infografia é uma página à parte: no ficheiro único, as ligações apontam para o site */
+html = html.replace(/href="infografia\/"/g, 'href="https://myoe.joaorosario.pt/infografia/" target="_blank" rel="noopener"');
+
 /* Scripts embutidos, pela mesma ordem; "</script" dentro do código é neutralizado */
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, f) =>
   `<script>/* ${f} */\n${ler(f).replace(/<\/script/gi, '<\\/script')}\n</script>`);
