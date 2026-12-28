@@ -18,6 +18,7 @@ A aplicação abre numa capa com os números das duas versões: receitas, despes
 
 - **Ver a análise das duas versões** abre uma página com os números lado a lado, de onde vem a diferença de 800 M€ no saldo, as principais alterações aprovadas e rejeitadas, a votação final global, as leituras diferentes dos números (Governo, PS, Comissão Europeia) e as fontes. Ligação direta: myoe.joaorosario.pt/#analise.
 - **Abrir o simulador** leva à página de início do simulador.
+- **Ver a infografia** abre «Quanto custa o Estado a cada um», uma página animada com a despesa pública por residente. Ligação direta: myoe.joaorosario.pt/infografia/.
 
 No cabeçalho, «Proposta e aprovado» e «Simulador» alternam entre as duas partes; a marca leva de volta à capa.
 

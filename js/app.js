@@ -1787,6 +1787,10 @@
     const v = AP.votacao;
     $('capaVotos').textContent = `Votação final global: a favor ${listaPartidos(v.favor)}; abstenção ${listaPartidos(v.abstencao)}; contra ${listaPartidos(v.contra)}.`;
     if ($('capaEstado')) $('capaEstado').textContent = `${AP.situacaoCurta}. O Governo diz que não vai aplicar o IVA zero no cabaz, que conta −200 M€ no quadro revisto.`;
+    /* Faixa da infografia: mesmos valores por residente que a secção «Quanto custa a cada um» */
+    const porRes = v => fE(v.reduce((a, b) => a + b, 0));
+    $('capaInfoV').textContent = porRes(PC.cofogPorResidente(2024));
+    $('capaInfoD').textContent = `Despesa pública por residente em 2024. Na média da UE: ${porRes(PC.cofogUePorResidente())}.`;
   }
 
   function linhaFontes(ids) { return (ids || []).map(linkFonte).filter(Boolean).join(' · '); }
