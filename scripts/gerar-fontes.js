@@ -142,7 +142,7 @@ ${PAR.nota} Data de referência: ${PAR.dataReferencia}.
 
 A etapa 7 compara 2026 (regras em vigor) com 2027 (proposta e medidas do cenário escolhido). Os parâmetros marcados **2026 (em vigor)** são os que mudam de um ano para o outro; os restantes valem para os dois anos.
 
-**Estado legal:** proposta (Proposta de Lei do OE 2027, não aprovada) · aprovada (lei publicada) · em vigor. **Validação:** verificado (fonte primária) · fonte secundária · provisório (valor de 2027 ainda não publicado; usa o último conhecido) · pendente.
+**Estado legal:** proposta (Proposta de Lei do OE 2027; texto final não conferido) · aprovada (lei publicada) · em vigor · estimado (sem ato oficial que o fixe). **Validação:** verificado (fonte primária) · fonte secundária · provisório (valor de 2027 ainda não fixado oficialmente; usa a melhor estimativa publicada) · pendente.
 
 | Parâmetro | Valor | Unidade | Estado legal | Validação | Fonte | Notas |
 |---|---|---|---|---|---|---|
@@ -174,7 +174,7 @@ ${(() => {
 3. **Origem partidária.** Substituir os anúncios noticiados pelas propostas de alteração entregues na Assembleia da República na fase de especialidade, e só então marcar a origem como validada.
 4. **Pacotes partidários (etapas 5 e 6).** Os controlos de intervalo usam uma intensidade-padrão de ${'25%'} da amplitude, igual para todos. Substituir pelo valor de cada proposta quando os partidos o quantificarem.
 5. **Projeção plurianual.** O simulador cobre apenas 2027. Projeções para 2028 e seguintes exigiriam o Plano Orçamental-Estrutural de Médio Prazo e um modelo macroeconómico que não está aqui implementado.
-6. **Etapa 7.** IAS de 2027 (portaria prevista para dezembro de 2026): substituir o valor de 2026. Tabela de IRS: confirmar com a lei aprovada. Derrama municipal: limite de 1,5% por verificar e tabela por município em falta. Taxas de IRS das regiões autónomas e tabelas de retenção na fonte de 2027 em falta.
+6. **Etapa 7.** IAS de 2027: confirmar 555,39 € quando sair a portaria. Tabela de IRS e mínimo de existência: confirmar com o texto final da lei. Derrama municipal: limite de 1,5% por verificar e tabela por município em falta. Taxas de IRS das regiões autónomas e tabelas de retenção na fonte de 2027 em falta.
 `;
 fs.writeFileSync(path.join(RAIZ, 'docs', 'FONTES.md'), md);
 console.log('docs/FONTES.md gerado (' + md.length + ' caracteres).');

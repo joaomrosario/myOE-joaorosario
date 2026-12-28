@@ -561,6 +561,42 @@
       publicacao: '2026-09-23', consulta: '2026-12-12', tipo: 'oficial-indireto',
       notas: '% do PIB, 2015–2024 (2024 provisório). Total de 2024: 42,2%.'
     },
+    /* ---------- Promulgação e IAS de 2027 (consulta a 28 dez. 2026) ---------- */
+    F_AP_PR: {
+      titulo: 'Presidente da República promulga Lei do Orçamento do Estado para 2027 e requer a fiscalização sucessiva de normas ao Tribunal Constitucional',
+      entidade: 'Presidência da República',
+      url: 'https://www.presidencia.pt/atualidade/toda-a-atualidade/2026/12/presidente-da-republica-promulga-lei-do-orcamento-do-estado-para-2027-e-requer-a-fiscalizacao-sucessiva-de-normas-ao-tribunal-constitucional/',
+      publicacao: '2026-12-23', consulta: '2026-12-28', tipo: 'oficial',
+      notas: 'Promulgação e anúncio do pedido de fiscalização sucessiva do artigo 106.º, n.º 1 (IVA zero e rendas moderadas), do artigo 10.º, n.ºs 34 a 36, do Código do IRS na redação do artigo 92.º (mais-valias da habitação) e do artigo 342.º, n.º 1 (touradas na RTP).'
+    },
+    F_AP_PROM_ECO: {
+      titulo: 'Seguro promulga Orçamento, mas vai enviar IVA zero, mais-valias e touradas para o Constitucional',
+      entidade: 'ECO',
+      url: 'https://eco.sapo.pt/2026/12/23/seguro-promulga-orcamento-para-2027-mas-leva-normas-ao-constitucional/',
+      publicacao: '2026-12-23', consulta: '2026-12-28', tipo: 'imprensa',
+      notas: 'O decreto chegou a Belém a 15 de dezembro. O pedido ao Tribunal Constitucional só pode ser formalizado depois da publicação em Diário da República.'
+    },
+    F_AP_PROM_IDEAL: {
+      titulo: 'OE2027 promulgado – mas PR pede fiscalização das mais-valias imobiliárias',
+      entidade: 'Idealista / Lusa',
+      url: 'https://www.idealista.pt/news/imobiliario/habitacao/2026/12/23/79747-oe2027-promulgado-mas-pr-pede-fiscalizacao-das-mais-valias-imobiliarias',
+      publicacao: '2026-12-23', consulta: '2026-12-28', tipo: 'imprensa',
+      notas: 'Confirma a chegada do decreto a Belém a 15 de dezembro.'
+    },
+    F_AP_PROM_NAM: {
+      titulo: 'Após o Orçamento do Estado para 2027 promulgado, o que se segue? Entenda',
+      entidade: 'Notícias ao Minuto',
+      url: 'https://www.noticiasaominuto.com/politica/3104725/apos-o-orcamento-do-estado-para-2027-promulgado-o-que-se-segue-entenda',
+      publicacao: '2026-12-24', consulta: '2026-12-28', tipo: 'imprensa',
+      notas: 'Passos seguintes: referenda, publicação e entrada em vigor a 1 de janeiro de 2027. A fiscalização sucessiva não impede a entrada em vigor e o Tribunal Constitucional não tem prazo fixo.'
+    },
+    F_IAS_2027: {
+      titulo: 'Maior parte das pensões vai mesmo subir 3,4% em janeiro',
+      entidade: 'Observador',
+      url: 'https://observador.pt/2026/12/14/maior-parte-das-pensoes-de-reforma-vai-mesmo-subir-34-em-janeiro/',
+      publicacao: '2026-12-14', consulta: '2026-12-28', tipo: 'imprensa',
+      notas: 'IAS de 2027 calculado pelo Observador com a inflação definitiva de novembro do INE: 555,39 € (+18,26 €; +3,4%). Falta a portaria que fixa o valor; não a encontrámos à data da consulta.'
+    },
     F_COFOG_EUROSTAT: {
       titulo: 'Government expenditure by function – COFOG (Statistics Explained)',
       entidade: 'Eurostat',

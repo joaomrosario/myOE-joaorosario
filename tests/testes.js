@@ -479,6 +479,13 @@
     igual(IMP.tabela(89995, e) / 89995 * 100, 34.658, 'taxa média 8.º', 0.001);
     igual(IMP.solidariedade(300000, PAR.irsSolidariedade.v), 160005 * 0.025 + 50000 * 0.05, 'solidariedade', 1e-6);
   });
+  teste('Etapa 7 · IAS: 537,13 € em 2026 e 555,39 € em 2027, com a dedução específica de cada ano', function () {
+    var R = IMP.regras(PAR, {});
+    igual(R.A.ias, 537.13, '2026'); igual(R.P.ias, 555.39, '2027'); igual(R.B.ias, 555.39, 'cenário');
+    igual(R.A.dedEspecifica, 4587.09, 'dedução 2026', 0.005); igual(R.B.dedEspecifica, 4743.03, 'dedução 2027', 0.005);
+    var t = pessoa('conta_outrem', com(BASE_T, { mensal: 2000 }));
+    igual(t.B.coletavel, 28000 - 8.54 * 555.39, 'coletável de 2027', 1e-6); igual(t.A.coletavel, 28000 - 8.54 * 537.13, 'coletável de 2026', 1e-6);
+  });
   teste('Etapa 7 · mínimo de existência: contínuo nos limites e nunca negativo', function () {
     var R = IMP.regras(PAR, {}).A, de = 4587.09;
     var L = R.minimoRef - R.despesasGeraisLimite / (R.escaloes[0].taxa / 100 * 3.6) + R.escaloes[0].ate / 3.6;

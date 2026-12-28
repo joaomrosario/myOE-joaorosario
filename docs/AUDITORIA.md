@@ -328,3 +328,12 @@ Evolução visual e de experiência de utilização segundo a especificação UI
 | Análise per capita da despesa por área de atuação do Governo e da Assembleia da República (opção escolhida: programas do OE + COFOG) | Secção «Quanto custa a cada um» na análise, com dados em `data/per-capita-2027.js`: programas do OE 2027 por residente ou por agregado que entrega IRS (seletor), com juros à parte e transferências assinaladas; Assembleia da República, Presidência e Tribunal Constitucional; COFOG de Portugal contra a média da UE em 2024 (€ por residente e % do PIB); evolução 2015–2024 por função (€ correntes por residente e % do PIB); «talão» que reparte um montante pelas funções, sem guardar o valor. |
 | Fontes | Nove novas: INE/ECO e PORDATA (população), Governo (declarações de IRS), orçamento da Assembleia da República 2027, Lusa (dotações dos órgãos de soberania), PORDATA (COFOG em M€ e % do PIB), Eurostat (COFOG da UE e população). |
 | Cálculos | Motor, cenários e etapa 7 inalterados. Testes do motor 85/85 (2 novos); testes de interface com verificações novas da secção. |
+
+## 18. Adenda — versão 17 (28 de dezembro de 2026)
+
+| Pedido | Implementação |
+|---|---|
+| Atualizar o site com a promulgação | Situação, capa, cabeçalho, cronologia «Da votação à lei», «Aprovado não quer dizer aplicado» e limitações: promulgação a 23 dez. e fiscalização sucessiva de três normas. A publicação em Diário da República não foi encontrada e fica como passo previsto. Os totais não mudam. |
+| IAS de 2027 na etapa 7 | 555,39 € em 2027 e 537,13 € em 2026 (antes: 537,13 € nos dois anos). Marcado como provisório até sair a portaria. A dedução específica de 2027 passa a 4 743,03 €. |
+| Por conferir | Tabela de IRS, taxa de solidariedade e mínimo de existência de 2027 com o texto final da lei. |
+| Fontes | Cinco novas: Presidência da República, ECO, Idealista/Lusa, Notícias ao Minuto e Observador. |

@@ -7,7 +7,7 @@
  *   P — 2027, proposta do Governo sem alterações, rendimento bruto de 2027 (passo intermédio);
  *   B — 2027, proposta com as medidas do cenário escolhido pelo utilizador.
  * Impacto = B − A, sem arredondamentos (só a apresentação arredonda). Decomposição exata:
- *   B − A = (variação do rendimento bruto) + (proposta do Governo para 2027) + (medidas do cenário).
+ *   B − A = (variação do rendimento bruto) + (regras de 2027: proposta do Governo e IAS) + (medidas do cenário).
  * Os parâmetros de 2026 que diferem de 2027 estão em P.vigor2026; os restantes são iguais nos dois anos.
  *
  * Valores desconhecidos nunca viram zero: um indicador que não se pode calcular é
@@ -39,8 +39,8 @@
       solidariedade: clone(p('irsSolidariedade').v),
       minimoRef: p('irsMinimoReferencia').v,
       minimoCoef: clone(P.irsMinimoCoef.v),
-      ias: P.ias.v,
-      dedEspecifica: P.irsDeducaoEspecificaIAS.v * P.ias.v,
+      ias: p('ias').v,
+      dedEspecifica: P.irsDeducaoEspecificaIAS.v * p('ias').v,
       dependente: clone(P.irsDependente.v),
       despesasGeraisLimite: P.irsDespesasGeraisLimite.v,
       coefSimplificado: clone(P.irsSimplificadoCoef.v),
