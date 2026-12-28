@@ -39,7 +39,7 @@ dist/                                  versão num só ficheiro (gerada)
    - Build command: `node scripts/preparar-publicacao.js`
    - Build output directory: `publicar`
 4. Depois do primeiro deploy: **Custom domains → Set up a custom domain → `myoe.joaorosario.pt`**. Com o domínio no Cloudflare, o registo DNS é criado automaticamente.
-5. Cada `git push` para `main` publica uma nova versão.
+5. Cada `git push` para `main` publica uma nova versão. O comando de build junta `?v=…` aos endereços de CSS e JS, para que quem já visitou o site receba logo os ficheiros novos.
 
 Alternativa sem GitHub: corre `node scripts/preparar-publicacao.js` e arrasta a pasta `publicar/` para **Pages → Create → Upload assets**.
 

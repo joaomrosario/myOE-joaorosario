@@ -344,3 +344,4 @@ Evolução visual e de experiência de utilização segundo a especificação UI
 |---|---|
 | Acrescentar a infografia «Quanto custa o Estado a cada um» ao site e atualizar a página inicial | A infografia já estava em `infografia/`, com o mesmo conteúdo, mas só com uma ligação na análise. A capa passa a ter uma faixa com a despesa por residente de Portugal e da UE (calculada a partir de `data/per-capita-2027.js`) e ligação à infografia; a infografia ganha uma ligação de regresso e a Defesa na legenda do topo (faltava, e as parcelas não somavam o total). No ficheiro único, as ligações apontam para o site. |
 | Cálculos | Motor, cenários e etapa 7 inalterados. |
+| Correção: faixa sem estilos para quem já tinha visitado o site | O navegador juntava o HTML novo ao CSS e ao JS antigos em cache. `scripts/preparar-publicacao.js` passa a acrescentar aos endereços de CSS e JS um resumo do conteúdo (`?v=…`). |

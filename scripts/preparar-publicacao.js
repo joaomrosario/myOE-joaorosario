@@ -8,6 +8,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const RAIZ = path.join(__dirname, '..');
 const SAIDA = path.join(RAIZ, 'publicar');
@@ -35,6 +36,18 @@ const refs = [...html.matchAll(/(?:src|href)="([^"#:]+\.(?:js|css|svg|png))"/g)]
 const falta = refs.filter(r => !fs.existsSync(path.join(SAIDA, r)));
 if (falta.length) { console.error('Referências sem ficheiro: ' + falta.join(', ')); process.exit(1); }
 
+/* Endereços com versão: cada .css e .js leva ?v=<resumo do conteúdo>. Quando um ficheiro muda, o endereço muda,
+   e quem já visitou o site não junta a página nova a ficheiros antigos em cache. */
+let versoes = 0;
+for (const pagina of ['index.html', 'infografia/index.html']) {
+  const p = path.join(SAIDA, pagina);
+  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/(<(?:script|link)\b[^>]*\b(?:src|href)=")([^"#:?]+\.(?:js|css))"/g, (_, antes, ref) => {
+    const v = crypto.createHash('sha256').update(fs.readFileSync(path.join(path.dirname(p), ref))).digest('hex').slice(0, 10);
+    versoes++;
+    return `${antes}${ref}?v=${v}"`;
+  }));
+}
+
 let n = 0, bytes = 0;
 (function contar(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f), s = fs.statSync(p); if (s.isDirectory()) contar(p); else { n++; bytes += s.size; } } })(SAIDA);
-console.log(`publicar/ pronta: ${n} ficheiros, ${(bytes / 1024).toFixed(0)} KB, ${refs.length} referências verificadas.`);
+console.log(`publicar/ pronta: ${n} ficheiros, ${(bytes / 1024).toFixed(0)} KB, ${refs.length} referências verificadas, ${versoes} com versão.`);
