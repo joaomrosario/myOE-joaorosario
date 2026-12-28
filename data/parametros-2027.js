@@ -2,17 +2,18 @@
  * Parâmetros fiscais e contributivos de 2027 — Etapa 7 (O impacto na minha vida)
  * ------------------------------------------------------------------------------
  * Cada parâmetro: v (valor), u (unidade), descricao, fonte (ids de data/fontes.js),
- *   estado: 'proposta' (Proposta de Lei do OE 2027, não aprovada) | 'aprovada' (lei publicada) | 'em vigor'
+ *   estado: 'proposta' (Proposta de Lei do OE 2027; texto final não conferido) | 'aprovada' (lei publicada) | 'em vigor'
+ *           | 'estimado' (valor ainda sem ato oficial que o fixe)
  *   val:    'verificado' (lido na fonte primária) | 'secundario' (lido em consultora ou entidade que cita a lei)
- *           | 'provisorio' (depende de um valor de 2027 ainda não publicado; usa o último conhecido)
+ *           | 'provisorio' (valor de 2027 ainda não fixado oficialmente; usa a melhor estimativa publicada)
  *   notas:  pressupostos e limitações.
  * Um valor desconhecido é null, nunca 0. Os motores de cálculo recusam calcular com null.
  * Os parâmetros ficam separados da interface: atualizar um valor não exige mexer no código.
  */
 (function (root) {
   var P = {
-    dataReferencia: '2026-11-01',
-    nota: 'Regras em vigor em 2026 e regras da Proposta de Lei do Orçamento do Estado para 2027 (não aprovada). Estimativas pedagógicas: não substituem aconselhamento fiscal ou contabilístico.',
+    dataReferencia: '2026-12-28',
+    nota: 'Regras em vigor em 2026 e regras da Proposta de Lei do Orçamento do Estado para 2027. O Orçamento foi promulgado a 23 de dezembro de 2026, mas estes parâmetros ainda não foram conferidos com o texto final da lei. Estimativas pedagógicas: não substituem aconselhamento fiscal ou contabilístico.',
 
     /* ---------- IRS ---------- */
     irsEscaloes: {
@@ -36,7 +37,7 @@
       v: 13580, u: '€ por ano',
       descricao: 'Valor de referência do mínimo de existência: o maior entre 13 580 € e 1,5 × 14 × IAS.',
       fonte: ['F_PPL'], estado: 'proposta', val: 'verificado',
-      notas: 'Com o IAS de 2026 (537,13 €), 1,5 × 14 × IAS = 11 280 €: vale 13 580 €, salvo uma subida do IAS superior a 20%.'
+      notas: 'Com o IAS de 2027 (555,39 €, provisório), 1,5 × 14 × IAS = 11 663 €: vale 13 580 €.'
     },
     irsMinimoCoef: {
       v: { b: 2.60, c: 1.35, l: 3.60, exclusaoIAS: 2.2 * 14 }, u: 'coeficientes',
@@ -47,7 +48,7 @@
     irsDeducaoEspecificaIAS: {
       v: 8.54, u: '× IAS por titular',
       descricao: 'Dedução específica dos rendimentos do trabalho dependente (artigo 25.º, n.º 1, a)) e das pensões (artigo 53.º); se as contribuições obrigatórias forem superiores, deduzem-se as contribuições (artigo 25.º, n.º 2).',
-      fonte: ['F_CIRS'], estado: 'em vigor', val: 'verificado', notas: 'Em euros depende do IAS de 2027.'
+      fonte: ['F_CIRS'], estado: 'em vigor', val: 'verificado', notas: 'Em euros: 4 587,09 € em 2026 e 4 743,03 € em 2027 (IAS provisório).'
     },
     irsDependente: {
       v: { base: 600, ate3: 126, segundoAte6: 300 }, u: '€ de dedução à coleta',
@@ -70,10 +71,10 @@
 
     /* ---------- IAS ---------- */
     ias: {
-      v: 537.13, u: '€ por mês',
-      descricao: 'Indexante dos Apoios Sociais. O valor de 2027 ainda não foi fixado (portaria prevista para dezembro de 2026); usa-se o de 2026.',
-      fonte: ['F_PWC_SS'], estado: 'em vigor', val: 'provisorio',
-      notas: 'Afeta a dedução específica (8,54 × IAS = 4 587,09 € com o valor de 2026), o limite de exclusão do mínimo de existência e os limites das contribuições dos independentes. Afeta os dois cenários por igual.'
+      v: 555.39, u: '€ por mês',
+      descricao: 'Indexante dos Apoios Sociais em 2027. Valor calculado com a inflação definitiva do INE; falta a portaria que o fixa.',
+      fonte: ['F_IAS_2027'], estado: 'estimado', val: 'provisorio',
+      notas: 'Afeta a dedução específica (8,54 × IAS = 4 743,03 €), o limite de exclusão do mínimo de existência e os limites das contribuições dos independentes.'
     },
 
     /* ---------- Segurança Social ---------- */
@@ -102,8 +103,12 @@
   ,
     /* ---------- Regras em vigor em 2026 (Cenário A da etapa 7) ----------
      * Só os parâmetros que mudam de 2026 para 2027. Os restantes (deduções, coeficientes,
-     * Segurança Social, derrama estadual, IAS) são os mesmos nos dois anos. */
+     * taxas da Segurança Social, derrama estadual) são os mesmos nos dois anos. */
     vigor2026: {
+      ias: {
+        v: 537.13, u: '€ por mês', descricao: 'Indexante dos Apoios Sociais em 2026.',
+        fonte: ['F_PWC_SS'], estado: 'em vigor', val: 'secundario', notas: 'Dedução específica: 8,54 × IAS = 4 587,09 €.'
+      },
       irsEscaloes: {
         v: [
           { ate: 8342, taxa: 12.50 }, { ate: 12587, taxa: 15.70 }, { ate: 17838, taxa: 21.20 },

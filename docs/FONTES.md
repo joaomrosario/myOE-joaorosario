@@ -1,6 +1,6 @@
 # Fontes e proveniência dos dados
 
-Gerado automaticamente a partir de `data/` por `scripts/gerar-fontes.js` em 2026-12-13.
+Gerado automaticamente a partir de `data/` por `scripts/gerar-fontes.js` em 2026-12-28.
 
 **Legenda da natureza:** oficial (publicado por entidade pública, incluindo as previsões da proposta) · estimado (estimativa ou projeção de uma entidade identificada: custos de medidas, CFP, sensibilidades) · calculado (derivado pelo simulador com método explícito) · ilustrativo (sem base; só para simular).
 
@@ -15,7 +15,7 @@ Proposta de Lei do Orçamento do Estado para 2027 (n.º 110/XVII/2.ª). Proposta
 **Ótica:** Administrações Públicas, contas nacionais, sem PRR (Quadro 3.1 do Relatório). Conta das Administrações Públicas em contabilidade nacional (Quadro 3.1 do Relatório do OE 2027). Em 2027 já não há despesa nem receita do PRR. A execução mensal da Entidade Orçamental está noutra ótica (contabilidade pública, caixa).
 
 ### 1.1 Orçamento aprovado em votação final global (24 de novembro de 2026)
-Aprovado em votação final global a 24 de novembro de 2026. A redação final foi fixada a 10 de dezembro e o decreto da Assembleia foi publicado no Diário da Assembleia da República a 11 de dezembro; deve seguir para o Presidente da República a 15 de dezembro, que tem 20 dias para promulgar ou vetar (ou 8 dias para pedir a fiscalização preventiva ao Tribunal Constitucional). A redação final só harmonizou o texto e corrigiu gralhas: as fontes não indicam mudanças nos valores. Os números continuam os do quadro revisto do Ministério das Finanças, tal como noticiado; a lei ainda não está publicada em Diário da República e o texto final não foi lido.
+Aprovado em votação final global a 24 de novembro de 2026 e promulgado pelo Presidente da República a 23 de dezembro. O Presidente anunciou que vai pedir ao Tribunal Constitucional a fiscalização sucessiva de três normas: o IVA zero no cabaz e o fim da taxa de 10% das rendas moderadas (artigo 106.º, n.º 1), as condições para não tributar as mais-valias da venda de habitação (artigo 92.º) e a transmissão de touradas pela RTP (artigo 342.º, n.º 1). Esse pedido não impede a entrada em vigor, prevista para 1 de janeiro de 2027. Os números continuam os do quadro revisto do Ministério das Finanças, tal como noticiado. À data da consulta (28 de dezembro), não encontrámos a publicação da lei em Diário da República.
 
 | Valor | Proposta | Aprovado | Unidade | Natureza | Validação | Fonte |
 |---|---:|---:|---|---|---|---|
@@ -36,7 +36,7 @@ Aprovado em votação final global a 24 de novembro de 2026. A redação final f
 
 **Votação final global:** a favor PSD, CDS-PP; abstenção PS, JPP; contra Chega, IL, Livre, PCP, BE, PAN ([F_AP_FORBES](#f_ap_forbes), [F_AP_ED](#f_ap_ed), [F_AP_RTP](#f_ap_rtp)).
 
-**Limitações:** Os valores revistos vêm do quadro do Ministério das Finanças citado pela imprensa; o texto final da lei e os mapas oficiais não foram lidos. O decreto publicado a 11 de dezembro não trouxe valores novos nas fontes consultadas. O Orçamento aprovado inclui o efeito do IVA zero (−200 M€), que o Governo diz que não vai aplicar. O saldo sem esse efeito (−325 M€) é um cálculo do simulador, não um valor publicado. O desfecho no Presidente da República (promulgação, veto ou fiscalização preventiva) não era conhecido à data da consulta (11 de dezembro de 2026). O Governo não discriminou o aumento de 100 M€ na despesa; o simulador regista-o numa linha própria. A dívida pública e a regra da despesa líquida da versão aprovada não foram publicadas nas fontes consultadas: o simulador calcula-as somando o efeito de 800 M€ à proposta. O PIB nominal é o da proposta (340 539 M€), coerente com os rácios do quadro revisto (receita 41,9% e despesa 42% do PIB). A lista de alterações é uma seleção das noticiadas; foram aprovadas 343.
+**Limitações:** Os valores revistos vêm do quadro do Ministério das Finanças citado pela imprensa; o texto final da lei e os mapas oficiais não foram lidos. As fontes sobre a promulgação não indicam valores novos. O Orçamento aprovado inclui o efeito do IVA zero (−200 M€), que o Governo diz que não vai aplicar. O saldo sem esse efeito (−325 M€) é um cálculo do simulador, não um valor publicado. À data da consulta (28 de dezembro de 2026), não encontrámos a publicação da lei em Diário da República, e o Tribunal Constitucional ainda não se pronunciou sobre as três normas. Se alguma for declarada inconstitucional, os números podem mudar. O Governo não discriminou o aumento de 100 M€ na despesa; o simulador regista-o numa linha própria. A dívida pública e a regra da despesa líquida da versão aprovada não foram publicadas nas fontes consultadas: o simulador calcula-as somando o efeito de 800 M€ à proposta. O PIB nominal é o da proposta (340 539 M€), coerente com os rácios do quadro revisto (receita 41,9% e despesa 42% do PIB). A lista de alterações é uma seleção das noticiadas; foram aprovadas 343.
 
 ## 2. Totais do cenário de referência (entram no cálculo do saldo)
 | Valor | Número | Unidade | Ano | Natureza | Validação | Fonte | Método / nota |
@@ -268,23 +268,23 @@ Resumo: 0 oficial · 3 estimado · 7 calculado · 36 ilustrativo (total 46).
 | Regiões autónomas, municípios e continuidade territorial | JPP | Reforço de 35,4 M€ para municípios e freguesias dos Açores e da Madeira. | [F_DNOT_JPP](#f_dnot_jpp) |
 
 ## 10. Parâmetros fiscais e contributivos da etapa 7 (O impacto na minha vida)
-Regras em vigor em 2026 e regras da Proposta de Lei do Orçamento do Estado para 2027 (não aprovada). Estimativas pedagógicas: não substituem aconselhamento fiscal ou contabilístico. Data de referência: 2026-11-01.
+Regras em vigor em 2026 e regras da Proposta de Lei do Orçamento do Estado para 2027. O Orçamento foi promulgado a 23 de dezembro de 2026, mas estes parâmetros ainda não foram conferidos com o texto final da lei. Estimativas pedagógicas: não substituem aconselhamento fiscal ou contabilístico. Data de referência: 2026-12-28.
 
 A etapa 7 compara 2026 (regras em vigor) com 2027 (proposta e medidas do cenário escolhido). Os parâmetros marcados **2026 (em vigor)** são os que mudam de um ano para o outro; os restantes valem para os dois anos.
 
-**Estado legal:** proposta (Proposta de Lei do OE 2027, não aprovada) · aprovada (lei publicada) · em vigor. **Validação:** verificado (fonte primária) · fonte secundária · provisório (valor de 2027 ainda não publicado; usa o último conhecido) · pendente.
+**Estado legal:** proposta (Proposta de Lei do OE 2027; texto final não conferido) · aprovada (lei publicada) · em vigor · estimado (sem ato oficial que o fixe). **Validação:** verificado (fonte primária) · fonte secundária · provisório (valor de 2027 ainda não fixado oficialmente; usa a melhor estimativa publicada) · pendente.
 
 | Parâmetro | Valor | Unidade | Estado legal | Validação | Fonte | Notas |
 |---|---|---|---|---|---|---|
 | Tabela do artigo 68.º do Código do IRS para 2027 (taxas normais). Os limites resultam da atualização de 3,88% (coeficiente 1,0388) e as taxas dos escalões 1 a 6 incluem a descida já proposta. | até 8666: 12,2%; até 13 075: 15,2%; até 18 530: 20,7%; até 23 985: 23,6%; até 30 538: 30,6%; até 44 762: 34,6%; até 48 373: 43,1%; até 89 995: 44,6%; até ∞: 48% | € de rendimento coletável; taxa marginal em % | proposta | verificado | [F_PPL](#f_ppl), [F_PORT455](#f_port455) | Proposta de Lei, artigo 60.º. Medidas irs16 e irs79 do simulador somam p.p. a estas taxas. |
 | Taxa adicional de solidariedade (artigo 68.º-A). | 89 995–250 000: 2,5%; 250 000–∞: 5% | € de rendimento coletável; taxa em % | proposta | verificado | [F_PPL](#f_ppl) |  |
-| Valor de referência do mínimo de existência: o maior entre 13 580 € e 1,5 × 14 × IAS. | 13 580 | € por ano | proposta | verificado | [F_PPL](#f_ppl) | Com o IAS de 2026 (537,13 €), 1,5 × 14 × IAS = 11 280 €: vale 13 580 €, salvo uma subida do IAS superior a 20%. |
+| Valor de referência do mínimo de existência: o maior entre 13 580 € e 1,5 × 14 × IAS. | 13 580 | € por ano | proposta | verificado | [F_PPL](#f_ppl) | Com o IAS de 2027 (555,39 €, provisório), 1,5 × 14 × IAS = 11 663 €: vale 13 580 €. |
 | Coeficientes do abatimento do mínimo de existência (artigo 70.º, n.ºs 2 a 4): 2,60 e 1,35 nas zonas de transição, 3,60 no cálculo de L, exclusão acima de 2,2 × 14 × IAS por sujeito passivo. | b 2,6; c 1,35; l 3,6; exclusaoIAS 30,8 | coeficientes | em vigor | verificado | [F_CIRS](#f_cirs) | O texto do n.º 3 foi lido como L = referência − limite despesas gerais ÷ (taxa do 1.º escalão × 3,60) + limite do 1.º escalão ÷ 3,60: é a única leitura em que as alíneas b) e c) coincidem em L (verificado nos testes). |
-| Dedução específica dos rendimentos do trabalho dependente (artigo 25.º, n.º 1, a)) e das pensões (artigo 53.º); se as contribuições obrigatórias forem superiores, deduzem-se as contribuições (artigo 25.º, n.º 2). | 8,54 | × IAS por titular | em vigor | verificado | [F_CIRS](#f_cirs) | Em euros depende do IAS de 2027. |
+| Dedução específica dos rendimentos do trabalho dependente (artigo 25.º, n.º 1, a)) e das pensões (artigo 53.º); se as contribuições obrigatórias forem superiores, deduzem-se as contribuições (artigo 25.º, n.º 2). | 8,54 | × IAS por titular | em vigor | verificado | [F_CIRS](#f_cirs) | Em euros: 4 587,09 € em 2026 e 4 743,03 € em 2027 (IAS provisório). |
 | 600 € por dependente; mais 126 € se tiver até 3 anos; mais 300 € a partir do segundo dependente, se tiver até 6 anos (artigo 78.º-A). | base 600; ate3 126; segundoAte6 300 | € de dedução à coleta | em vigor | verificado | [F_CIRS](#f_cirs) | Na tributação separada de pessoas casadas, o simulador reparte a dedução em partes iguais (pressuposto). |
 | Limite da dedução de despesas gerais familiares (artigo 78.º-B, n.º 1). Usado apenas na fórmula do mínimo de existência. | 250 | € por sujeito passivo | em vigor | verificado | [F_CIRS](#f_cirs) | A dedução efetiva depende das faturas de cada família e não é calculada. |
 | Regime simplificado (artigo 31.º, n.º 1): 0,75 para as profissões da tabela do artigo 151.º; 0,35 para outras prestações de serviços; 0,15 para vendas de mercadorias e produtos e restauração. | profissoes151 0,75; outrosServicos 0,35; vendas 0,15 | coeficiente sobre o rendimento bruto | em vigor | verificado | [F_CIRS](#f_cirs) | Regra dos 15% (n.º 13): só aplicada quando o utilizador indica as despesas; sem elas, fica por calcular. Dedução das contribuições acima de 10% do rendimento bruto (n.º 2) aplicada. |
-| Indexante dos Apoios Sociais. O valor de 2027 ainda não foi fixado (portaria prevista para dezembro de 2026); usa-se o de 2026. | 537,13 | € por mês | em vigor | **provisório** | [F_PWC_SS](#f_pwc_ss) | Afeta a dedução específica (8,54 × IAS = 4 587,09 € com o valor de 2026), o limite de exclusão do mínimo de existência e os limites das contribuições dos independentes. Afeta os dois cenários por igual. |
+| Indexante dos Apoios Sociais em 2027. Valor calculado com a inflação definitiva do INE; falta a portaria que o fixa. | 555,39 | € por mês | estimado | **provisório** | [F_IAS_2027](#f_ias_2027) | Afeta a dedução específica (8,54 × IAS = 4 743,03 €), o limite de exclusão do mínimo de existência e os limites das contribuições dos independentes. |
 | Taxa contributiva do trabalhador por conta de outrem (regime geral). | 11 | % | em vigor | fonte secundária | [F_PWC_SS](#f_pwc_ss), [F_CODIGO_CONTRIB](#f_codigo_contrib) |  |
 | Taxa contributiva da entidade empregadora (regime geral). A medida tsu soma p.p. a esta taxa. | 23,75 | % | em vigor | fonte secundária | [F_PWC_SS](#f_pwc_ss), [F_CODIGO_CONTRIB](#f_codigo_contrib) |  |
 | Trabalhadores independentes: 21,4% (25,2% para empresários em nome individual) sobre o rendimento relevante (70% das prestações de serviços, 20% das vendas), com contribuição mínima de 20 € por mês e base limitada a 12 × IAS por mês. | taxa 21,4; taxaENI 25,2; relevanteServicos 0,7; relevanteVendas 0,2; minimoMensal 20; baseMaxIAS 12 | % e coeficientes | em vigor | verificado | [F_ISS_TI](#f_iss_ti), [F_PWC_SS](#f_pwc_ss) | Cálculo anual simplificado (a lei apura por trimestre). Não considera a isenção dos primeiros 12 meses de atividade. |
@@ -292,6 +292,7 @@ A etapa 7 compara 2026 (regras em vigor) com 2027 (proposta e medidas do cenári
 | Taxa reduzida para PME e small mid caps sobre os primeiros 50 000 € de lucro tributável. | taxa 15; limite 50 000 | % e € | aprovada | fonte secundária | [F_PWC_IRC](#f_pwc_irc) | Não alterada por nenhuma medida do simulador. |
 | Derrama estadual (artigo 87.º-A do Código do IRC). | 1 500 000–7 500 000: 3%; 7 500 000–35 000 000: 5%; 35 000 000–∞: 9% | € de lucro tributável; taxa em % | em vigor | verificado | [F_CIRC_87A](#f_circ_87a) |  |
 | A derrama municipal é fixada por cada município, até 1,5% do lucro tributável. O simulador não tem a tabela por município: usa a taxa indicada pelo utilizador. | 1,5 | % | em vigor | **pendente** | — | Limite máximo do regime financeiro das autarquias (Lei n.º 73/2013), não verificado neste projeto; serve só para validar o valor introduzido. Sem taxa indicada, a derrama municipal fica por calcular. |
+| **2026 (em vigor):** Indexante dos Apoios Sociais em 2026. | 537,13 | € por mês | em vigor | fonte secundária | [F_PWC_SS](#f_pwc_ss) | Dedução específica: 8,54 × IAS = 4 587,09 €. |
 | **2026 (em vigor):** Tabela do artigo 68.º do Código do IRS em vigor em 2026 (Lei n.º 73-A/2025, Orçamento do Estado para 2026). | até 8342: 12,5%; até 12 587: 15,7%; até 17 838: 21,2%; até 23 089: 24,1%; até 29 397: 31,1%; até 43 090: 34,9%; até 46 566: 43,1%; até 86 634: 44,6%; até ∞: 48% | € de rendimento coletável; taxa marginal em % | em vigor | verificado | [F_CIRS68_2026](#f_cirs68_2026) | Os limites de 2027 da proposta são estes × 1,0388 (verificado: 8 342 × 1,0388 = 8 666). |
 | **2026 (em vigor):** Taxa adicional de solidariedade em vigor em 2026 (artigo 68.º-A). | 80 000–250 000: 2,5%; 250 000–∞: 5% | € de rendimento coletável; taxa em % | em vigor | verificado | [F_CIRS68A_2026](#f_cirs68a_2026) |  |
 | **2026 (em vigor):** Valor de referência do mínimo de existência em 2026: o maior entre 12 880 € e 1,5 × 14 × IAS. | 12 880 | € por ano | em vigor | fonte secundária | [F_CIRS70_2026](#f_cirs70_2026) | Com o IAS de 2026, 1,5 × 14 × IAS = 11 280 €: vale 12 880 €. |
@@ -789,6 +790,36 @@ A etapa 7 compara 2026 (regras em vigor) com 2027 (proposta e medidas do cenári
 - Tipo: oficial-indireto · publicação: 2026-09-23 · consulta: 2026-12-12
 - % do PIB, 2015–2024 (2024 provisório). Total de 2024: 42,2%.
 
+### F_AP_PR
+- **Presidente da República promulga Lei do Orçamento do Estado para 2027 e requer a fiscalização sucessiva de normas ao Tribunal Constitucional**. Presidência da República.
+- URL: <https://www.presidencia.pt/atualidade/toda-a-atualidade/2026/12/presidente-da-republica-promulga-lei-do-orcamento-do-estado-para-2027-e-requer-a-fiscalizacao-sucessiva-de-normas-ao-tribunal-constitucional/>
+- Tipo: oficial · publicação: 2026-12-23 · consulta: 2026-12-28
+- Promulgação e anúncio do pedido de fiscalização sucessiva do artigo 106.º, n.º 1 (IVA zero e rendas moderadas), do artigo 10.º, n.ºs 34 a 36, do Código do IRS na redação do artigo 92.º (mais-valias da habitação) e do artigo 342.º, n.º 1 (touradas na RTP).
+
+### F_AP_PROM_ECO
+- **Seguro promulga Orçamento, mas vai enviar IVA zero, mais-valias e touradas para o Constitucional**. ECO.
+- URL: <https://eco.sapo.pt/2026/12/23/seguro-promulga-orcamento-para-2027-mas-leva-normas-ao-constitucional/>
+- Tipo: imprensa · publicação: 2026-12-23 · consulta: 2026-12-28
+- O decreto chegou a Belém a 15 de dezembro. O pedido ao Tribunal Constitucional só pode ser formalizado depois da publicação em Diário da República.
+
+### F_AP_PROM_IDEAL
+- **OE2027 promulgado – mas PR pede fiscalização das mais-valias imobiliárias**. Idealista / Lusa.
+- URL: <https://www.idealista.pt/news/imobiliario/habitacao/2026/12/23/79747-oe2027-promulgado-mas-pr-pede-fiscalizacao-das-mais-valias-imobiliarias>
+- Tipo: imprensa · publicação: 2026-12-23 · consulta: 2026-12-28
+- Confirma a chegada do decreto a Belém a 15 de dezembro.
+
+### F_AP_PROM_NAM
+- **Após o Orçamento do Estado para 2027 promulgado, o que se segue? Entenda**. Notícias ao Minuto.
+- URL: <https://www.noticiasaominuto.com/politica/3104725/apos-o-orcamento-do-estado-para-2027-promulgado-o-que-se-segue-entenda>
+- Tipo: imprensa · publicação: 2026-12-24 · consulta: 2026-12-28
+- Passos seguintes: referenda, publicação e entrada em vigor a 1 de janeiro de 2027. A fiscalização sucessiva não impede a entrada em vigor e o Tribunal Constitucional não tem prazo fixo.
+
+### F_IAS_2027
+- **Maior parte das pensões vai mesmo subir 3,4% em janeiro**. Observador.
+- URL: <https://observador.pt/2026/12/14/maior-parte-das-pensoes-de-reforma-vai-mesmo-subir-34-em-janeiro/>
+- Tipo: imprensa · publicação: 2026-12-14 · consulta: 2026-12-28
+- IAS de 2027 calculado pelo Observador com a inflação definitiva de novembro do INE: 555,39 € (+18,26 €; +3,4%). Falta a portaria que fixa o valor; não a encontrámos à data da consulta.
+
 ### F_COFOG_EUROSTAT
 - **Government expenditure by function – COFOG (Statistics Explained)**. Eurostat.
 - URL: <https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_expenditure_by_function_%E2%80%93_COFOG>
@@ -807,4 +838,4 @@ A etapa 7 compara 2026 (regras em vigor) com 2027 (proposta e medidas do cenári
 3. **Origem partidária.** Substituir os anúncios noticiados pelas propostas de alteração entregues na Assembleia da República na fase de especialidade, e só então marcar a origem como validada.
 4. **Pacotes partidários (etapas 5 e 6).** Os controlos de intervalo usam uma intensidade-padrão de 25% da amplitude, igual para todos. Substituir pelo valor de cada proposta quando os partidos o quantificarem.
 5. **Projeção plurianual.** O simulador cobre apenas 2027. Projeções para 2028 e seguintes exigiriam o Plano Orçamental-Estrutural de Médio Prazo e um modelo macroeconómico que não está aqui implementado.
-6. **Etapa 7.** IAS de 2027 (portaria prevista para dezembro de 2026): substituir o valor de 2026. Tabela de IRS: confirmar com a lei aprovada. Derrama municipal: limite de 1,5% por verificar e tabela por município em falta. Taxas de IRS das regiões autónomas e tabelas de retenção na fonte de 2027 em falta.
+6. **Etapa 7.** IAS de 2027: confirmar 555,39 € quando sair a portaria. Tabela de IRS e mínimo de existência: confirmar com o texto final da lei. Derrama municipal: limite de 1,5% por verificar e tabela por município em falta. Taxas de IRS das regiões autónomas e tabelas de retenção na fonte de 2027 em falta.

@@ -445,7 +445,7 @@ Uma medida calculada que não se aplica ao perfil escolhido (por exemplo, a taxa
 
 **Parâmetros.**
 - Estão em `data/parametros-2027.js`, separados da interface. Cada valor tem fonte, estado legal (proposta, aprovada, em vigor) e validação.
-- O IAS de 2027 ainda não foi fixado: usa-se o de 2026 (537,13 €) nos dois anos, marcado como provisório. Uma subida do IAS aumenta a dedução específica e baixaria ligeiramente o IRS de 2027.
+- IAS: 537,13 € em 2026 e 555,39 € em 2027. O valor de 2027 foi calculado com a inflação definitiva de novembro do INE e está marcado como provisório, porque falta a portaria que o fixa. A dedução específica (8,54 × IAS) passa de 4 587,09 € para 4 743,03 €. Na decomposição, este efeito entra na parcela das regras de 2027, junto com a proposta do Governo, embora resulte da atualização anual do IAS.
 - A lista completa está na página Fontes (§10).
 
 **Efeito de cada medida.** O gráfico "De onde vem a diferença" mostra, para cada medida calculada, o efeito dela sozinha (B só com essa medida − A). Quando as medidas interagem (por exemplo, duas mudanças de taxa no mesmo escalão), os efeitos isolados podem não somar exatamente o total.
@@ -473,7 +473,7 @@ O nome na capa é opcional nestes dois relatórios. O conteúdo é entregue ao g
 Os campos não têm nome nem preenchimento automático. Quando a aplicação está alojada numa plataforma externa (dentro de uma moldura), aparece um aviso: a aplicação não envia os dados, mas o alojamento está fora do seu controlo. Para máxima privacidade deve usar-se o ficheiro descarregado. Estas garantias são verificadas por testes automáticos.
 
 **Limitações.**
-- Estimativa pedagógica com regras de uma proposta não aprovada. Não é aconselhamento fiscal ou contabilístico.
+- Estimativa pedagógica com regras da Proposta de Lei; o texto final do Orçamento, promulgado a 23 de dezembro de 2026, ainda não foi conferido. Não é aconselhamento fiscal ou contabilístico.
 - Sem retenção na fonte, deduções pessoais, IRS Jovem, benefícios fiscais, tabelas das regiões autónomas e derrama por município.
 - Sem efeitos indiretos: preços, emprego, crescimento, ou o efeito do investimento público nas vendas de uma empresa.
 - Medidas de IVA, ISP e tabaco dependem do consumo, que o simulador não pede.
@@ -483,7 +483,7 @@ Os campos não têm nome nem preenchimento automático. Quando a aplicação est
 ## 15. Orçamento aprovado em votação final global (análise e cenário do simulador)
 
 ### 15.1 Dados
-O ficheiro `data/aprovado-2027.js` guarda a versão aprovada a 24 de novembro de 2026: totais da proposta e do aprovado, variações face à proposta, votação, número de alterações por partido, principais alterações aprovadas e rejeitadas, leituras diferentes dos números e limitações. Os totais revistos são os do quadro que o Ministério das Finanças enviou ao Parlamento, citado pela Lusa e por outros órgãos (natureza **oficial**, validação **fonte secundária**). O texto final da lei e os mapas oficiais não foram lidos. A 11 de dezembro de 2026, o decreto da Assembleia foi publicado no Diário da Assembleia da República e seguia para promulgação; as fontes não indicam valores novos na redação final, que só harmonizou o texto.
+O ficheiro `data/aprovado-2027.js` guarda a versão aprovada a 24 de novembro de 2026: totais da proposta e do aprovado, variações face à proposta, votação, número de alterações por partido, principais alterações aprovadas e rejeitadas, leituras diferentes dos números e limitações. Os totais revistos são os do quadro que o Ministério das Finanças enviou ao Parlamento, citado pela Lusa e por outros órgãos (natureza **oficial**, validação **fonte secundária**). O texto final da lei e os mapas oficiais não foram lidos. O decreto da Assembleia foi publicado a 11 de dezembro de 2026 e promulgado pelo Presidente da República a 23 de dezembro, com o anúncio de um pedido de fiscalização sucessiva de três normas ao Tribunal Constitucional. As fontes não indicam valores novos.
 
 O mesmo ficheiro regista o processo até à lei (`processo`, com passos feitos e previstos) e as normas aprovadas que o Governo diz que não vai aplicar (`execucao`): o IVA zero no cabaz e o fim da taxa de 10% para as rendas moderadas. O saldo "se o IVA zero não for aplicado" (−325 M€, −0,1% do PIB) é **calculado** pelo simulador: o saldo aprovado sem a perda de 200 M€ no IVA do quadro revisto. Não é um valor publicado pelo Governo. O cenário «Orçamento aprovado» do simulador continua a usar o quadro revisto, com o IVA zero incluído.
 

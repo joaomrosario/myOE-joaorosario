@@ -141,7 +141,7 @@ tests/                     testes.js, testes.html, e2e.js
   - O sinal refere-se à receita, à despesa ou ao financiamento, nunca ao saldo.
   - Preenche `incompativel` quando duas medidas tocam na mesma base.
   - Corre `node tests/testes.js`: os testes de dados verificam campos, categorias, fontes e simetria das incompatibilidades.
-- **Parâmetros da etapa 7:** edita `data/parametros-2027.js` (por exemplo, quando for publicado o IAS de 2027 ou aprovado o Orçamento). Atualiza `estado` e `val` e corre os testes.
+- **Parâmetros da etapa 7:** edita `data/parametros-2027.js` (por exemplo, quando sair a portaria do IAS de 2027 ou o texto final do Orçamento). Atualiza `estado` e `val` e corre os testes.
 - **Documentação:** edita os textos em `docs/` e corre `node scripts/gerar-docs.js`. O script regenera a página Fontes a partir de `data/` e converte as quatro páginas para `data/documentacao.js`. Não é preciso editar HTML.
 - **Origem partidária:**
   - Quando as propostas de alteração forem publicadas no Parlamento, substitui as entradas `origem` pelas propostas formais.
@@ -177,7 +177,7 @@ Ver a página Metodologia (§8 e §14) e a página Fontes (§10 e §12). Em resu
 - **Custos ilustrativos.** Muitas medidas têm custo ilustrativo, sempre assinalado.
 - **Origem partidária por validar.** Vem de anúncios noticiados. Só é mostrada nas etapas 4 a 6, depois de o utilizador confirmar que compreende isto.
 - **Pacotes partidários ilustrativos.** Nas medidas que os partidos não quantificaram usa-se uma intensidade-padrão de 25% da amplitude do controlo, igual para todos. Não são os orçamentos dos partidos.
-- **Etapa 7 é uma estimativa pedagógica.** Compara as regras de 2026 com a proposta para 2027 (não aprovada), usa o IAS de 2026 nos dois anos e não considera deduções pessoais, IRS Jovem, retenção na fonte, tabelas das regiões autónomas nem a derrama de cada município. Não é aconselhamento fiscal.
+- **Etapa 7 é uma estimativa pedagógica.** Compara as regras de 2026 com as da Proposta de Lei para 2027 (texto final por conferir), usa um IAS de 2027 provisório e não considera deduções pessoais, IRS Jovem, retenção na fonte, tabelas das regiões autónomas nem a derrama de cada município. Não é aconselhamento fiscal.
 - **Impressão e descargas.** Dentro de visualizadores que bloqueiam impressão e descargas (por exemplo, quando publicada como artefacto), a aplicação esconde esses botões e oferece "Copiar resumo". Localmente, funcionam.
 
 ---

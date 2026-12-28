@@ -87,7 +87,7 @@
     var ign = ids.length - Object.keys(v).length;
     $('impMedidasResumo').innerHTML = (o.ref ? '<b>' + esc(o.nome) + '</b>: nas regras que esta etapa calcula, igual à proposta do Governo.'
       : n === 0
-      ? '<b>' + esc(o.nome) + '</b>: sem medidas além da proposta do Governo. A diferença entre 2026 e 2027 resulta só da proposta' + (o.id === 'atual' ? '. <button type="button" class="btn sec-btn peq-btn" data-imp-ir="2">Escolher medidas</button>' : '.')
+      ? '<b>' + esc(o.nome) + '</b>: sem medidas além da proposta do Governo. A diferença entre 2026 e 2027 resulta só das regras de 2027 (proposta do Governo e IAS)' + (o.id === 'atual' ? '. <button type="button" class="btn sec-btn peq-btn" data-imp-ir="2">Escolher medidas</button>' : '.')
       : '<b>' + esc(o.nome) + '</b>: ' + n + ' medida' + (n > 1 ? 's' : '') + (ign ? ' (' + ign + ' ignorada' + (ign > 1 ? 's' : '') + ' por incompatibilidade)' : '') + '. ' +
         (calc.length ? calc.length + ' muda' + (calc.length > 1 ? 'm' : '') + ' regras com efeito calculável em euros: ' + calc.map(function (k) { return esc(nomeMedida(k)); }).join(', ') + '.' : 'Nenhuma muda uma regra com efeito calculável em euros para uma pessoa ou empresa.')) +
       ' <span class="mut">Saldo orçamental de 2027 neste cenário: ' + mEur(c.S, true) + ' (' + (c.Spct >= 0 ? '+' : '−') + agrupar(Math.abs(c.Spct), 2) + '% do PIB).</span>' +
@@ -224,7 +224,7 @@
   function passos(r, empresa) {
     var dec = empresa ? r.decomposicao.resultadoLiquido : r.decomposicao.liquido, out = [];
     if (!empresa && Imp.val(dec.bruto) && Math.round(dec.bruto) !== 0) out.push({ rotulo: 'Variação do teu rendimento bruto', v: dec.bruto });
-    if (Imp.val(dec.proposta)) out.push({ rotulo: empresa ? 'Proposta do Governo para 2027 (IRC de 19% para 18%)' : 'Proposta do Governo para 2027 (tabela de IRS, mínimo de existência, taxa de solidariedade)', v: dec.proposta });
+    if (Imp.val(dec.proposta)) out.push({ rotulo: empresa ? 'Proposta do Governo para 2027 (IRC de 19% para 18%)' : 'Proposta do Governo para 2027 (tabela de IRS, mínimo de existência, taxa de solidariedade) e IAS de 2027', v: dec.proposta });
     var soma = 0;
     (r.efeitos || []).forEach(function (e) { if (Imp.val(e.efeito)) { out.push({ rotulo: nomeMedida(e.id), v: e.efeito, medida: e.id }); soma += e.efeito; } });
     if (Imp.val(dec.medidas) && Math.abs(dec.medidas - soma) >= 0.5) out.push({ rotulo: 'Interação entre as medidas', v: dec.medidas - soma });
@@ -261,9 +261,10 @@
       : ['Tabela de IRS: limites dos escalões atualizados em 3,88% e taxas dos escalões 1 a 6 mais baixas (por exemplo, 1.º escalão de ' + agrupar(V.irsEscaloes.v[0].taxa, 1) + '% para ' + agrupar(P.irsEscaloes.v[0].taxa, 1) + '%).',
         'Mínimo de existência: de ' + agrupar(V.irsMinimoReferencia.v, 0) + ' € para ' + agrupar(P.irsMinimoReferencia.v, 0) + ' €.',
         'Taxa adicional de solidariedade: começa em ' + agrupar(V.irsSolidariedade.v[0].de, 0) + ' € em 2026 e em ' + agrupar(P.irsSolidariedade.v[0].de, 0) + ' € em 2027.',
-        'Iguais nos dois anos: dedução específica, deduções por dependentes, regime simplificado, Segurança Social e IAS (o de 2027 ainda não foi publicado).'];
+        'IAS: de ' + agrupar(V.ias.v, 2) + ' € para ' + agrupar(P.ias.v, 2) + ' € (provisório: falta a portaria). A dedução específica passa de ' + agrupar(P.irsDeducaoEspecificaIAS.v * V.ias.v, 2) + ' € para ' + agrupar(P.irsDeducaoEspecificaIAS.v * P.ias.v, 2) + ' €. Esta mudança não vem da proposta do Governo: resulta da atualização anual do IAS.',
+        'Iguais nos dois anos: deduções por dependentes, coeficientes do regime simplificado e taxas da Segurança Social.'];
   }
-  var EST = { proposta: 'proposta (não aprovada)', aprovada: 'lei aprovada', 'em vigor': 'em vigor' };
+  var EST = { proposta: 'proposta (texto final por conferir)', estimado: 'estimado', aprovada: 'lei aprovada', 'em vigor': 'em vigor' };
   var VAL = { verificado: 'verificado na fonte', secundario: 'fonte secundária', provisorio: 'provisório', pendente: 'por validar' };
   function parametrosUsados(perfil) {
     var V = P.vigor2026, l = [];
@@ -273,14 +274,14 @@
       ad(V.irsEscaloes, '2026'); ad(P.irsEscaloes, '2027'); ad(V.irsSolidariedade, '2026'); ad(P.irsSolidariedade, '2027');
       if (perfil !== 'independente') { ad(V.irsMinimoReferencia, '2026'); ad(P.irsMinimoReferencia, '2027'); ad(P.irsDeducaoEspecificaIAS, '2026 e 2027'); }
       else { ad(P.irsSimplificadoCoef, '2026 e 2027'); ad(P.ssIndependente, '2026 e 2027'); }
-      ad(P.irsDependente, '2026 e 2027'); if (perfil === 'conta_outrem') ad(P.ssTrabalhador, '2026 e 2027'); ad(P.ias, '2026 e 2027');
+      ad(P.irsDependente, '2026 e 2027'); if (perfil === 'conta_outrem') ad(P.ssTrabalhador, '2026 e 2027'); ad(V.ias, '2026'); ad(P.ias, '2027');
     }
     return l;
   }
   function limitacoes(perfil) {
     return perfil === 'empresa'
       ? ['Os valores da empresa (resultado, despesas com pessoal) são os mesmos em 2026 e 2027, para isolar o efeito das regras.', 'O lucro tributável é assumido igual ao resultado antes de impostos (sem correções fiscais, prejuízos reportáveis nem tributações autónomas).', 'Não se estimam efeitos indiretos do Orçamento nas vendas ou na produtividade.']
-      : ['Não considera deduções de despesas (saúde, educação, habitação, despesas gerais), IRS Jovem nem benefícios fiscais pessoais: o IRS absoluto é uma estimativa por excesso; a diferença entre anos depende sobretudo das taxas.', 'O valor mensal é a média do imposto anual. Não é a retenção na fonte: uma retenção menor não significa menos imposto no fim do ano.', 'O IAS de 2027 ainda não foi publicado: usa-se o de 2026 nos dois anos. Uma subida do IAS aumenta a dedução específica e baixaria ligeiramente o IRS de 2027.', 'As regras de 2027 são de uma proposta e podem mudar na aprovação do Orçamento.'];
+      : ['Não considera deduções de despesas (saúde, educação, habitação, despesas gerais), IRS Jovem nem benefícios fiscais pessoais: o IRS absoluto é uma estimativa por excesso; a diferença entre anos depende sobretudo das taxas.', 'O valor mensal é a média do imposto anual. Não é a retenção na fonte: uma retenção menor não significa menos imposto no fim do ano.', 'O IAS de 2027 (' + agrupar(P.ias.v, 2) + ' €) é provisório: foi calculado com a inflação publicada pelo INE e falta a portaria que o fixa.', 'As regras de IRS de 2027 são as da Proposta de Lei. O Orçamento foi promulgado a 23 de dezembro de 2026, mas o texto final ainda não foi conferido.'];
   }
   function blocoPressupostos(notas, perfil) {
     var ps = parametrosUsados(perfil).map(function (x) {
@@ -311,7 +312,7 @@
     var semMedidas = r.classificacao.calculado.length === 0;
     var html = '<h2 class="sec">' + (empresa ? 'Resultado: a minha empresa' : 'Resultado: o meu rendimento') + ', de 2026 para 2027</h2>' +
       '<p class="imp-cen-atual">Cenário de 2027: <b>' + esc(o.nome) + '</b></p>' +
-      (semMedidas ? '<div class="destaque">As medidas deste cenário não alteram diretamente ' + (empresa ? 'os impostos nem a TSU da empresa' : 'o teu rendimento') + ': a diferença entre 2026 e 2027 vem ' + (empresa ? 'da proposta do Governo.' : (r.brutoIgual ? 'da proposta do Governo.' : 'da proposta do Governo e da variação do teu rendimento bruto.')) + '</div>' : '') +
+      (semMedidas ? '<div class="destaque">As medidas deste cenário não alteram diretamente ' + (empresa ? 'os impostos nem a TSU da empresa' : 'o teu rendimento') + ': a diferença entre 2026 e 2027 vem ' + (empresa ? 'da proposta do Governo.' : (r.brutoIgual ? 'da proposta do Governo e da atualização do IAS.' : 'da proposta do Governo, da atualização do IAS e da variação do teu rendimento bruto.')) + '</div>' : '') +
       '<div class="grelha4 imp-destaques">' +
       (empresa
         ? destaque('Variação do resultado líquido', D.resultadoLiquido, '2027 − 2026, por ano; + = mais lucro', true) + destaque('Variação do IRC', D.irc, '+ = paga mais imposto', false) + destaque('Variação da TSU', D.tsu, '+ = mais custo', false) +
@@ -324,7 +325,7 @@
     html += '<section class="imp-bloco-cen"><h3>O teu impacto em cada cenário</h3><p class="peq mut">Os mesmos dados, calculados com cada cenário das etapas anteriores. "Das quais: medidas" é a parte que vem das medidas do cenário, além da proposta do Governo.</p>' + tabelaCenarios(lista, o.id) +
       (!cenarios.partidosRevelados ? '<p class="peq mut">Os orçamentos dos partidos aparecem aqui depois de confirmares em Orçamento dos partidos (etapa 5).</p>' : '') + '</section>';
     html += '<div class="imp-classes">' + listaClassificacao(r, valores, empresa ? 'empresa' : u.perfil) + '</div>' +
-      '<details class="imp-ref"><summary>O que muda de 2026 para 2027 na proposta do Governo (sem as medidas do cenário)</summary><ul>' + oQueMuda(empresa).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>' +
+      '<details class="imp-ref"><summary>O que muda de 2026 para 2027 (sem as medidas do cenário)</summary><ul>' + oQueMuda(empresa).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>' +
       blocoPressupostos(empresa ? (r.A.semDerramaMunicipal ? ['A derrama municipal não foi indicada: o resultado líquido não a inclui.'] : []) : notasDe(r).concat(r.brutoIgual ? ['Rendimento bruto de 2027 igual ao de 2026 (não indicaste outro valor).'] : []), empresa ? 'empresa' : u.perfil);
     $('impResultados').innerHTML = html;
     $('impAlterar').hidden = false;
@@ -408,7 +409,7 @@
         'cálculos MyOE2027. Orçamentos dos partidos construídos a partir de propostas de alteração e anúncios noticiados, não validados.') +
         (!cenarios.partidosRevelados ? '<p>Os orçamentos dos partidos não entram nesta comparação porque a sua origem não foi revelada na etapa 5.</p>' : '');
       var ps = parametrosUsados(empresa ? 'empresa' : u.perfil);
-      var c5 = '<h3>O que muda de 2026 para 2027 na proposta do Governo</h3><ul>' + oQueMuda(empresa).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      var c5 = '<h3>O que muda de 2026 para 2027</h3><ul>' + oQueMuda(empresa).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
         '<h3>Pressupostos e limitações</h3><ul>' + (empresa ? [] : notasDe(r)).concat(limitacoes(empresa ? 'empresa' : u.perfil)).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
         N.q(5, 'Parâmetros usados', H.tabela(['Ano', 'Parâmetro', 'Estado', 'Fonte'], ps.map(function (x) { return [esc(x.ano), esc(x.p.descricao), EST[x.p.estado] + ' · ' + VAL[x.p.val], esc(x.p.fonte.map(function (f) { return (FONTES[f] || {}).titulo || f; }).join('; ') || '—')]; })), 'data/parametros-2027.js (MyOE2027).');
       return { caps: caps, cs: [c1, c2, c3, c4, c5], nova: function (i) { return i === 0 || i === 3; } };

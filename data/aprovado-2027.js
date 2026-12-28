@@ -3,10 +3,10 @@
  * ----------------------------------------------------------------------------------------
  * Compara a proposta do Governo (data/referencia-2027.js) com a versão aprovada pela Assembleia
  * da República. Os totais revistos são os do quadro que o Ministério das Finanças enviou ao
- * Parlamento a 24 de novembro, tal como noticiado (Lusa e outros). Atualizado a 11 de dezembro de 2026:
- * a redação final foi fixada a 10 de dezembro e o decreto da Assembleia publicado no Diário da Assembleia
- * da República a 11 de dezembro; segue para promulgação. A lei ainda não está publicada em Diário da
- * República e o Governo não publicou totais novos, por isso os valores continuam os do quadro revisto.
+ * Parlamento a 24 de novembro, tal como noticiado (Lusa e outros). Atualizado a 28 de dezembro de 2026:
+ * o Presidente da República promulgou o Orçamento a 23 de dezembro e anunciou que vai pedir a fiscalização
+ * sucessiva de três normas. Não foi encontrada a publicação da lei em Diário da República e não há totais
+ * novos, por isso os valores continuam os do quadro revisto.
  *
  * Regras
  *   - Só entram valores publicados (nat 'oficial', val 'secundario': oficial, lido em imprensa que o cita).
@@ -23,10 +23,10 @@
     curto: 'Orçamento aprovado',
     data: '2026-11-24',
     dataTxt: '24 de novembro de 2026',
-    consulta: '2026-12-11',
-    situacao: 'Aprovado em votação final global a 24 de novembro de 2026. A redação final foi fixada a 10 de dezembro e o decreto da Assembleia foi publicado no Diário da Assembleia da República a 11 de dezembro; deve seguir para o Presidente da República a 15 de dezembro, que tem 20 dias para promulgar ou vetar (ou 8 dias para pedir a fiscalização preventiva ao Tribunal Constitucional). A redação final só harmonizou o texto e corrigiu gralhas: as fontes não indicam mudanças nos valores. Os números continuam os do quadro revisto do Ministério das Finanças, tal como noticiado; a lei ainda não está publicada em Diário da República e o texto final não foi lido.',
-    situacaoCurta: 'Decreto publicado a 11 dez. 2026 · segue para promulgação',
-    fonte: ['F_AP_CM', 'F_AP_FORBES', 'F_AP_ECO', 'F_AP_DAR_ECO', 'F_AP_DAR_OBS'],
+    consulta: '2026-12-28',
+    situacao: 'Aprovado em votação final global a 24 de novembro de 2026 e promulgado pelo Presidente da República a 23 de dezembro. O Presidente anunciou que vai pedir ao Tribunal Constitucional a fiscalização sucessiva de três normas: o IVA zero no cabaz e o fim da taxa de 10% das rendas moderadas (artigo 106.º, n.º 1), as condições para não tributar as mais-valias da venda de habitação (artigo 92.º) e a transmissão de touradas pela RTP (artigo 342.º, n.º 1). Esse pedido não impede a entrada em vigor, prevista para 1 de janeiro de 2027. Os números continuam os do quadro revisto do Ministério das Finanças, tal como noticiado. À data da consulta (28 de dezembro), não encontrámos a publicação da lei em Diário da República.',
+    situacaoCurta: 'Promulgado a 23 dez. 2026 · três normas seguem para o Tribunal Constitucional',
+    fonte: ['F_AP_CM', 'F_AP_FORBES', 'F_AP_ECO', 'F_AP_DAR_ECO', 'F_AP_DAR_OBS', 'F_AP_PR', 'F_AP_PROM_ECO'],
 
     /* Do Parlamento à lei. estado: 'feito' (já aconteceu) ou 'previsto' (data prevista ou prazo). */
     processo: [
@@ -36,20 +36,22 @@
       { data: '2026-11-27', dataTxt: '27 nov.', estado: 'feito', texto: 'O Chega apresenta um projeto de lei com a lista de alimentos do IVA zero de 2023; BE e JPP avançam com projetos próprios.', fonte: ['F_AP_DN_CHEGA', 'F_AP_CJ_GOV'] },
       { data: '2026-12-10', dataTxt: '10 dez.', estado: 'feito', texto: 'Redação final aprovada na comissão de Orçamento e Finanças. O Chega viabiliza-a com uma declaração anexa à ata sobre o cabaz, sem força vinculativa; a norma do IVA zero mantém a formulação aprovada.', fonte: ['F_AP_DAR_ECO', 'F_AP_DAR_OBS', 'F_AP_DN_RF'] },
       { data: '2026-12-11', dataTxt: '11 dez.', estado: 'feito', texto: 'Decreto da Assembleia publicado no Diário da Assembleia da República, assinado pelo Presidente da Assembleia.', fonte: ['F_AP_DAR_ECO', 'F_AP_DAR_OBS'] },
-      { data: '2026-12-15', dataTxt: '15 dez.', estado: 'previsto', texto: 'Envio previsto para Belém, depois do prazo de reclamações (reduzido para 24 horas).', fonte: ['F_AP_DAR_ECO', 'F_AP_DAR_OBS'] },
-      { data: '', dataTxt: '20 dias', estado: 'previsto', texto: 'O Presidente da República tem 20 dias, a contar da receção, para promulgar ou vetar, ou 8 dias para pedir a fiscalização preventiva da constitucionalidade.', fonte: ['F_AP_DAR_OBS', 'F_AP_DN_RF'] },
-      { data: '2027-01-01', dataTxt: '1 jan. 2027', estado: 'previsto', texto: 'Entrada em vigor prevista, depois da promulgação e da publicação em Diário da República.', fonte: ['F_AP_DAR_OBS', 'F_AP_SIMULA'] }
+      { data: '2026-12-15', dataTxt: '15 dez.', estado: 'feito', texto: 'O decreto chega ao Palácio de Belém.', fonte: ['F_AP_PROM_ECO', 'F_AP_PROM_IDEAL'] },
+      { data: '2026-12-23', dataTxt: '23 dez.', estado: 'feito', texto: 'O Presidente da República promulga o Orçamento e anuncia que vai pedir a fiscalização sucessiva de três normas: IVA zero e rendas moderadas, mais-valias da habitação e touradas na RTP.', fonte: ['F_AP_PR', 'F_AP_PROM_ECO'] },
+      { data: '', dataTxt: 'até 31 dez.', estado: 'previsto', texto: 'Referenda do primeiro-ministro e publicação da lei em Diário da República.', fonte: ['F_AP_PROM_NAM'] },
+      { data: '2027-01-01', dataTxt: '1 jan. 2027', estado: 'previsto', texto: 'Entrada em vigor. A fiscalização sucessiva não a impede.', fonte: ['F_AP_PROM_NAM', 'F_AP_SIMULA'] },
+      { data: '', dataTxt: 'sem prazo', estado: 'previsto', texto: 'Pedido de fiscalização ao Tribunal Constitucional, depois da publicação da lei. O Presidente pede a máxima celeridade, mas o tribunal não tem prazo fixo para decidir.', fonte: ['F_AP_PR', 'F_AP_PROM_ECO', 'F_AP_PROM_NAM'] }
     ],
 
     /* Aprovado não quer dizer aplicado: normas que o Governo diz que não vai executar. */
     execucao: {
-      texto: 'O Governo distingue entre normas que o obrigam e normas que o autorizam ou lhe recomendam algo. Segundo o primeiro-ministro, duas das alterações aprovadas contra os partidos do Governo são deste segundo tipo e não serão aplicadas. Montenegro disse também que o Governo não tem, nesta fase, intenção de pedir a fiscalização da constitucionalidade; essa decisão cabe ao Presidente da República.',
+      texto: 'O Governo distingue entre normas que o obrigam e normas que o autorizam ou lhe recomendam algo. Segundo o primeiro-ministro, duas das alterações aprovadas contra os partidos do Governo são deste segundo tipo e não serão aplicadas. Montenegro disse também que o Governo não tem, nesta fase, intenção de pedir a fiscalização da constitucionalidade. A 23 de dezembro, o Presidente da República anunciou que vai pedir ao Tribunal Constitucional a fiscalização sucessiva da norma que junta as duas alterações (artigo 106.º, n.º 1).',
       itens: [
         { medida: 'ivaFood', titulo: 'IVA zero no cabaz de alimentos', posicao: 'O Governo não vai definir a lista de alimentos. Sem lista, a taxa zero não se aplica.', reacao: 'O Chega propôs, por projeto de lei, a lista de 2023 (44 bens); BE e JPP apresentaram projetos próprios. O PS remete para a mesma lista.', efeito: 200, fonte: ['F_AP_DN_CHEGA', 'F_AP_CJ_GOV', 'F_AP_DAR_ECO'] },
         { medida: null, titulo: 'Fim da taxa de IRS de 10% para as rendas moderadas', posicao: 'O Governo diz que não concretiza a revogação; as rendas moderadas continuariam na taxa de 10%.', reacao: 'O quadro revisto não atribuía receita a esta norma (IRS igual à proposta).', efeito: 0, fonte: ['F_AP_CJ_GOV', 'F_AP_JE_ISP'] }
       ],
       cenario: { saldo: -325, saldoPct: -0.1, metodo: 'Cálculo do simulador: saldo aprovado (−525 M€) sem a perda de 200 M€ no IVA do quadro revisto. O Governo não publicou contas para esta hipótese.' },
-      fonte: ['F_AP_CJ_GOV', 'F_AP_DN_CHEGA']
+      fonte: ['F_AP_CJ_GOV', 'F_AP_DN_CHEGA', 'F_AP_PR']
     },
 
     votacao: {
@@ -165,9 +167,9 @@
     ],
 
     limitacoes: [
-      'Os valores revistos vêm do quadro do Ministério das Finanças citado pela imprensa; o texto final da lei e os mapas oficiais não foram lidos. O decreto publicado a 11 de dezembro não trouxe valores novos nas fontes consultadas.',
+      'Os valores revistos vêm do quadro do Ministério das Finanças citado pela imprensa; o texto final da lei e os mapas oficiais não foram lidos. As fontes sobre a promulgação não indicam valores novos.',
       'O Orçamento aprovado inclui o efeito do IVA zero (−200 M€), que o Governo diz que não vai aplicar. O saldo sem esse efeito (−325 M€) é um cálculo do simulador, não um valor publicado.',
-      'O desfecho no Presidente da República (promulgação, veto ou fiscalização preventiva) não era conhecido à data da consulta (11 de dezembro de 2026).',
+      'À data da consulta (28 de dezembro de 2026), não encontrámos a publicação da lei em Diário da República, e o Tribunal Constitucional ainda não se pronunciou sobre as três normas. Se alguma for declarada inconstitucional, os números podem mudar.',
       'O Governo não discriminou o aumento de 100 M€ na despesa; o simulador regista-o numa linha própria.',
       'A dívida pública e a regra da despesa líquida da versão aprovada não foram publicadas nas fontes consultadas: o simulador calcula-as somando o efeito de 800 M€ à proposta.',
       'O PIB nominal é o da proposta (340 539 M€), coerente com os rácios do quadro revisto (receita 41,9% e despesa 42% do PIB).',
